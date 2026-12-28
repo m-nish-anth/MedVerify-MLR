@@ -20,7 +20,7 @@ The local ONNX encoder uses pinned MiniLM weights. Each row used five warmups an
 
 ## Engineering checks
 
-The local test suite passed 48 tests with the PostgreSQL role test enabled. Measured statement coverage was 81% over app, engine, sources, review and tools. The separate MCP process is outside that coverage measurement. The SQLite browser test applied the p07-only edit, preserved 19/19 bodies and replayed a stale reviewer decision. A second stale preview returned 412. [After the correction](corrected.png) · [Before](workbench.png)
+The local test suite passed 49 tests with the PostgreSQL role test enabled. Measured statement coverage was 81% over app, engine, sources, review and tools. The separate MCP process is outside that coverage measurement. The SQLite browser test applied the p07-only edit, preserved 19/19 bodies and replayed a stale reviewer decision. A second stale preview returned 412. [After the correction](corrected.png) · [Before](workbench.png)
 
 The [200-page stress run](stress.json) used 2,000 synthetic bodies, ten per logical page. A targeted edit preserved 1,999/1,999 other bodies. A deliberately naive global substitution changed all 19 other bodies in a 20-block repeated-number subset. This comparator is a string operation. No full-document language-model regeneration or Word layout equivalence was measured.
 
