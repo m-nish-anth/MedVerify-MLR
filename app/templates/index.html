@@ -1,0 +1,42 @@
+{% macro icon(name, size=17) -%}<svg width="{{ size }}" height="{{ size }}" class="icon" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>{%- endmacro %}
+{% set pages={'workbench':('columns-2','Workbench'),'queue':('inbox','Review queue'),'library':('library','Source library'),'history':('history','Audit trail'),'events':('activity','Event reports'),'safety':('lock','Safety desk')} %}
+{% set persona={'author':'Author','reviewer':'Reviewer','curator':'Curator','medical':'Medical information','auditor':'Auditor','safety':'Safety desk'} %}
+{% macro badge(status) %}<span class="badge {{status|lower}}">{{ status|replace('_',' ')|lower|capitalize }}</span>{% endmacro %}
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ session.csrf }}"><meta name="htmx-config" content='{"allowEval":false,"selfRequestsOnly":true,"historyCacheSize":0}'>
+<title>{{pages[view][1]}} · MedVerify MLR</title>
+<link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/app.css">
+<script defer src="/static/htmx.min.js"></script><script defer src="/static/app.js"></script></head>
+<body>
+<aside><a href="/" class="brand"><img width="34" height="34" src="/static/logo.svg" alt="">MedVerify<span>MLR</span></a>
+{% if role=='author' %}<button class="primary wide" data-open="intake">{{icon('plus',18)}}New document</button>{% endif %}
+<nav aria-label="Main"><small>Workspace</small>
+{% for key,label in pages.items() if (key=='safety')==(role=='safety') and (key!='events' or (role=='medical' and settings.events)) and (role!='medical' or key not in ('workbench','history')) %}
+<a href="/?view={{key}}{% if key=='history' and asset %}&doc={{asset.id}}{% endif %}" {% if key==view %}aria-current="page"{% endif %}>{{icon(label[0],19)}}{{label[1]}}</a>
+{% endfor %}</nav>
+<div class="spacer"></div>
+<div class="footnote"><strong>{{icon('flask-conical')}}Training workspace</strong><p>Synthetic drafts only. Evidence checks cannot authorize publication.</p>
+{% if settings.local and settings.embedded and settings.url.startswith('sqlite') %}<button class="text" data-open="reset">{{icon('rotate-ccw',14)}}Reset demo</button>{% endif %}</div>
+<div class="profile"><span class="avatar">{{persona[role][0]}}</span>
+{% if settings.local %}<label>Demo role<select id="role" aria-label="Demo role">{% for r in roles %}<option value="{{r}}" {% if r==role %}selected{% endif %}>{{persona[r]}}</option>{% endfor %}</select></label>{% else %}{{persona[role]}}{% endif %}</div></aside>
+<main>
+<header><div class="row crumbs">Workspace {{icon('chevron-right',14)}} <b>{{pages[view][1]}}</b></div>
+<div class="row"><span class="dot"></span>{{'Local demo' if settings.local else 'Private workspace'}}<span class="divider"></span>{{icon('shield-check')}}Synthetic data</div></header>
+<div id="surface">
+{% if view=='workbench' %}{% include 'workbench.html' %}{% else %}{% include 'records.html' %}{% endif %}
+</div></main>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="reset"><h2>Start a fresh demo?</h2><p>This session will switch to a new copy of A20. Existing records stay in the database.</p><footer><button data-close>Cancel</button><button class="primary" id="resetDemo">Start fresh</button></footer></dialog>
+{% if role=='author' %}<dialog id="intake"><form id="create" autocomplete="off">
+<div class="between"><h2>New document</h2><button type="button" data-close aria-label="Close">{{icon('x')}}</button></div>
+<p>Use a fictional claim or a preset staff question. No real patient data.</p>
+<label>Product and snapshot<select name="product" required><option value="">Choose an exact series</option>{% for s in catalog %}<option data-snapshot="{{s.source_id}}" value="{{s.product}}">{{s.product}} · v{{s.version}} · {{s.published}}{% if s.simulated %} · simulation {{s.generation}}{% endif %}</option>{% endfor %}</select></label>
+<div class="fields"><label>Market<select name="market"><option>US</option><option>GB</option><option>CA</option><option>IN</option></select></label>
+<label>Audience<select name="audience"><option>HCP</option><option>PUBLIC</option></select></label>
+<label>Purpose<select name="purpose"><option value="PROMO">Promotional</option><option value="INQUIRY">HCP inquiry</option></select></label></div>
+<label id="draftArea">Draft paragraph<textarea name="body" maxlength="4000" rows="4" required placeholder="Enter synthetic text to check"></textarea></label>
+<label id="questionArea" hidden>Fictional question<select name="question">{% for question in questions %}<option>{{question}}</option>{% endfor %}</select></label>
+<label class="row"><input type="checkbox" required>This draft is synthetic and contains no personal data.</label>
+<footer><button type="button" data-close>Cancel</button><button class="primary">Create and check {{icon('arrow-right')}}</button></footer></form></dialog>{% endif %}
+</body></html>

@@ -1,0 +1,67 @@
+{% set r=current or {} %}{% set rev=r.review or {} %}{% set pending=r.execution in ('QUEUED','RUNNING') %}
+{% set issue='VALUE_BINDING_MISMATCH' in (r.reasons or []) %}
+{% set ready=r.disposition=='READY_FOR_REVIEW' %}{% set targetid=target.id %}
+<div class="between heading">
+<div><div class="kicker">{{icon('file-text',15)}} {{asset.id[:8]}} <i></i> Revision {{asset.revision}} <i></i> {{asset.market}} · {{asset.audience}}</div>
+<h1>{{asset.product|title}} {{ 'packaging review' if asset.id=='A20' else ('inquiry' if asset.purpose=='INQUIRY' else 'draft review') }}</h1></div>
+<div class="row actions">{% if settings.exports %}<button data-open="export">{{icon('download')}}Export</button>{% endif %}
+{% if role=='author' %}<button id="run" class="primary" {% if pending %}disabled{% endif %}>{{icon('play',16)}}{{'Retry preflight' if r.execution=='FAILED' else 'Run preflight'}}</button>{% endif %}</div></div>
+<div class="strip between">
+<div class="row"><button class="text" data-open="outline">{{icon('list')}}Document outline {{icon('chevron-down',14)}}</button><span class="divider"></span>{{asset.blocks|length}} paragraph{{'s' if asset.blocks|length>1}}</div>
+<div class="row">{% if r %}<span class="muted row">{{icon('check' if r.execution=='COMPLETED' else 'activity',16)}}{{r.execution|capitalize}}</span>{{badge('STALE' if r.stale else (r.disposition or 'PENDING'))}}{% else %}No preflight yet{% endif %}</div>
+</div>
+<div class="panes" id="workspace" data-doc="{{asset.id}}" data-revision="{{asset.revision}}" data-block="{{targetid}}" data-kind="{{asset.purpose}}" data-run="{{r.run_id}}" data-review="{{rev.id}}" data-etag="{{rev.etag}}">
+<article><div class="panelHead between"><h2>{{icon('file-text',19)}}Draft passage</h2><span class="blockno">{{targetid|upper}}</span></div>
+<section>
+<div class="between"><small>{{'Fictional inquiry' if asset.purpose=='INQUIRY' else 'Selected paragraph'}}</small>{% if role=='author' and r and not r.stale and not pending and asset.purpose=='PROMO' %}<button class="text" data-open="edit">{{icon('pencil',14)}}Edit</button>{% endif %}</div>
+<blockquote>{% if issue and r.proposal and r.atoms and r.atoms[0].value %}{% set value=r.atoms[0].value|string %}{% set parts=target.text.rsplit(value,1) %}{{parts[0]}}{% if parts|length==2 %}<mark>{{value}}</mark>{{parts[1]}}{% endif %}{% else %}{{target.text}}{% endif %}</blockquote>
+{% if r.atoms %}<div class="row wrap">{% for a in r.atoms %}<button class="chip" data-atom="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{icon('scan-line',15)}}Claim {{loop.index}}</button>{% endfor %}</div>{% endif %}
+</section>
+{% if pending %}<section id="poll" hx-get="/?run={{r.run_id}}" hx-trigger="every 1s" hx-select="#surface" hx-target="#surface" hx-swap="outerHTML"><b role="status">Checking the pinned label…</b></section>
+{% elif r %}
+<section class="finding {{'good' if ready and not r.stale else ''}}">
+{% if r.stale %}<h3>{{icon('history',20)}}Prior review is stale</h3><p>The document or source has changed. This record is retained for replay.</p><a href="/?doc={{asset.id}}&block={{targetid}}">Open current draft {{icon('arrow-right')}}</a>
+{% elif issue %}<h3>{{icon('triangle-alert',19)}}Pack size mismatch</h3>
+{% if pairs and pairs|length>1 %}<p>The label pairs <b>{{pairs[0].ndc}}</b> with a {{pairs[0].container}} of <b>{{pairs[0].count}}</b>. The count of {{pairs[1].count}} belongs to a different product code.</p>{% else %}<p>The package details do not match this product code in the selected label.</p>{% endif %}
+{% elif ready %}<h3>{{icon('check-check',20)}}Evidence matched</h3><p>All claims matched the pinned label. {{'A reviewer checked the evidence.' if rev.decision=='CHECKED' else 'An independent reviewer must check the evidence.'}}</p>
+{% elif r.disposition=='REFER_MEDICAL' %}<h3>{{icon('inbox')}}Specialist review needed</h3><p>Check the scope of the question against the reference packet. No answer will be sent.</p>
+{% elif r.disposition=='HOLD_ERROR' %}<h3>{{icon('circle-alert')}}Check unavailable</h3><p>Evidence could not be verified. Retry after resolving the dependency.</p>
+{% else %}<h3>{{icon('circle-alert')}}Evidence incomplete</h3><p>Review the scope and supporting passages before revising the claim.</p>{% endif %}
+{% for a in r.atoms or [] %}<div class="atom" data-detail="{{loop.index0}}" {% if not loop.first %}hidden{% endif %}>{% if r.atoms|length>1 %}<p>{{a.text}}</p>{% endif %}<code>{{a.reason}}</code></div>{% else %}<code>{{r.reasons|join(' · ')}}</code>{% endfor %}
+</section>
+{% if rev and not r.stale %}<div class="reviewStatus">{{icon('clipboard-check')}} {{rev.status|replace('_',' ')|capitalize}} {{' · '+rev.assignee if rev.assignee else ''}} {% if rev.reason %}<p>{{rev.reason}}</p>{% endif %}</div>{% endif %}
+{% if not r.stale and role=='author' and asset.purpose=='PROMO' %}<footer>{% if asset.revision>3 and asset.id=='A20' %}<button id="undo">{{icon('rotate-ccw',14)}}Undo</button>{% endif %}
+{% if r.proposal %}<button class="primary" id="propose">Preview correction {{icon('arrow-right')}}</button>{% elif not ready %}<button data-open="edit">Revise paragraph {{icon('pencil')}}</button>{% else %}<a href="/?view=queue">View review queue {{icon('arrow-right')}}</a>{% endif %}</footer>
+{% elif role in ['reviewer','medical'] and rev and not r.stale and not rev.decision %}<footer>{% if rev.assignee==session.actor.user %}<button data-open="decision" class="primary">Record decision {{icon('arrow-right')}}</button>{% else %}<button class="primary" id="claim">Claim review</button>{% endif %}</footer>{% endif %}
+{% else %}<section><p>Run a preflight to compare this passage with the selected source.</p></section>{% endif %}
+</article>
+<article><div class="panelHead between"><h2>{{icon('book-open',19)}}Label evidence</h2>{% if snapshot %}<a href="{{snapshot.url}}" target="_blank" rel="noreferrer">DailyMed {{icon('external-link',14)}}</a>{% endif %}</div>
+<section>
+{% if snapshot %}<div class="sourceTitle">{{snapshot.product}}<span class="blockno">v{{snapshot.version}}</span>{% if snapshot.simulated %}{{badge('SIMULATION')}}{% endif %}</div>
+<p class="muted slim">{{snapshot.labeler}} · Published {{snapshot.published}}</p>{% endif %}
+{% if pairs %}<h4>16 &nbsp; How supplied</h4>
+<div class="tableBox"><table><thead><tr><th>NDC</th><th>Container</th><th>Count</th></tr></thead><tbody>
+{% for pack in pairs %}<tr class="{{'match' if pack.ndc in target.text}}"><td>{{pack.ndc}}</td><td>{{pack.container|capitalize}}</td><td>{{pack.count}}</td></tr>{% endfor %}
+</tbody></table></div><div class="hint row"><span class="key"></span>Matching product code{% if pairs|length>1 %} · adjacent row for comparison{% endif %}</div>{% endif %}
+{% if r.evidence %}<div class="between quoteLabel"><small>Source text</small><button class="text" id="copy">{{icon('copy',14)}}Copy citation</button></div>
+<div id="quotations">{% for e in r.evidence %}<div class="quote" data-evidence="{{e.id}}">{{e.prefix}}<mark>{{e.quote}}</mark>{{e.suffix}}<div class="hint">{{e.section}} &nbsp;·&nbsp; {{e.start}}–{{e.end}} &nbsp;·&nbsp; {{e.digest[:10]}}</div></div>{% endfor %}</div>
+{% else %}<div class="empty">No citable passages for this check.</div>{% endif %}</section>
+</article></div>
+{% if r %}<details class="trace"><summary>{{icon('git-branch',18)}}Retrieval trace<span class="muted">{{r.mode or 'Unavailable'}} search</span>{{icon('chevron-down')}}</summary>
+<section><p>Trace {{r.trace_id}} · Model {{r.model or 'unavailable'}} · Queue {{r.queue_ms}} ms · Worker {{r.server_ms}} ms</p>
+<table><thead><tr><th>Source block</th><th>Section</th><th>BM25</th><th>Dense</th><th>Final rank</th></tr></thead><tbody>
+{% for hit in r.ranks %}<tr><td>{{hit.id[:12]}}</td><td>{{hit.section}}</td><td>{{hit.bm25 or '–'}}</td><td>{{hit.dense or '–'}}</td><td>{{hit.rrf or '–'}}</td></tr>{% endfor %}</tbody></table>
+<p>{{r.traces}}</p></section></details>{% endif %}
+<dialog id="outline"><div class="between"><h2>Document outline</h2><button data-close>Close</button></div>
+<select id="selectDoc" aria-label="Document">{% for d in documents %}<option value="{{d.id}}" {{'selected' if d.id==asset.id}}>{{d.product}} · {{d.id[:8]}} · Revision {{d.revision}}</option>{% endfor %}</select>
+{% for b in asset.blocks %}<a class="outlineLink" href="/?doc={{asset.id}}&block={{b.id}}&revision={{asset.revision}}"><b>{{b.id}}</b> {{b.text}}</a>{% endfor %}</dialog>
+<dialog id="export"><h2>Export training draft</h2><p>Revision {{asset.revision}} includes all {{asset.blocks|length}} paragraphs and a training notice.</p>
+<footer><button data-close>Cancel</button>{% for fmt in ['docx','pdf'] %}<a class="btn" href="/v1/export/{{asset.id}}?revision={{asset.revision}}&format={{fmt}}">{{fmt|upper}} {{icon('download')}}</a>{% endfor %}</footer></dialog>
+<dialog id="edit"><form id="manual"><h2>Edit {{targetid}}</h2><p>Only this paragraph can change.</p><textarea name="text" maxlength="4000" rows="5" required>{{target.text}}</textarea><footer><button type="button" data-close>Cancel</button><button class="primary">Preview edit</button></footer></form></dialog>
+<dialog id="preview"><h2>Review correction</h2><p>Revision {{asset.revision}} · {{targetid}}</p>
+<small>Before</small><p class="diff old"></p><small>After</small><p class="diff new"></p>
+<p id="impact"></p><details><summary>Unchanged body hashes {{icon('chevron-down')}}</summary><pre id="hashes"></pre></details>
+<footer><button data-close>Cancel</button><button id="apply" class="primary">Apply and recheck {{icon('arrow-right')}}</button></footer></dialog>
+<dialog id="decision"><form id="decide"><h2>Record decision</h2><label>Evidence decision<select name="decision">{% if ready %}<option value="CHECKED">Evidence checked</option>{% endif %}<option value="RETURNED">Return to author</option><option value="ESCALATED">Refer to specialist</option></select></label>
+<label>Reason<textarea name="reason" required minlength="5" maxlength="400"></textarea></label>
+<footer><button type="button" data-close>Cancel</button><button class="primary">Save decision</button></footer></form></dialog>

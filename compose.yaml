@@ -1,0 +1,59 @@
+name: medverify
+x-runtime: &runtime
+  DATABASE_URL: postgresql+psycopg://medverify_app:local_training@db/medverify
+  MEDVERIFY_ENV: local
+  EMBEDDED_WORKER: "false"
+  MODEL_MODE: fixture
+  SEARCH_BACKEND: fixture
+  ALLOW_NETWORK: "false"
+  TRACE_CONTENT: "false"
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_USER: migrator
+      POSTGRES_PASSWORD: local_admin
+      POSTGRES_DB: medverify
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./deploy/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U migrator -d medverify -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    build: .
+    image: medverify:local
+    environment:
+      <<: *runtime
+      MIGRATION_DATABASE_URL: postgresql+psycopg://migrator:local_admin@db/medverify
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli seed --mode fixture"]
+  api:
+    build: .
+    image: medverify:local
+    environment:
+      <<: *runtime
+      LOOPBACK_PUBLISHED: "true"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      retries: 10
+  worker:
+    build: .
+    image: medverify:local
+    environment:
+      <<: *runtime
+      CHECKPOINT_DATABASE_URL: postgresql://graph_owner:local_graph@db/checkpoints
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    command: ["python","-m","app.worker"]
+volumes:
+  dbdata:

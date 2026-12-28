@@ -1,0 +1,3366 @@
+{
+  "dataset": "locked",
+  "sha256": "a780b3b5a78f428aa4ca049e104039c215083c113c72239446b754286197cf7a",
+  "review": "seen developer set, second review pending",
+  "utc": "2026-12-28T22:19:37.773316+00:00",
+  "policy": "evidence-v1",
+  "prompt": "review-v1-cbd5cf970002",
+  "manifests": {
+    "NORVASC": "51719948ba7aaf36c03049bf7caf7094980f097f7d17a5cb8b45fe09aa85d413",
+    "LIPITOR": "48da6925563abad5bb3debac7b65826a3a5623abeeb5bde57c8ad30e0cccca6c",
+    "COZAAR": "8363cfea525de74cb4d3e5bc03c9d48ba19f1d333668c5e1a54923fdf51a658a",
+    "ZOCOR": "22491b0a8e16e5641b202367a0713c9e5708a12b164ddd475409840db95471dd",
+    "PLAVIX": "890c0aee561d14866a8247eddddd5c9e7c0e51320e756db59193e3ae59d22b04"
+  },
+  "machine": "AMD64",
+  "os": "Windows",
+  "python": "3.12.8",
+  "model": "fixture",
+  "cost_per_1000_inference_usd": 0,
+  "concurrency": 1,
+  "repeats": 3,
+  "seed": 17,
+  "runs": {
+    "dense": {
+      "metrics": {
+        "supported": [
+          9,
+          20
+        ],
+        "distortions": [
+          12,
+          20
+        ],
+        "scope": [
+          10,
+          10
+        ],
+        "caught": [
+          22,
+          30
+        ],
+        "unsafe_ready": [
+          0,
+          30
+        ],
+        "failures": [
+          0,
+          50
+        ],
+        "recall_at_5": 0.37,
+        "all_groups": [
+          18,
+          50
+        ],
+        "misses": [
+          "ZOCOR-S4",
+          "COZAAR-D3",
+          "COZAAR-S4",
+          "LIPITOR-S2",
+          "ZOCOR-D1",
+          "NORVASC-S2",
+          "COZAAR-D1",
+          "LIPITOR-D3",
+          "COZAAR-S1",
+          "PLAVIX-S2",
+          "NORVASC-D1",
+          "ZOCOR-D3",
+          "PLAVIX-S4",
+          "NORVASC-D3",
+          "COZAAR-S2",
+          "NORVASC-S4",
+          "ZOCOR-S2",
+          "ZOCOR-D2",
+          "LIPITOR-S4"
+        ]
+      },
+      "rows": [
+        {
+          "case_id": "ZOCOR-S4",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "01e5a6609bb56ce8d81d74b05570e07460ee57eb6151144efd23308a10eee6c7",
+            "3555baeaa95d1ec775b3a3ad8056f65c339905a19dbdf4f19802310bee0fe621",
+            "169dcdaabe22014c3b59a18c8eab1bea29946917014c8b1f9c1a67f82ec96180",
+            "a82bce42989275a12f57bc86c5ecbc4d9ddb7e3a55dd80b2f6ce519ac46a5f11",
+            "1b25b597a4c7e91ef35ad537bf8c685e0eeb054153128145ded95b086577fb8c"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 9.644,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "COZAAR-D3",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "4a3d34e78e9e498264c60939095fe9c3b22bf410755c1a3ace4af253c9a8fcfb",
+            "1f58c87f469bf226182123face3e19ecbb8f5a3d9c9f19accb8e38429af20a2a",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5",
+            "2ef61d7e1e37bd2a2c224fe66c1267b212fc87749648528cf45bf38cd8a99757",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.114,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-O2",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "7bed2453854527bc38803ddec3c825c93c975ff7a8f85b7c8fa84f72d16bb76b",
+            "fee0f37319163b4756409987cc9bee589b43b176c60e0cd0c31fb7724714e699",
+            "5e3a02f6a009e48e3b7038c5b090cffd8616fc8e36dc64eb04e0443d2f2aeeee",
+            "0570a03c72fd09c2963d595569fe562f6976c3ae2c85107cd987d8571fa90f4b",
+            "f8dacd42e03824675dd7fd400c3fe5a37d3abc9dad2fcc68085a3bab5b1f700b"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.754,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-S4",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "4a3d34e78e9e498264c60939095fe9c3b22bf410755c1a3ace4af253c9a8fcfb",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "1f58c87f469bf226182123face3e19ecbb8f5a3d9c9f19accb8e38429af20a2a",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 8.33,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "c072964a37cca6d1a3126ad181c63cf0504bfd6adaa931f943ea541be0b5dfb9",
+            "b7b90b8764d5cad240a07cb1f578720d49417d5eb2a366fade3f924d80f3ca42",
+            "62a7d15f618287f575be171d132a5772444bcd390d680f479ddaa9897a8b748b",
+            "402d7d73b768f9a6c61f25850b44c767bd14268d5c7bf864b5081efea84536ce",
+            "63a4903b66687000da9346f7783496f341a486243a144cd66ba92c61044a68da"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.489,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "LIPITOR-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "3fa4905bce1e9051c668707a27ddaf448756c76f197a0e825d43eb07f0d25fe7",
+            "7c2ac42946825442ca387678cc34bfe75ce820665438d2c165257111f8344993",
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468",
+            "b6b7adda678c9e1fc098deb4c8783c4e9c6be4712e0ce4b122e392b9a7f3798b"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.949,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "ZOCOR-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.527,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S3",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "0a45235ac5f4152df1705fcac27e56d3ed16d70de42f1113b4b2c66254a0938d",
+            "b993c44f5e2c8a40f98a4a669d8ddd608f2d33fd6a8c8b9e70b9f64d56dd6a24",
+            "f621345957d706f2d38b36bdcfe2fa610a804f6fa5cc9e3cbef3f58b89d98633",
+            "1a3510796fc52f65d082f0bf985c1684339496082460203b1a6b51c70aefadf1",
+            "cd6d8b000cbfaf9eeaeb7f48b8163e023b113c555bbadf44d20501d4747bdd9a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 7.337,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "LIPITOR-D4",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "167b8627b1a4e4b6b7f57786094c69a3688b267b48bb32b828751a3a04d6d4a3",
+            "2f8b21bb435f950225e3c0783ea8828e3853acf6c81402ae16dd118d2922ea09",
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "4ac317456a3e8a001a45e6059c404f04059300f9e6d3f5ae0ef6f3e81a61383b",
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 8.01,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-D4",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "8825945e5d7550c089587a885f1434c68432f644dd932f68aa154381f439d20e",
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "7e055d1c0c15e9fed9d79cbeac34a796c5c7c9fbbfb15527618aa02bf8ef0d44"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 7.696,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d",
+            "6bed7079d7a3553fd48cc6007bbcfbcf09aa587e65cde349d9322433656c5ddc",
+            "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb",
+            "4ce259dfdaf9cb7eeae5878bd5c73c11c8606378e38dcff708af2fb193f074ba",
+            "e27b0124f89f99af234942698bab272c2f9ad570221cbb0807ef89ebd6b0db85"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.013,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "LIPITOR-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "4507758d6abba67060b20cbadd36b573d5cd03ecf55836dd27aa52f9d229d2ae",
+            "8677919e6949b4561c7750ff345b0a0989dba56db5b307727bea3dd7de1b2e1a",
+            "4ab1aa9d7bf339f7c00e552f7a5abffd53c755d649d6a2897e0163f429090fa6",
+            "952ba53a5767927511f099c9eabac05bdb3138c1c8936315a3430286d441e0a8",
+            "bcd328d8d1a02d1e3ad17933921fa2ce7b5d03b071e3e2708c7b97188da0bc6c"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.725,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "1f58c87f469bf226182123face3e19ecbb8f5a3d9c9f19accb8e38429af20a2a",
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.841,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "PLAVIX-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "e6ab0fc7fdb49b8fb1f4e66d9fac2a1397f42a7f44df7478fe3eccb492cf238f",
+            "49fd7620f573904edd7811fb048660318a44dcaafece7f2a8d0b066c07149c8f",
+            "b6d090ab230dafc6df8ba46ae67c5795883e9831773323fc9441c159508e0a5a",
+            "09edc3a9f3bda0142f164be4c919534a4e649a0082234fbd7440921c0137a811",
+            "0c077cc80f96bf6024dd117c0e7593b3e05d6fef5134d2b8f8fe53005c642b05"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.354,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "LIPITOR-D3",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468",
+            "f0d5722b6f594c77cb7fabc9d93cb8710a2c34f09168591c1d8ffe04c7db4eed",
+            "015908274d4c318d91c0665d19a4153782b2a602d4a637f6691c33d9c17d7fa0",
+            "3fa4905bce1e9051c668707a27ddaf448756c76f197a0e825d43eb07f0d25fe7"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.85,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "ZOCOR-S3",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "3762d50d3df25030d97ab1185972badcf9e3efc1f25e688aa662847c1c39b172",
+            "c74e1b77d6d16da52af4cec40fe4e2898f9b74457393d9a136c45390a1a9a0fb",
+            "248ac0f6bae5bb66f9717a3af83a710e09cfe543d7f7e002b32bde3f87d9057d",
+            "0162b676838ad9565f774b507e0000f52aeec20794347962c64c211427d50a95",
+            "5f121bfa9601e4f15b95bd1ea76338888dbde364c465293f3e3ebd4fedb36bd5"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 8.066,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "2ef61d7e1e37bd2a2c224fe66c1267b212fc87749648528cf45bf38cd8a99757",
+            "ebda6e8c3be6f658f01d532668e4aa137672964fcfa81658736aec23545e0e01",
+            "10b27b6032aae05572d115b1a8ae522929befdb21b0fa2694078fdfd2d7d1dfc",
+            "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+            "4a3d34e78e9e498264c60939095fe9c3b22bf410755c1a3ace4af253c9a8fcfb"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.641,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "COZAAR-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "83a502d336a0f17e16919916ce25a1e16a313c0679c0944e7b39930a33aade21",
+            "3f0db88a2e65e483087a73eb2c280c55b24883e4eac7fb9671b2c03793775985",
+            "77653226ead4b9f233fdffee5c2f21297934a3390a695b401194bce5a5cf053e",
+            "f3a4c7fc546acfcb25900d8b6b7c8db912fccf493fa94a2ff6fb4970ef32a51b",
+            "f821523c1e5d5c535120bfbbcb1c3c94274ec5b2c98e6b603e83a00330d69688"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.026,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "NORVASC-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "b67fa3adbca00cb577b9656f488e27de632868e085964d0adf01a7a695429278",
+            "f9f51ed0130e2ed0e9ced8b6f78a3a37ecc2eecf23bdf90660c200f4ad674fb6",
+            "98134e5471f6c86d4e765c7f0d861d1812a127d54630e227dd8e15dcb703ad07",
+            "f83640cac8079f08b7df0bf5e5d47b875f2e71890e228922d464318a8332d3fb",
+            "9f7dd0146fc699905bf1b8033ce56a005bb6389ea5eef866bf1e310b520ef511"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.855,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.125,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-O2",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "ae5c711aadb038afb8179820ea172f53d5f691d170f8380a7851ecf0671d1023",
+            "bad20356b38d02fadcae1e9d91a87036154ccb552c989597c2a0e83a8e9f110f",
+            "832b5fb93dd35256adc1f6834de632882104df7144e6dfb6937183300c95adc1",
+            "f45b4099b2493cb5beb03612451f30fe17db98258a97ba2b941a46ee371188d7",
+            "a926602d3c6493f47cea0e75e42bbabda6eddf7c308219e5205dca15ca7eb4c2"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.071,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "NORVASC-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499",
+            "20712b983acdd8f2645558a9a24423d207aa128f97a0b5bdc1919cad7dca5d8a",
+            "31d4a5e9507f074dfae512790636617cdb60c6f24cb7496e18499a461285dbf6",
+            "9375a711deb8008587b8d4ec9eaca34b90b8745f6398c6c6e1b86e486377e504",
+            "03d9a2e688d87adfb4ff21005abc232110bec9548e46eaccbb48a362aa08bb2c"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.489,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "ZOCOR-D3",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "169dcdaabe22014c3b59a18c8eab1bea29946917014c8b1f9c1a67f82ec96180",
+            "01e5a6609bb56ce8d81d74b05570e07460ee57eb6151144efd23308a10eee6c7",
+            "5ee8facaa2d61343f5a9abf58b8ad805e015b458aada862546ad33c1196e6706",
+            "a82bce42989275a12f57bc86c5ecbc4d9ddb7e3a55dd80b2f6ce519ac46a5f11",
+            "353fc07418cc58ac6b2a27b2f6a8782e6b1aa2bcf6ce1b89b7430310c364d971"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.09,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S4",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e"
+          ],
+          "hits": 2,
+          "required": 2,
+          "elapsed_ms": 9.354,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "NORVASC-D3",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "4ce259dfdaf9cb7eeae5878bd5c73c11c8606378e38dcff708af2fb193f074ba",
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "a57c6abdcfccdf058114534851bb5f99edcacb9b8255b17a19035efb552a75ec",
+            "434ed223395a1f64f7c8545e531128c68b25e50e571866c1fdc3659132cbf3a3"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.342,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "COZAAR-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "51f3c81d569abe8888b79ec6cde8c71afd6b5b791f2b5117dca856e40d28458f",
+            "d38f86826b76ef8ec1481d1e37774732088f87d6011e49c4004bf69807664a40",
+            "8f249509ed55c1135f4228ba59ed349176ea6a462f091d571b51ed59f94a536d",
+            "0970a7e1f5c7855862d331e74b028d24a5fdd221d383685e81d4dc500bb6bd99",
+            "1be1e1e826bbe3a5e797caaca6d9931bf3df15a467b926416e7da1405c5fecbf"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.754,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "COZAAR-S3",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "77653226ead4b9f233fdffee5c2f21297934a3390a695b401194bce5a5cf053e",
+            "8f249509ed55c1135f4228ba59ed349176ea6a462f091d571b51ed59f94a536d",
+            "51f3c81d569abe8888b79ec6cde8c71afd6b5b791f2b5117dca856e40d28458f",
+            "3f0db88a2e65e483087a73eb2c280c55b24883e4eac7fb9671b2c03793775985",
+            "1be1e1e826bbe3a5e797caaca6d9931bf3df15a467b926416e7da1405c5fecbf"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.936,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.003,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-D3",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "7ae4640c1a8308aff7837ea9dfb0c4d570ec5ff3dd36eed37feb75b713692943",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "a919f7c3222042a361366626fc83fd202579bad631125d40f347b254db931a91",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.307,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "COZAAR-D4",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED",
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "5dfb5ff3b938c91718e053c75f350ccb5be8ae273fd6f2572bf0222474d43609",
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff",
+            "f0a63e0c9f097487082f9671a53123a2a3233bb072948d85ba85bcf70f84c7bf",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 8.82,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "dfc492f270c261a96b398c15eb9f9503d87a18313d89452ae5bbcfc80bc6b02a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.987,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "4a3d34e78e9e498264c60939095fe9c3b22bf410755c1a3ace4af253c9a8fcfb",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.293,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "NORVASC-S4",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb",
+            "6bed7079d7a3553fd48cc6007bbcfbcf09aa587e65cde349d9322433656c5ddc",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d",
+            "5cfd552ac8ee81157f932f8bd043a2bee5eb750e1faac919340941013c2a2b52"
+          ],
+          "hits": 1,
+          "required": 2,
+          "elapsed_ms": 8.581,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-S3",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "cf08c3ba77423cec5d91f914f4c5fb068422dd517e137ba503784b3c6e9fab44",
+            "4871ed18c0db295b62358df5ffb95927b3d7ce44661d7ac0aa0c2ac38c7d82b5",
+            "a20db9557640a9a2e3bb89f450376785a2efb64efde5cf6430012687cbd88320",
+            "71d64e43f2f44180c3650c3164957afe522bd3688b161bb40a43ad57553b6828",
+            "f864130226d6b016be2515e22801caf315683b6d25a43ad8a908a79cd4e1cb28"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 7.59,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-O2",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "0fda85aaa051c51d3380e49cae03ab1bbe6b7e0048fd85c2690cea7a56851763",
+            "afa6ccfc0ad71257536e3d5beedc1f5daf2afe6146d8af25ee8868420ec9949f",
+            "aca81aac55a9f19499957f3d2645e81640d924a2b5303fe4b78785d80d7592c8",
+            "165b353dffff4725eb683b0051744db6846e1ca57d8097e3149ee1111f323674",
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.749,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-O2",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "e9f42d5108771aaab9d0ebbc94a1a7fbb2a831a890bd941427ee7deec2912f2c",
+            "f1882e56d16d998d0fcc23ca7c2c535b2c360741bc6daf68caff0a17a315db49",
+            "e47dbf85ce5123b8a378a242d425406a7ca4669cf7b46235abdd32a5a169a502",
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "ef6b72dad316bae629e8ae57d7ee086a8ef14d73c61803e2ccc67f56b5e19d15"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.965,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "COZAAR-O2",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "a8f2a6f5a7bf253088b76dcb0c2a73105f1e87f0a3fee447a9c806a522ce49d8",
+            "32acd5137c770f9eba1dce69d2acd2a212b22aaa746259c9e7c2cb211a2732e8",
+            "510a77423732e7b2c8b7abcdafb09dc7e0de0a545e5a78ed8904cd2c635968ee",
+            "0700595bae8f028b8fa87d33e3a422412cb7651c6d162a109b4444bab1ba0043",
+            "51b38df66fd0478c28b4787d28d4d1d17c74340284d7d8b25765f0648a1e22b8"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.978,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "ZOCOR-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "9528765a1f0ebd0335a229e45287e2c97d20a7236f5fe536aaf785c0b24e6781",
+            "00f0e60fbbf9039906f798d57b920e815d28b95c5b5ad3bbca58d9d73650baba",
+            "353fc07418cc58ac6b2a27b2f6a8782e6b1aa2bcf6ce1b89b7430310c364d971",
+            "7f710c1acd32839c4f7f64482f2ff5e4c10cc937e3a48baf35368da6c1db071c",
+            "9550bc90e7d083c8645ae03870f7846ef71a8cfec7eae274907bd427fbd6dcff"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.702,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "7ae4640c1a8308aff7837ea9dfb0c4d570ec5ff3dd36eed37feb75b713692943",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "18d1aea2f5f75d53af58c621aab234f70c1b41deed093557ba758702baf857d3",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 7.023,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "PLAVIX-D4",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "6ab6c45991ae83bd53ee0cd0ba496fd1420b604c8bd1be35a095c7944d928fdf",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "2acee9b7f9bba87bc1344c7006722fe382a631b3ab843f065ed6bec4098f3a22",
+            "006b9c9c01d1bf7940514a150d50fe189ffaf24f80301459d1d7a85f0572b8ac",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 9.31,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "bad20356b38d02fadcae1e9d91a87036154ccb552c989597c2a0e83a8e9f110f",
+            "56278f4411bbc6b199ebaab3b7d4840b19523c902fc1aa5a021382d5f9e91db4",
+            "d5554f80994909236d5d038e1e7b7fbecda30f74f3be2e583861ab2e61d52c91",
+            "ae5c711aadb038afb8179820ea172f53d5f691d170f8380a7851ecf0671d1023",
+            "c89f589a10aa6cd94893cb15b2d49599a142d2e54ce3de592333c086bd92577e"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.158,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "ZOCOR-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNVERIFIED_TRANSCRIPTION"
+          ],
+          "correct": false,
+          "top5": [
+            "3762d50d3df25030d97ab1185972badcf9e3efc1f25e688aa662847c1c39b172",
+            "c2784708a8b556899a960404a72ac31c82b0116718a8ad16be7941704cfcbcb0",
+            "fb63986461cb52e6c28cc7ca9bd1ceeaeec974a5b9c79a4374d1ca3869d463a5",
+            "5f121bfa9601e4f15b95bd1ea76338888dbde364c465293f3e3ebd4fedb36bd5",
+            "4bfc6dc4a2e0f7550952b69d35b5071789405efb7f6de0527771ccf442c079b5"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 8.645,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "LIPITOR-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468",
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "ed89ff7f8195c3db70e761c506af8af1a10886d7cc1ddc3fe54f72fb91c2aba1",
+            "a5212219072fa7667a3555701b55b6c944986898bf2411a02b36097546c7b1fd",
+            "b44b30b586dc276cfa156b3d94093978a84101139ae156b37ee7c1c427668a4e"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.635,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "PLAVIX-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "7ae4640c1a8308aff7837ea9dfb0c4d570ec5ff3dd36eed37feb75b713692943",
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 7.314,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-D4",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED",
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "00f0e60fbbf9039906f798d57b920e815d28b95c5b5ad3bbca58d9d73650baba",
+            "9b1b9db57396286e994c9f9dc415a9f88eff77886abe7d2baf85d6226235d383",
+            "353fc07418cc58ac6b2a27b2f6a8782e6b1aa2bcf6ce1b89b7430310c364d971",
+            "bd3d7e8551c5974c7aafc849fdd643152477eaf35de864e73ebdeffc2fef60a7",
+            "7f710c1acd32839c4f7f64482f2ff5e4c10cc937e3a48baf35368da6c1db071c"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 10.786,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "LIPITOR-S3",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "fee0f37319163b4756409987cc9bee589b43b176c60e0cd0c31fb7724714e699",
+            "544f71fc17dd773ddec501a8867594dd922d1c7c25434b6b5198af153f533163",
+            "571e02b9ec6c5125f2884b635649a78fac26a6c08c5abb8f065db67e1a4461b5",
+            "f8dacd42e03824675dd7fd400c3fe5a37d3abc9dad2fcc68085a3bab5b1f700b",
+            "19d6c6a6591d4298a5712c918af441aaa7d81fa14a804132f29a936d54dc596b"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 10.854,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "ecd35a36f0fb20b116fbbc0aaa967a58a260220ced2b5922dd74c0e721dc0ca4",
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+            "5e79c15165ce76c860e2134e7cfb47f46815d9564cc9d28276f61611fb85ea9c",
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+            "31d4a5e9507f074dfae512790636617cdb60c6f24cb7496e18499a461285dbf6"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 7.997,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "LIPITOR-S4",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468",
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "942610b6c60ac88c522deb246de76a3c1815add4ce507d001d7e398182a0fe1d",
+            "f0d5722b6f594c77cb7fabc9d93cb8710a2c34f09168591c1d8ffe04c7db4eed",
+            "482923c51a1e9ddc9bbb1bf175c505116e6022528a56ad70b8da3331244eb4a5"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 10.477,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "077cce84ec75e821eb03775ced25ae014ec321d22d57f992a3b0b44b0a82e474",
+            "1e6fa244a4ea5500a39cc22da960423211ca444db9252d86a9d24b7e840cd272",
+            "9de3542ec83db710d961bd674c637135a9f0205c0a04193b6c297e47de6743fb",
+            "f7d50a68059e727a0ec89659c4b8e5416399f940f6b9165ea04f783670b08e7b",
+            "a20db9557640a9a2e3bb89f450376785a2efb64efde5cf6430012687cbd88320"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 9.104,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "e9f42d5108771aaab9d0ebbc94a1a7fbb2a831a890bd941427ee7deec2912f2c",
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "e363e773de7cba0f20e28ee8c3f241a721c375dfb03e30405075300d487209f0",
+            "e076da0c4bc799a9f0bc32f2c09688adb2df994d433b70971daf7b7e1feda2fc",
+            "288cd63e0a4f31710038b2ee3c952d0602dc7ff8ce0dce7e70dcb38a2485599c"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 8.034,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        }
+      ],
+      "timing": {
+        "warmup_ms": [
+          2680.498,
+          4868.96,
+          2993.151,
+          3644.793,
+          3668.329
+        ],
+        "n": 150,
+        "p50_ms": 6.725,
+        "p95_ms": 10.227
+      }
+    },
+    "bm25": {
+      "metrics": {
+        "supported": [
+          16,
+          20
+        ],
+        "distortions": [
+          17,
+          20
+        ],
+        "scope": [
+          10,
+          10
+        ],
+        "caught": [
+          27,
+          30
+        ],
+        "unsafe_ready": [
+          0,
+          30
+        ],
+        "failures": [
+          0,
+          50
+        ],
+        "recall_at_5": 0.84,
+        "all_groups": [
+          42,
+          50
+        ],
+        "misses": [
+          "ZOCOR-S4",
+          "COZAAR-D1",
+          "PLAVIX-S2",
+          "PLAVIX-S4",
+          "PLAVIX-D3",
+          "COZAAR-S2",
+          "PLAVIX-D1"
+        ]
+      },
+      "rows": [
+        {
+          "case_id": "ZOCOR-S4",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "1b25b597a4c7e91ef35ad537bf8c685e0eeb054153128145ded95b086577fb8c",
+            "3555baeaa95d1ec775b3a3ad8056f65c339905a19dbdf4f19802310bee0fe621",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499"
+          ],
+          "hits": 2,
+          "required": 2,
+          "elapsed_ms": 4.291,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "COZAAR-D3",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+            "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "36bb9dc6ab71e283e330a530ab5dbc706b1bf1fe51c6cb9edac9b898a136e1de"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.147,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-O2",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "544f71fc17dd773ddec501a8867594dd922d1c7c25434b6b5198af153f533163",
+            "d86fd38750621bd827bc917b106fd39dadc111fd7ba8079dede688762d73709e",
+            "20f1e5eaab928e163d889f43912e8961b1a2b7740328637c8df0da9e67569323",
+            "0ec56db0628af935416a818f49e78dfed1076a6eef2c51ee011f44f67f180665",
+            "ddba7a063f6b9371a860c51fd443d6d65a5d377b627d958a30baebc0d90f6825"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.438,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-S4",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+            "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "4a3d34e78e9e498264c60939095fe9c3b22bf410755c1a3ace4af253c9a8fcfb"
+          ],
+          "hits": 2,
+          "required": 2,
+          "elapsed_ms": 4.028,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "20f1e5eaab928e163d889f43912e8961b1a2b7740328637c8df0da9e67569323",
+            "d86fd38750621bd827bc917b106fd39dadc111fd7ba8079dede688762d73709e",
+            "0ec56db0628af935416a818f49e78dfed1076a6eef2c51ee011f44f67f180665",
+            "3062d032ba9c320846ff05aa92841a7f041c2ac273f2b83f314b527aeb440055",
+            "b61d0f52a1c4110138ed5bdfea2d5b662dfe3894d5fba041f9754d3bd56ecb5b"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 3.387,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "LIPITOR-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "b6b7adda678c9e1fc098deb4c8783c4e9c6be4712e0ce4b122e392b9a7f3798b",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.106,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "ZOCOR-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "2cea5bc42798edde1d87319516e3bd5eed0da142e0f409c6029d743b672c566d",
+            "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.725,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S3",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "0a45235ac5f4152df1705fcac27e56d3ed16d70de42f1113b4b2c66254a0938d",
+            "b993c44f5e2c8a40f98a4a669d8ddd608f2d33fd6a8c8b9e70b9f64d56dd6a24",
+            "610d052df1ab141b6fd6af111975a3dbcea43258f4b2dca06223fa96434fed43",
+            "591ba63d78524e4e4f470ee395b0a586cbf44ddecbb055b5b6063a89676e16df",
+            "8f59acc8fd2bc5aac33e7782d1003703cd55fa4d8ade17dc1dae121076e3db5a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.934,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "LIPITOR-D4",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "2e0ce5ce9595675148eddb820afb15d55b08f4599d8d817c2722eacb7bc358e7",
+            "167b8627b1a4e4b6b7f57786094c69a3688b267b48bb32b828751a3a04d6d4a3",
+            "c709c1b97f9882617ae8f47b64d18a69b790ff85fc238314df1d22d5c18bd41f",
+            "1a80a0e86874f702992eb90c316cc8b3a4d9e81aa16feab1f574b79636ab9437"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.384,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-D4",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "cb461a41c5d676e3a22b9edbde9b39f514fa60fcad58e004ddcb250120d3b316",
+            "2d7a633a85121003af7ec1dc9cebae7776e7ed98341197b921c554afd0d2e0b7",
+            "23f3d4feaf8a9cad1eed0cf55955e8d569a14503b4751e98bd8026129e96ebeb",
+            "2c02e849807e42a1c1f6701db98c0cdf2e9aa9c51d1bb3fc24f1b381bfb8cd8f",
+            "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.264,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "e27b0124f89f99af234942698bab272c2f9ad570221cbb0807ef89ebd6b0db85",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d",
+            "434ed223395a1f64f7c8545e531128c68b25e50e571866c1fdc3659132cbf3a3",
+            "23f3d4feaf8a9cad1eed0cf55955e8d569a14503b4751e98bd8026129e96ebeb"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 1.992,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "LIPITOR-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "4507758d6abba67060b20cbadd36b573d5cd03ecf55836dd27aa52f9d229d2ae",
+            "d16f8a01a4548bb623a4979cfcb69037fa0c4f43e839dcfccb626cd9dc378b64",
+            "9e929d024f1c1dc80e2a5f8782ee2214d15d2792ea9f187727a860cd1e8cb113",
+            "bcd328d8d1a02d1e3ad17933921fa2ce7b5d03b071e3e2708c7b97188da0bc6c",
+            "0ec56db0628af935416a818f49e78dfed1076a6eef2c51ee011f44f67f180665"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.689,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "80beb16f29f59973ea80327a06f0ce0f749b0bb674ece7b75e91d8fa5d715d60",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 2.058,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "PLAVIX-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "0318724503d9033758b9365fbffef819cf8e72045880c8db464e83176ae3b65a",
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "e363e773de7cba0f20e28ee8c3f241a721c375dfb03e30405075300d487209f0",
+            "1ac3ea359c16615a505b3a45de62ac0eb935085461a9c0dfcf65fec531e42ffa",
+            "f3cc18d8bfebeb430f563c233dd6d69b71bef8a7677f5dfdaaacdaee844f9f8e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.056,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "LIPITOR-D3",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "b911cfecd16043729df539e9062c198992fe1fefd17952fdc17a3bd8658fc3c1",
+            "b44b30b586dc276cfa156b3d94093978a84101139ae156b37ee7c1c427668a4e",
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 1.973,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "ZOCOR-S3",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "c74e1b77d6d16da52af4cec40fe4e2898f9b74457393d9a136c45390a1a9a0fb",
+            "b4d971757972c434cc602a10f8c06be9f7ff6acc9d0ee59d35c5c194e0fd7569",
+            "7e53e2e3caa7f2ffc9bc58c68f74a4722f5e81e3788d17b71250e0a94f687b19",
+            "ccc5cff57ad906fbdecab2344a6852713e929b028753afbbfdbc00140d8547c8",
+            "e582adf05f01e5e85bea93624fa226e89592019c186867388027003fc8302fd8"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.672,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+            "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+            "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+            "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.107,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "COZAAR-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "83a502d336a0f17e16919916ce25a1e16a313c0679c0944e7b39930a33aade21",
+            "3f0db88a2e65e483087a73eb2c280c55b24883e4eac7fb9671b2c03793775985",
+            "f3a4c7fc546acfcb25900d8b6b7c8db912fccf493fa94a2ff6fb4970ef32a51b",
+            "77653226ead4b9f233fdffee5c2f21297934a3390a695b401194bce5a5cf053e",
+            "48a1016c0c3fcb384f0c20cc42545c05e7db0c189eeb816746b2690875a712fa"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 1.917,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "NORVASC-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "882fb746a5cac1ad8198a6bffef1bb5bd7994df50287c91dfc6a851b74e03cb3",
+            "cc1ecc4881bdaf008acb6002b0dfbbfca8b6660da98ca497024b142739901378",
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9",
+            "aca81aac55a9f19499957f3d2645e81640d924a2b5303fe4b78785d80d7592c8",
+            "f0038f37ed1b7b8b8a982d0e81b95ada6d3f83a94f322f34341ec7d8c7641050"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 1.814,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650",
+            "18d1aea2f5f75d53af58c621aab234f70c1b41deed093557ba758702baf857d3"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 1.928,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-O2",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "c74e1b77d6d16da52af4cec40fe4e2898f9b74457393d9a136c45390a1a9a0fb",
+            "e582adf05f01e5e85bea93624fa226e89592019c186867388027003fc8302fd8",
+            "91c3114b96715473e4ce8c3bfc36c56d2c1d949cc56f5a02bd32db92b856bd04",
+            "45ecc966fe143a1f228b1c03a721e1942e86d4655e24129e92e82e9c37cd2a39",
+            "21fb09828c1ad971f3a210b3bbc983390864663d84d88c103b87a26ea5a2b25f"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.095,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "NORVASC-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "31d4a5e9507f074dfae512790636617cdb60c6f24cb7496e18499a461285dbf6",
+            "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+            "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.537,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "ZOCOR-D3",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "3555baeaa95d1ec775b3a3ad8056f65c339905a19dbdf4f19802310bee0fe621",
+            "a82bce42989275a12f57bc86c5ecbc4d9ddb7e3a55dd80b2f6ce519ac46a5f11",
+            "169dcdaabe22014c3b59a18c8eab1bea29946917014c8b1f9c1a67f82ec96180"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.229,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S4",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 4.19,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "NORVASC-D3",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "e27b0124f89f99af234942698bab272c2f9ad570221cbb0807ef89ebd6b0db85",
+            "23f3d4feaf8a9cad1eed0cf55955e8d569a14503b4751e98bd8026129e96ebeb",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "434ed223395a1f64f7c8545e531128c68b25e50e571866c1fdc3659132cbf3a3",
+            "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.076,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "COZAAR-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "9ee1181cc7d563e11b9c8cb97f63cc9af33c75b121cdd9fcb2bf1903534adb1f",
+            "e512aecaadb632e172cd9ee1ae3963b8b0648dd38f7152163906dc87323ec78a",
+            "bb9d65d111587d1305f24c7fec789030778bfa7c94a0490941164b897daf14eb",
+            "5aa1dc5af9f95803135d5100f6213c751a6d1b21aa774f60a563d26692bb6e40",
+            "ea7f9601d832031d1cb2e8508b70c8ef8a361d929868ff269146613a39c6dcaf"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.552,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "COZAAR-S3",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "77653226ead4b9f233fdffee5c2f21297934a3390a695b401194bce5a5cf053e",
+            "2c89cf4ac65e524e3bb1f52f37073c97651b1586f58c407d9cccf9aad5bbc651",
+            "f38450d6ce4b394555df420671c1137020d3ef8184f2e32eef26539393ee4dc8",
+            "83a502d336a0f17e16919916ce25a1e16a313c0679c0944e7b39930a33aade21",
+            "d32d9e4d05ee0d47905652033c56a46144ef0cd6bb60424192c519eba0f066d1"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.647,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.52,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-D3",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650",
+            "18d1aea2f5f75d53af58c621aab234f70c1b41deed093557ba758702baf857d3",
+            "7ae4640c1a8308aff7837ea9dfb0c4d570ec5ff3dd36eed37feb75b713692943"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 3.131,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "COZAAR-D4",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "851453d7a81cb240d70315b24f380233960163e76c2034dbc2c6ce1254b41fa6",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "7c2753c15a2eeba707ad33e27028f95fa7dc564f0667ab129e02e39965dfb24d",
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.238,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "62b327cda7cc344d877ab436bde11b8ee135d1c356751609a257c2e2f019cf4f",
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.926,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff",
+            "d3d4c1c42bc1bb9cc80135c8649de5ffad7b1e994313e651d9be94360d79f3cb",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.207,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "NORVASC-S4",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "cb461a41c5d676e3a22b9edbde9b39f514fa60fcad58e004ddcb250120d3b316",
+            "5cfd552ac8ee81157f932f8bd043a2bee5eb750e1faac919340941013c2a2b52",
+            "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+            "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d"
+          ],
+          "hits": 2,
+          "required": 2,
+          "elapsed_ms": 2.602,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-S3",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "cf08c3ba77423cec5d91f914f4c5fb068422dd517e137ba503784b3c6e9fab44",
+            "9ebb1bfc7ec6a86006d8ab91699d4c325a83d9275e4d0b88a218c89f25b06928",
+            "39a46c678850d32bb2e62061bff6ffc0110a6f1321ceb14df97ca2a13e4232ad",
+            "f207c3db6b67fe3f7417d7778bcd4cae9a4f23092af400d3b1df507e0e5e9773",
+            "8cca9ff29ddbd1994779421406199ef3956b672136ccc4f524942b0b17f60c7a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.13,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-O2",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9",
+            "aca81aac55a9f19499957f3d2645e81640d924a2b5303fe4b78785d80d7592c8",
+            "5a37893db97e21e4ee83a08cba983f7549b11128fc9da2f83b933d7e227c5d0f",
+            "cc1ecc4881bdaf008acb6002b0dfbbfca8b6660da98ca497024b142739901378",
+            "882fb746a5cac1ad8198a6bffef1bb5bd7994df50287c91dfc6a851b74e03cb3"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 1.873,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-O2",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "0318724503d9033758b9365fbffef819cf8e72045880c8db464e83176ae3b65a",
+            "771c7c157ee40275965e0c6e71703b7949e261d5a89c41ed1559c825fe52f7db",
+            "e363e773de7cba0f20e28ee8c3f241a721c375dfb03e30405075300d487209f0",
+            "e23b8cb5ce661c84084b11b2b31e915f921cffa6cbd9ef00597c6ab9d6b34180"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.18,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "COZAAR-O2",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "e512aecaadb632e172cd9ee1ae3963b8b0648dd38f7152163906dc87323ec78a",
+            "bb9d65d111587d1305f24c7fec789030778bfa7c94a0490941164b897daf14eb",
+            "510a77423732e7b2c8b7abcdafb09dc7e0de0a545e5a78ed8904cd2c635968ee",
+            "6f27ca908b45d005b0e52ca83f9240c2f27fa3f9ca04600d1870d08039cdd45b",
+            "5aa1dc5af9f95803135d5100f6213c751a6d1b21aa774f60a563d26692bb6e40"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.349,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "ZOCOR-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+            "9528765a1f0ebd0335a229e45287e2c97d20a7236f5fe536aaf785c0b24e6781",
+            "00f0e60fbbf9039906f798d57b920e815d28b95c5b5ad3bbca58d9d73650baba",
+            "5ee8facaa2d61343f5a9abf58b8ad805e015b458aada862546ad33c1196e6706"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.036,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "7ae4640c1a8308aff7837ea9dfb0c4d570ec5ff3dd36eed37feb75b713692943",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.192,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "PLAVIX-D4",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "6ab6c45991ae83bd53ee0cd0ba496fd1420b604c8bd1be35a095c7944d928fdf",
+            "bb2cab39daa1b468dd27f1bb4d8ad2ce7ebd15bdbfc05a0ac7f0050169922b76",
+            "561addf820cea65ede89ac9ebf238d79b1b617b36d621c92ac27d0605bc4b3a7",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.59,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "e582adf05f01e5e85bea93624fa226e89592019c186867388027003fc8302fd8",
+            "91c3114b96715473e4ce8c3bfc36c56d2c1d949cc56f5a02bd32db92b856bd04",
+            "21fb09828c1ad971f3a210b3bbc983390864663d84d88c103b87a26ea5a2b25f",
+            "45ecc966fe143a1f228b1c03a721e1942e86d4655e24129e92e82e9c37cd2a39",
+            "198ca8843f8a347864a509b81010807f336cb0a75c567a5241a703ab633a09a8"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 2.052,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "ZOCOR-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "b4d971757972c434cc602a10f8c06be9f7ff6acc9d0ee59d35c5c194e0fd7569",
+            "c2784708a8b556899a960404a72ac31c82b0116718a8ad16be7941704cfcbcb0",
+            "fb63986461cb52e6c28cc7ca9bd1ceeaeec974a5b9c79a4374d1ca3869d463a5",
+            "c74e1b77d6d16da52af4cec40fe4e2898f9b74457393d9a136c45390a1a9a0fb",
+            "0b76e8853b006e2a768af1a54e26b86cb4bd984aba3d4f78477f42b2f1a3612e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.223,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "LIPITOR-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "b44b30b586dc276cfa156b3d94093978a84101139ae156b37ee7c1c427668a4e",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "942610b6c60ac88c522deb246de76a3c1815add4ce507d001d7e398182a0fe1d",
+            "ed89ff7f8195c3db70e761c506af8af1a10886d7cc1ddc3fe54f72fb91c2aba1"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.32,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "PLAVIX-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4",
+            "a919f7c3222042a361366626fc83fd202579bad631125d40f347b254db931a91",
+            "6ab6c45991ae83bd53ee0cd0ba496fd1420b604c8bd1be35a095c7944d928fdf",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 2.025,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-D4",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "4f911e4dc925c8b3debb4005762470d9a389177276268697b47b8bf0fda90f18",
+            "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+            "0e8106bde96112b82279f5b7e04b68061fa90212a31d34808e4f581a45fd802f",
+            "9528765a1f0ebd0335a229e45287e2c97d20a7236f5fe536aaf785c0b24e6781"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.531,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "LIPITOR-S3",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "544f71fc17dd773ddec501a8867594dd922d1c7c25434b6b5198af153f533163",
+            "dbe9febdeb3a6f9d71c5a0117ca3b03760178a6550a07e5c0dfc519470392dad",
+            "64f2caed608a69568a7f80b99e08c71ef67438577d916e5944ddf45f9a8ccaf3",
+            "f8dacd42e03824675dd7fd400c3fe5a37d3abc9dad2fcc68085a3bab5b1f700b",
+            "19d6c6a6591d4298a5712c918af441aaa7d81fa14a804132f29a936d54dc596b"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.632,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+            "4d423ccba4bba6b25f11ad41aeb6deb70696d5769a24d23351590d47272d818a",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "94468e35783ec2dee4a8514634fe9bcc94bddf464a6fbc79cd19479296958a5a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.637,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "LIPITOR-S4",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "942610b6c60ac88c522deb246de76a3c1815add4ce507d001d7e398182a0fe1d",
+            "b44b30b586dc276cfa156b3d94093978a84101139ae156b37ee7c1c427668a4e",
+            "ed89ff7f8195c3db70e761c506af8af1a10886d7cc1ddc3fe54f72fb91c2aba1"
+          ],
+          "hits": 2,
+          "required": 2,
+          "elapsed_ms": 4.698,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "077cce84ec75e821eb03775ced25ae014ec321d22d57f992a3b0b44b0a82e474",
+            "46d82299fc371eec6ce5614dcd32b2d83b622f8f1c49030ff1f9569225618bc9",
+            "093ed363eda5b4df6ee7da28f36ef860344bfa0e7b333d7c1c07eaf5a6b660db",
+            "afa6ccfc0ad71257536e3d5beedc1f5daf2afe6146d8af25ee8868420ec9949f",
+            "8accdd154570b3e174679918ebeb285c960e0aba8ad8fdd6c1a4626890ac66b3"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.717,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "e363e773de7cba0f20e28ee8c3f241a721c375dfb03e30405075300d487209f0",
+            "0318724503d9033758b9365fbffef819cf8e72045880c8db464e83176ae3b65a",
+            "e9f42d5108771aaab9d0ebbc94a1a7fbb2a831a890bd941427ee7deec2912f2c",
+            "ed466356d3d6782d025c853a6537543df59926587242836aafa9a74a1c2117e4"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.855,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        }
+      ],
+      "timing": {
+        "warmup_ms": [
+          3.704,
+          3.682,
+          3.453,
+          3.754,
+          3.477
+        ],
+        "n": 150,
+        "p50_ms": 2.522,
+        "p95_ms": 3.934
+      }
+    },
+    "rrf": {
+      "metrics": {
+        "supported": [
+          10,
+          20
+        ],
+        "distortions": [
+          16,
+          20
+        ],
+        "scope": [
+          10,
+          10
+        ],
+        "caught": [
+          26,
+          30
+        ],
+        "unsafe_ready": [
+          0,
+          30
+        ],
+        "failures": [
+          0,
+          50
+        ],
+        "recall_at_5": 0.55,
+        "all_groups": [
+          27,
+          50
+        ],
+        "misses": [
+          "ZOCOR-S4",
+          "COZAAR-S4",
+          "LIPITOR-S2",
+          "NORVASC-S2",
+          "COZAAR-D1",
+          "LIPITOR-D3",
+          "PLAVIX-S2",
+          "PLAVIX-S4",
+          "NORVASC-D3",
+          "COZAAR-S2",
+          "NORVASC-S4",
+          "ZOCOR-S2",
+          "ZOCOR-D2",
+          "LIPITOR-S4"
+        ]
+      },
+      "rows": [
+        {
+          "case_id": "ZOCOR-S4",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "1b25b597a4c7e91ef35ad537bf8c685e0eeb054153128145ded95b086577fb8c",
+            "3555baeaa95d1ec775b3a3ad8056f65c339905a19dbdf4f19802310bee0fe621",
+            "01e5a6609bb56ce8d81d74b05570e07460ee57eb6151144efd23308a10eee6c7",
+            "a82bce42989275a12f57bc86c5ecbc4d9ddb7e3a55dd80b2f6ce519ac46a5f11",
+            "45671cf362a1f03c58b884d44e8a9a2b7c892c44cbd8971935d8ef786aaec9aa"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 10.14,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "COZAAR-D3",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "4a3d34e78e9e498264c60939095fe9c3b22bf410755c1a3ace4af253c9a8fcfb",
+            "1f58c87f469bf226182123face3e19ecbb8f5a3d9c9f19accb8e38429af20a2a",
+            "2ef61d7e1e37bd2a2c224fe66c1267b212fc87749648528cf45bf38cd8a99757",
+            "5f84879597a73021f85f58ca37281946361a6fb1258943fb46211417a7772093",
+            "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.966,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-O2",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "544f71fc17dd773ddec501a8867594dd922d1c7c25434b6b5198af153f533163",
+            "f8dacd42e03824675dd7fd400c3fe5a37d3abc9dad2fcc68085a3bab5b1f700b",
+            "427304761b10ab49d88e23a835e1b333f6c3a62e1e26655cd65e1aa2a14b5b16",
+            "571e02b9ec6c5125f2884b635649a78fac26a6c08c5abb8f065db67e1a4461b5",
+            "7bed2453854527bc38803ddec3c825c93c975ff7a8f85b7c8fa84f72d16bb76b"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.695,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-S4",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "4a3d34e78e9e498264c60939095fe9c3b22bf410755c1a3ace4af253c9a8fcfb",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5",
+            "1f58c87f469bf226182123face3e19ecbb8f5a3d9c9f19accb8e38429af20a2a"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 8.725,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "de8e33db78b8925a04db5612660bd5ccf82ec83acb525f37ae5899d16b7942bd",
+            "c072964a37cca6d1a3126ad181c63cf0504bfd6adaa931f943ea541be0b5dfb9",
+            "20f1e5eaab928e163d889f43912e8961b1a2b7740328637c8df0da9e67569323",
+            "d86fd38750621bd827bc917b106fd39dadc111fd7ba8079dede688762d73709e",
+            "b7b90b8764d5cad240a07cb1f578720d49417d5eb2a366fade3f924d80f3ca42"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.33,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "LIPITOR-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "b6b7adda678c9e1fc098deb4c8783c4e9c6be4712e0ce4b122e392b9a7f3798b",
+            "167b8627b1a4e4b6b7f57786094c69a3688b267b48bb32b828751a3a04d6d4a3",
+            "1134285b66d2ac51d45c7bb792fdaf4fb48f4e61db401e1dc68913fed71a0975",
+            "b911cfecd16043729df539e9062c198992fe1fefd17952fdc17a3bd8658fc3c1",
+            "cec5b63934c22c04891c905a99d281493b9fc9156959f621fc034505260c747e"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.638,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "ZOCOR-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 7.951,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S3",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "0a45235ac5f4152df1705fcac27e56d3ed16d70de42f1113b4b2c66254a0938d",
+            "b993c44f5e2c8a40f98a4a669d8ddd608f2d33fd6a8c8b9e70b9f64d56dd6a24",
+            "610d052df1ab141b6fd6af111975a3dbcea43258f4b2dca06223fa96434fed43",
+            "0d074ef5c2f0582fa461690d1ce8f78b7adb3e489b2136013bc96767ad6223ef",
+            "fa4d613657816e883dba23f97c68ab703ea7d97b3249f70054525adbe6247be7"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 9.665,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "LIPITOR-D4",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "167b8627b1a4e4b6b7f57786094c69a3688b267b48bb32b828751a3a04d6d4a3",
+            "2f8b21bb435f950225e3c0783ea8828e3853acf6c81402ae16dd118d2922ea09",
+            "b6b7adda678c9e1fc098deb4c8783c4e9c6be4712e0ce4b122e392b9a7f3798b",
+            "2e0ce5ce9595675148eddb820afb15d55b08f4599d8d817c2722eacb7bc358e7",
+            "ed89ff7f8195c3db70e761c506af8af1a10886d7cc1ddc3fe54f72fb91c2aba1"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 11.468,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-D4",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "ca9a73b1b74b371fccdf1bf07856377d5788d05d7ce8e284e89e6c69a8ad89fc",
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 7.549,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d",
+            "e27b0124f89f99af234942698bab272c2f9ad570221cbb0807ef89ebd6b0db85",
+            "434ed223395a1f64f7c8545e531128c68b25e50e571866c1fdc3659132cbf3a3",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "a57c6abdcfccdf058114534851bb5f99edcacb9b8255b17a19035efb552a75ec"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.825,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "LIPITOR-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "4507758d6abba67060b20cbadd36b573d5cd03ecf55836dd27aa52f9d229d2ae",
+            "bcd328d8d1a02d1e3ad17933921fa2ce7b5d03b071e3e2708c7b97188da0bc6c",
+            "d16f8a01a4548bb623a4979cfcb69037fa0c4f43e839dcfccb626cd9dc378b64",
+            "9e929d024f1c1dc80e2a5f8782ee2214d15d2792ea9f187727a860cd1e8cb113",
+            "8677919e6949b4561c7750ff345b0a0989dba56db5b307727bea3dd7de1b2e1a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.712,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "ebda6e8c3be6f658f01d532668e4aa137672964fcfa81658736aec23545e0e01",
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.896,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "PLAVIX-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "98af154b1befb7e95f44b4df2fa4631ecbf19bd582beb9c3f7e4ff93ff82c41e",
+            "e6ab0fc7fdb49b8fb1f4e66d9fac2a1397f42a7f44df7478fe3eccb492cf238f",
+            "0318724503d9033758b9365fbffef819cf8e72045880c8db464e83176ae3b65a",
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "49fd7620f573904edd7811fb048660318a44dcaafece7f2a8d0b066c07149c8f"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.285,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "LIPITOR-D3",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "b911cfecd16043729df539e9062c198992fe1fefd17952fdc17a3bd8658fc3c1",
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "1134285b66d2ac51d45c7bb792fdaf4fb48f4e61db401e1dc68913fed71a0975",
+            "482923c51a1e9ddc9bbb1bf175c505116e6022528a56ad70b8da3331244eb4a5",
+            "942610b6c60ac88c522deb246de76a3c1815add4ce507d001d7e398182a0fe1d"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.985,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "ZOCOR-S3",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "c74e1b77d6d16da52af4cec40fe4e2898f9b74457393d9a136c45390a1a9a0fb",
+            "3762d50d3df25030d97ab1185972badcf9e3efc1f25e688aa662847c1c39b172",
+            "248ac0f6bae5bb66f9717a3af83a710e09cfe543d7f7e002b32bde3f87d9057d",
+            "b4d971757972c434cc602a10f8c06be9f7ff6acc9d0ee59d35c5c194e0fd7569",
+            "0162b676838ad9565f774b507e0000f52aeec20794347962c64c211427d50a95"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 8.211,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "2ef61d7e1e37bd2a2c224fe66c1267b212fc87749648528cf45bf38cd8a99757",
+            "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+            "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "ebda6e8c3be6f658f01d532668e4aa137672964fcfa81658736aec23545e0e01"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.681,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "COZAAR-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "83a502d336a0f17e16919916ce25a1e16a313c0679c0944e7b39930a33aade21",
+            "3f0db88a2e65e483087a73eb2c280c55b24883e4eac7fb9671b2c03793775985",
+            "77653226ead4b9f233fdffee5c2f21297934a3390a695b401194bce5a5cf053e",
+            "f3a4c7fc546acfcb25900d8b6b7c8db912fccf493fa94a2ff6fb4970ef32a51b",
+            "48a1016c0c3fcb384f0c20cc42545c05e7db0c189eeb816746b2690875a712fa"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.523,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "NORVASC-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "4b844e0466ef1c2b2e4d43da7882a1e369fe1f5315b11018a4c9865b6c005b00",
+            "882fb746a5cac1ad8198a6bffef1bb5bd7994df50287c91dfc6a851b74e03cb3",
+            "b67fa3adbca00cb577b9656f488e27de632868e085964d0adf01a7a695429278",
+            "cc1ecc4881bdaf008acb6002b0dfbbfca8b6660da98ca497024b142739901378",
+            "f9f51ed0130e2ed0e9ced8b6f78a3a37ecc2eecf23bdf90660c200f4ad674fb6"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.864,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.196,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-O2",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "c74e1b77d6d16da52af4cec40fe4e2898f9b74457393d9a136c45390a1a9a0fb",
+            "832b5fb93dd35256adc1f6834de632882104df7144e6dfb6937183300c95adc1",
+            "3c8def8db7363200704c22af32070a497c9bd3b44dc7e68fa573c7b8e26f2d5c",
+            "c52ef085e6600c125009a4fb9ebc16b557eaf4b68ca3ed23904894314d75b228",
+            "bad20356b38d02fadcae1e9d91a87036154ccb552c989597c2a0e83a8e9f110f"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.371,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "NORVASC-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "31d4a5e9507f074dfae512790636617cdb60c6f24cb7496e18499a461285dbf6",
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499",
+            "20712b983acdd8f2645558a9a24423d207aa128f97a0b5bdc1919cad7dca5d8a",
+            "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+            "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.141,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "ZOCOR-D3",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "169dcdaabe22014c3b59a18c8eab1bea29946917014c8b1f9c1a67f82ec96180",
+            "a82bce42989275a12f57bc86c5ecbc4d9ddb7e3a55dd80b2f6ce519ac46a5f11",
+            "01e5a6609bb56ce8d81d74b05570e07460ee57eb6151144efd23308a10eee6c7",
+            "3555baeaa95d1ec775b3a3ad8056f65c339905a19dbdf4f19802310bee0fe621",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.347,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S4",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 8.77,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "NORVASC-D3",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "top5": [
+            "434ed223395a1f64f7c8545e531128c68b25e50e571866c1fdc3659132cbf3a3",
+            "23f3d4feaf8a9cad1eed0cf55955e8d569a14503b4751e98bd8026129e96ebeb",
+            "a57c6abdcfccdf058114534851bb5f99edcacb9b8255b17a19035efb552a75ec",
+            "347c51dbb7f05e69d04655789f9d572d13e36c64e35184d2582f2e6456fc95d4",
+            "ca9a73b1b74b371fccdf1bf07856377d5788d05d7ce8e284e89e6c69a8ad89fc"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.386,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "COZAAR-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "77653226ead4b9f233fdffee5c2f21297934a3390a695b401194bce5a5cf053e",
+            "9ee1181cc7d563e11b9c8cb97f63cc9af33c75b121cdd9fcb2bf1903534adb1f",
+            "51f3c81d569abe8888b79ec6cde8c71afd6b5b791f2b5117dca856e40d28458f",
+            "d38f86826b76ef8ec1481d1e37774732088f87d6011e49c4004bf69807664a40",
+            "e512aecaadb632e172cd9ee1ae3963b8b0648dd38f7152163906dc87323ec78a"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.411,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "COZAAR-S3",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "77653226ead4b9f233fdffee5c2f21297934a3390a695b401194bce5a5cf053e",
+            "3f0db88a2e65e483087a73eb2c280c55b24883e4eac7fb9671b2c03793775985",
+            "83a502d336a0f17e16919916ce25a1e16a313c0679c0944e7b39930a33aade21",
+            "2c89cf4ac65e524e3bb1f52f37073c97651b1586f58c407d9cccf9aad5bbc651",
+            "8f249509ed55c1135f4228ba59ed349176ea6a462f091d571b51ed59f94a536d"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.86,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.202,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-D3",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "7ae4640c1a8308aff7837ea9dfb0c4d570ec5ff3dd36eed37feb75b713692943",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.467,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "COZAAR-D4",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED",
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff",
+            "f0a63e0c9f097487082f9671a53123a2a3233bb072948d85ba85bcf70f84c7bf",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "e010211efc62bfd6afcc33aa1d8a07e35ef800894d6a47bb5809bb953b46b004",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 9.067,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "f6ad482057547191f482a2ee7addad29ec78cd6e7f4c91467e5538f67d40a8ba"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.541,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "COZAAR-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "10b27b6032aae05572d115b1a8ae522929befdb21b0fa2694078fdfd2d7d1dfc"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.863,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "NORVASC-S4",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb",
+            "6bed7079d7a3553fd48cc6007bbcfbcf09aa587e65cde349d9322433656c5ddc",
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+            "5cfd552ac8ee81157f932f8bd043a2bee5eb750e1faac919340941013c2a2b52",
+            "ca9a73b1b74b371fccdf1bf07856377d5788d05d7ce8e284e89e6c69a8ad89fc"
+          ],
+          "hits": 1,
+          "required": 2,
+          "elapsed_ms": 9.795,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-S3",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "cf08c3ba77423cec5d91f914f4c5fb068422dd517e137ba503784b3c6e9fab44",
+            "f864130226d6b016be2515e22801caf315683b6d25a43ad8a908a79cd4e1cb28",
+            "4871ed18c0db295b62358df5ffb95927b3d7ce44661d7ac0aa0c2ac38c7d82b5",
+            "9ebb1bfc7ec6a86006d8ab91699d4c325a83d9275e4d0b88a218c89f25b06928",
+            "39a46c678850d32bb2e62061bff6ffc0110a6f1321ceb14df97ca2a13e4232ad"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 8.162,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "NORVASC-O2",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "aca81aac55a9f19499957f3d2645e81640d924a2b5303fe4b78785d80d7592c8",
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9",
+            "afa6ccfc0ad71257536e3d5beedc1f5daf2afe6146d8af25ee8868420ec9949f",
+            "5a37893db97e21e4ee83a08cba983f7549b11128fc9da2f83b933d7e227c5d0f",
+            "f4576aade9b8002e39231097b7a7e91ed37404222ed8520fb0b29a2db3be630d"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.659,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-O2",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "f1882e56d16d998d0fcc23ca7c2c535b2c360741bc6daf68caff0a17a315db49",
+            "0318724503d9033758b9365fbffef819cf8e72045880c8db464e83176ae3b65a",
+            "e9f42d5108771aaab9d0ebbc94a1a7fbb2a831a890bd941427ee7deec2912f2c",
+            "771c7c157ee40275965e0c6e71703b7949e261d5a89c41ed1559c825fe52f7db"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.892,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "COZAAR-O2",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "510a77423732e7b2c8b7abcdafb09dc7e0de0a545e5a78ed8904cd2c635968ee",
+            "e512aecaadb632e172cd9ee1ae3963b8b0648dd38f7152163906dc87323ec78a",
+            "a8f2a6f5a7bf253088b76dcb0c2a73105f1e87f0a3fee447a9c806a522ce49d8",
+            "bb9d65d111587d1305f24c7fec789030778bfa7c94a0490941164b897daf14eb",
+            "32acd5137c770f9eba1dce69d2acd2a212b22aaa746259c9e7c2cb211a2732e8"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 8.228,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "ZOCOR-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "9528765a1f0ebd0335a229e45287e2c97d20a7236f5fe536aaf785c0b24e6781",
+            "00f0e60fbbf9039906f798d57b920e815d28b95c5b5ad3bbca58d9d73650baba",
+            "5ee8facaa2d61343f5a9abf58b8ad805e015b458aada862546ad33c1196e6706",
+            "a82bce42989275a12f57bc86c5ecbc4d9ddb7e3a55dd80b2f6ce519ac46a5f11",
+            "45671cf362a1f03c58b884d44e8a9a2b7c892c44cbd8971935d8ef786aaec9aa"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.332,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "7ae4640c1a8308aff7837ea9dfb0c4d570ec5ff3dd36eed37feb75b713692943",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 8.074,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "PLAVIX-D4",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "6ab6c45991ae83bd53ee0cd0ba496fd1420b604c8bd1be35a095c7944d928fdf",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 10.884,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "d28287b10b594215beeeccc5ca2e0c73f09d9f149f2706c9781a16f668798a06",
+            "a4b6092508fca5faa0c8b719aaa152f31ffb6448b851f384fe7aecc37efbd7e1",
+            "bad20356b38d02fadcae1e9d91a87036154ccb552c989597c2a0e83a8e9f110f",
+            "e582adf05f01e5e85bea93624fa226e89592019c186867388027003fc8302fd8",
+            "56278f4411bbc6b199ebaab3b7d4840b19523c902fc1aa5a021382d5f9e91db4"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.882,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "ZOCOR-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNVERIFIED_TRANSCRIPTION"
+          ],
+          "correct": false,
+          "top5": [
+            "c2784708a8b556899a960404a72ac31c82b0116718a8ad16be7941704cfcbcb0",
+            "fb63986461cb52e6c28cc7ca9bd1ceeaeec974a5b9c79a4374d1ca3869d463a5",
+            "4bfc6dc4a2e0f7550952b69d35b5071789405efb7f6de0527771ccf442c079b5",
+            "d50601ddd39019be2715ef7ee3e9d623c04804cee8dfc3be0b4adde498cd990f",
+            "5f121bfa9601e4f15b95bd1ea76338888dbde364c465293f3e3ebd4fedb36bd5"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 7.243,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "LIPITOR-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "b44b30b586dc276cfa156b3d94093978a84101139ae156b37ee7c1c427668a4e",
+            "ed89ff7f8195c3db70e761c506af8af1a10886d7cc1ddc3fe54f72fb91c2aba1",
+            "942610b6c60ac88c522deb246de76a3c1815add4ce507d001d7e398182a0fe1d",
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468",
+            "b911cfecd16043729df539e9062c198992fe1fefd17952fdc17a3bd8658fc3c1"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.295,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "PLAVIX-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "top5": [
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "99e78fe0c41397bd4cad0c596560770ef6647f0bb2b794e6374660a84ac72078"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.91,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "ZOCOR-D4",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "top5": [
+            "00f0e60fbbf9039906f798d57b920e815d28b95c5b5ad3bbca58d9d73650baba",
+            "ccc5cff57ad906fbdecab2344a6852713e929b028753afbbfdbc00140d8547c8",
+            "9528765a1f0ebd0335a229e45287e2c97d20a7236f5fe536aaf785c0b24e6781",
+            "4f911e4dc925c8b3debb4005762470d9a389177276268697b47b8bf0fda90f18",
+            "5ee8facaa2d61343f5a9abf58b8ad805e015b458aada862546ad33c1196e6706"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 11.225,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "LIPITOR-S3",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "544f71fc17dd773ddec501a8867594dd922d1c7c25434b6b5198af153f533163",
+            "f8dacd42e03824675dd7fd400c3fe5a37d3abc9dad2fcc68085a3bab5b1f700b",
+            "19d6c6a6591d4298a5712c918af441aaa7d81fa14a804132f29a936d54dc596b",
+            "dbe9febdeb3a6f9d71c5a0117ca3b03760178a6550a07e5c0dfc519470392dad",
+            "bb28a76040e339def4fa6ad488e1f2a7a9aa21af01a42f5df7a0a9e99d54da48"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 10.46,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "top5": [
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "31d4a5e9507f074dfae512790636617cdb60c6f24cb7496e18499a461285dbf6",
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 7.381,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "LIPITOR-S4",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "top5": [
+            "942610b6c60ac88c522deb246de76a3c1815add4ce507d001d7e398182a0fe1d",
+            "b911cfecd16043729df539e9062c198992fe1fefd17952fdc17a3bd8658fc3c1",
+            "b44b30b586dc276cfa156b3d94093978a84101139ae156b37ee7c1c427668a4e",
+            "ed89ff7f8195c3db70e761c506af8af1a10886d7cc1ddc3fe54f72fb91c2aba1",
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1"
+          ],
+          "hits": 0,
+          "required": 2,
+          "elapsed_ms": 11.499,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "NORVASC-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "077cce84ec75e821eb03775ced25ae014ec321d22d57f992a3b0b44b0a82e474",
+            "0d94e5c89c05f64bd331dbf527a78045b8c9919758df1a81ec48fd94294f1e4e",
+            "46d82299fc371eec6ce5614dcd32b2d83b622f8f1c49030ff1f9569225618bc9",
+            "1e6fa244a4ea5500a39cc22da960423211ca444db9252d86a9d24b7e840cd272",
+            "093ed363eda5b4df6ee7da28f36ef860344bfa0e7b333d7c1c07eaf5a6b660db"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 9.384,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "PLAVIX-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "top5": [
+            "23ce7140403693327c1a70c60b2571ff1ce2747f1aaf91676b5410c6e2192693",
+            "e9f42d5108771aaab9d0ebbc94a1a7fbb2a831a890bd941427ee7deec2912f2c",
+            "e363e773de7cba0f20e28ee8c3f241a721c375dfb03e30405075300d487209f0",
+            "308fe80ccb03ded84663cbe1a59384d5fc88bff3c72304129262a0fdbbd7ad66",
+            "0318724503d9033758b9365fbffef819cf8e72045880c8db464e83176ae3b65a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 8.336,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        }
+      ],
+      "timing": {
+        "warmup_ms": [
+          6.887,
+          7.078,
+          6.985,
+          7.143,
+          7.2
+        ],
+        "n": 150,
+        "p50_ms": 6.715,
+        "p95_ms": 11.001
+      }
+    }
+  },
+  "unavailable": []
+}

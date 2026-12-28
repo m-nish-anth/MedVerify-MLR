@@ -1,0 +1,15 @@
+{
+  "pages": 200,
+  "blocks": 2000,
+  "unchanged": 1999,
+  "changed": [
+    "p0007"
+  ],
+  "seconds": 0.010596000000077765,
+  "body_manifest": "f558bb74e8f79ecd43cf94d5fcd88eade7b1ae22d6072b58e06220985ad396aa",
+  "comparator": "global replacement on a repeated-number stress fixture",
+  "subset": 20,
+  "collateral": 19,
+  "comparator_seconds": 5.699999746866524e-06,
+  "model_tokens": 0
+}

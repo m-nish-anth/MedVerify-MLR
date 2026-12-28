@@ -1,0 +1,49 @@
+name: Verify MedVerify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MODEL_MODE: fixture
+      SEARCH_BACKEND: fixture
+      ALLOW_NETWORK: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.14"
+      - run: uv sync --frozen
+      - run: uv run playwright install --with-deps chromium --only-shell
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run mypy app review sources engine tools evals
+      - run: uv run pytest -q --disable-socket --allow-unix-socket --allow-hosts=127.0.0.1,::1,localhost -m 'not browser and not postgres and not integration and not dense'
+      - run: uv run pytest -q -m 'browser or integration'
+      - run: uv run python -m app.cli seed && uv run python -m app.cli preflight
+      - run: uv run python -m app.cli evaluate --set locked --modes bm25 --output report.json
+      - run: uv run python -m evals.gate report.json
+      - run: docker compose up -d --wait db
+      - name: Exercise PostgreSQL migration and role
+        env:
+          MIGRATION_DATABASE_URL: postgresql+psycopg://migrator:local_admin@127.0.0.1:55432/medverify
+          DATABASE_URL: postgresql+psycopg://medverify_app:local_training@127.0.0.1:55432/medverify
+          TEST_POSTGRES_URL: postgresql+psycopg://medverify_app:local_training@127.0.0.1:55432/medverify
+          EMBEDDED_WORKER: "false"
+        run: uv run alembic upgrade head && uv run python -m app.cli seed && uv run pytest -q -m postgres
+      - run: docker compose up --build --detach api worker
+      - run: uv run python -m tools.smoke http://127.0.0.1:8000
+      - if: startsWith(github.ref, 'refs/tags/')
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: medverify:local
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: developer-evaluation
+          path: report.json
+      - if: always()
+        run: docker compose down -v

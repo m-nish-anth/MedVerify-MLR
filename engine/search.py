@@ -1,0 +1,379 @@
+"""Scoped lexical and exact dense retrieval over immutable DailyMed blocks."""
+
+import argparse
+import json
+import os
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+import httpx
+import numpy as np
+import sqlalchemy as sa
+from pgvector.sqlalchemy import Vector
+from rank_bm25 import BM25Okapi
+
+from sources.manifest import PRODUCTS, load
+from sources.parse_spl import Block, Label, digest
+
+MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
+MODEL_REV = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+FILES = {
+    "onnx/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+}
+TOKEN = re.compile(r"\d{4,5}-\d{3,4}-\d{2}|\d+(?:\.\d+)?|[^\W\d_]+|[≤≥<>%]")
+
+
+def chunk_table(metadata: sa.MetaData) -> sa.Table:
+    """Public index. Only the migration identity should have INSERT rights."""
+    if "chunk" in metadata.tables:
+        return metadata.tables["chunk"]
+    return sa.Table(
+        "chunk",
+        metadata,
+        sa.Column("index_id", sa.String(64), primary_key=True),
+        sa.Column("source_id", sa.String(96), primary_key=True),
+        sa.Column("id", sa.String(64), primary_key=True),
+        sa.Column("block_id", sa.String(64), nullable=False),
+        sa.Column("start", sa.Integer, nullable=False),
+        sa.Column("end", sa.Integer, nullable=False),
+        sa.Column("text_hash", sa.String(64), nullable=False),
+        sa.Column("embedding", Vector(384).with_variant(sa.JSON(), "sqlite"), nullable=False),
+        sa.CheckConstraint('start >= 0 AND "end" > start', name="ck_chunk_bounds"),
+    )
+
+
+@dataclass(frozen=True)
+class Hit:
+    block: Block
+    score: float
+    bm25_rank: int | None
+    dense_rank: int | None
+    mode: str
+    index_id: str
+    start: int
+    end: int
+
+
+@dataclass(frozen=True)
+class Chunk:
+    id: str
+    block: Block
+    start: int
+    end: int
+    text: str
+
+
+def tokens(value: str) -> list[str]:
+    parts = TOKEN.findall(value.casefold())
+    return parts + [s.replace("-", "") for s in parts if "-" in s]
+
+
+def _directory() -> Path:
+    return Path(os.getenv("MEDVERIFY_MODEL_DIR", ".cache/medverify/minilm"))
+
+
+def cache() -> None:
+    """Only explicit offline preparation downloads weights. Search never calls this."""
+    root = _directory()
+    root.mkdir(parents=True, exist_ok=True)
+    for name, sha in FILES.items():
+        target = root / Path(name).name
+        if target.exists() and digest(target.read_bytes()) == sha:
+            continue
+        with httpx.stream(
+            "GET",
+            f"https://huggingface.co/{MODEL_ID}/resolve/{MODEL_REV}/{name}",
+            timeout=90,
+            follow_redirects=True,
+        ) as response:
+            response.raise_for_status()
+            data = bytearray()
+            for piece in response.iter_bytes():
+                data.extend(piece)
+                if len(data) > 91_000_000:
+                    raise ValueError("MODEL_TOO_LARGE")
+            if digest(bytes(data)) != sha:
+                raise ValueError("MODEL_HASH_MISMATCH")
+        temp = target.with_suffix(".part")
+        temp.write_bytes(data)
+        temp.replace(target)
+
+
+@lru_cache(maxsize=4)
+def _verify(files: tuple[tuple[Path, str, int, int], ...]) -> bool:
+    if not all(digest(path.read_bytes()) == sha for path, sha, _, _ in files):
+        raise ValueError("MODEL_HASH_MISMATCH")
+    return True
+
+
+def _files() -> bool:
+    paths = [(_directory() / Path(name).name, sha) for name, sha in FILES.items()]
+    if not all(path.is_file() for path, _ in paths):
+        return False
+    return _verify(tuple((p, s, p.stat().st_mtime_ns, p.stat().st_size) for p, s in paths))
+
+
+def _backend() -> str:
+    backend = os.getenv("SEARCH_BACKEND", "fixture")
+    if backend not in {"fixture", "onnx", "pgvector"}:
+        raise ValueError("UNKNOWN_SEARCH_BACKEND")
+    return backend
+
+
+def dense_available() -> bool:
+    return _backend() != "fixture" and _files()
+
+
+@lru_cache(maxsize=1)
+def _tokenizer():
+    from tokenizers import Tokenizer
+
+    config = json.loads((_directory() / "tokenizer.json").read_bytes())
+    config["truncation"] = None
+    config["padding"] = None
+    tokenizer = Tokenizer.from_str(json.dumps(config))
+    return tokenizer.compile() if hasattr(tokenizer, "compile") else tokenizer
+
+
+@lru_cache(maxsize=1)
+def _model():
+    import onnxruntime as ort
+
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = 4
+    return ort.InferenceSession(
+        str(_directory() / "model.onnx"), sess_options=opts, providers=["CPUExecutionProvider"]
+    )
+
+
+def _encode(texts: list[str]) -> np.ndarray:
+    """Mean pool non-padding tokens, then normalize for exact cosine ranking."""
+    ids = [_tokenizer().encode(text).ids for text in texts]
+    order = sorted(range(len(ids)), key=lambda i: len(ids[i]))
+    vectors = np.empty((len(ids), 384), dtype=np.float32)
+    for start in range(0, len(order), 16):
+        batch = order[start : start + 16]
+        width = len(ids[batch[-1]])
+        if width > 256:
+            raise ValueError("EMBEDDING_CONTEXT_EXCEEDED")
+        x = np.zeros((len(batch), width), dtype=np.int64)
+        mask = np.zeros_like(x)
+        for i, idx in enumerate(batch):
+            x[i, : len(ids[idx])] = ids[idx]
+            mask[i, : len(ids[idx])] = 1
+        out = _model().run(
+            None, {"input_ids": x, "attention_mask": mask, "token_type_ids": np.zeros_like(x)}
+        )[0]
+        pooled = (out * mask[:, :, None]).sum(axis=1) / mask.sum(axis=1, keepdims=True)
+        vectors[batch] = pooled / np.linalg.norm(pooled, axis=1, keepdims=True)
+    if not np.isfinite(vectors).all():
+        raise ValueError("INVALID_EMBEDDING")
+    return vectors
+
+
+def _chunks(label: Label, dense: bool) -> list[Chunk]:
+    chunks = []
+
+    def offsets(text: str) -> list[tuple[int, int]]:
+        if dense:
+            return [
+                m.span()
+                for m in re.finditer(r"\S+", text)
+                for _ in _tokenizer().encode(m.group(), add_special_tokens=False).ids
+            ]
+        return [m.span() for m in TOKEN.finditer(text)]
+
+    for b in label.blocks:
+        if b.missing_references:
+            continue
+        context = [b.heading] + [label.by_id[q].text for q in b.qualifiers]
+        # Index derived identifiers for split-column tables, never include them in quotes.
+        context += [p.ndc for p in label.packs if p.block_id == b.id and p.ndc not in b.text]
+        prefix = " ".join(context) + " "
+        spans = offsets(b.text)
+        overhead = len(offsets(prefix))
+        if not spans or overhead >= 220:
+            continue
+        size = max(32, 180 - overhead)
+        if b.kind in ("row", "header", "list"):
+            if overhead + len(spans) > 254:
+                continue
+            size = len(spans)
+        i = 0
+        while i < len(spans):
+            j = min(i + size, len(spans))
+            if j < len(spans):
+                j = next((n for n in range(j, i + 31, -1) if b.text[spans[n - 1][1] - 1] in ".!?"), j)
+            a = spans[i][0] if i else 0
+            z = spans[j - 1][1] if j < len(spans) else len(b.text)
+            full = prefix + b.text[a:z]
+            if len(offsets(full)) <= 254:
+                chunks.append(Chunk(digest(f"{b.id}-{a}-{z}-{full}"), b, a, z, full))
+            if j == len(spans):
+                break
+            i = j - 30
+    return chunks
+
+
+class Index:
+    def __init__(self, label: Label, dense: bool):
+        self.chunks = _chunks(label, dense)
+        if not self.chunks:
+            raise ValueError("EMPTY_INDEX")
+        self.by_id = {c.id: c for c in self.chunks}
+        self.source_id = label.source_id
+        self.id = digest(
+            label.manifest_hash + (MODEL_REV if dense else "fixture") + "".join(self.by_id)
+        )
+        self.bm25 = BM25Okapi([tokens(c.text) for c in self.chunks])
+        self.vectors: np.ndarray | None = None
+
+    def embeddings(self) -> np.ndarray:
+        if self.vectors is None:
+            self.vectors = _encode([c.text for c in self.chunks])
+        return self.vectors
+
+
+@lru_cache(maxsize=12)
+def _index(product: str, manifest: str, dense: bool) -> Index:
+    label = load(product)
+    if label.manifest_hash != manifest:
+        raise ValueError("INDEX_MANIFEST_MISMATCH")
+    return Index(label, dense)
+
+
+def _rank(index: Index, scores: np.ndarray, positive: bool = False) -> dict[str, float]:
+    pairs = [
+        (c.id, float(s)) for c, s in zip(index.chunks, scores, strict=True) if s > 0 or not positive
+    ]
+    return dict(sorted(pairs, key=lambda pair: (-pair[1], pair[0]))[:20])
+
+
+def fuse(*branches: list[str]) -> dict[str, float]:
+    scores: dict[str, float] = {}
+    for branch in branches:
+        for rank, cid in enumerate(list(dict.fromkeys(branch))[:20], 1):
+            scores[cid] = scores.get(cid, 0.0) + 1 / (60 + rank)
+    return dict(sorted(scores.items(), key=lambda pair: (-pair[1], pair[0])))
+
+
+_TABLE = chunk_table(sa.MetaData())
+
+
+@lru_cache(maxsize=2)
+def _database(url: str) -> sa.Engine:
+    if not url.startswith(("postgresql+psycopg://", "postgresql://")):
+        raise ValueError("REQUIRES_POSTGRES")
+    return sa.create_engine(
+        url.replace("postgresql://", "postgresql+psycopg://", 1),
+        pool_size=2,
+        max_overflow=1,
+        pool_pre_ping=True,
+        hide_parameters=True,
+    )
+
+
+def _scope(index: Index):
+    return sa.and_(_TABLE.c.source_id == index.source_id, _TABLE.c.index_id == index.id)
+
+
+def _check_index(conn: sa.Connection, index: Index) -> None:
+    actual = conn.execute(sa.select(_TABLE.c.id, _TABLE.c.text_hash).where(_scope(index))).all()
+    if dict(actual) != {c.id: digest(c.text) for c in index.chunks}:
+        raise ValueError("INDEX_MANIFEST_MISMATCH")
+
+
+def populate(conn: sa.Connection, label: Label) -> int:
+    if not _files() or conn.dialect.name != "postgresql":
+        raise ValueError("POSTGRES_AND_MODEL_REQUIRED")
+    index = _index(label.product, label.manifest_hash, True)
+    if not conn.scalar(sa.select(sa.func.count()).select_from(_TABLE).where(_scope(index))):
+        conn.execute(
+            _TABLE.insert(),
+            [
+                dict(
+                    source_id=label.source_id,
+                    index_id=index.id,
+                    id=c.id,
+                    block_id=c.block.id,
+                    start=c.start,
+                    end=c.end,
+                    text_hash=digest(c.text),
+                    embedding=v,
+                )
+                for c, v in zip(index.chunks, index.embeddings(), strict=True)
+            ],
+        )
+    _check_index(conn, index)
+    return len(index.chunks)
+
+
+def _pg_rank(index: Index, vector: np.ndarray) -> dict[str, float]:
+    db = _database(os.environ["DATABASE_URL"])
+    with db.connect() as conn:
+        _check_index(conn, index)
+        distance = _TABLE.c.embedding.cosine_distance(vector)
+        query = (
+            sa.select(_TABLE.c.id, distance)
+            .where(_scope(index))
+            .order_by(distance, _TABLE.c.id)
+            .limit(20)
+        )
+        return {cid: 1.0 - float(dist) for cid, dist in conn.execute(query)}
+
+
+def search(label: Label, query: str, mode: str = "rrf", k: int = 5) -> list[Hit]:
+    """Tenant and active source must be resolved by the caller before entering this adapter."""
+    if mode not in {"rrf", "bm25", "dense", "fixture"} or not 1 <= k <= 20 or not query.strip():
+        raise ValueError("INVALID_SEARCH")
+    dense = mode != "fixture" and dense_available()
+    index = _index(label.product, label.manifest_hash, dense)
+    if not dense and mode != "bm25":
+        mode = "fixture"
+    lexical = {} if mode == "dense" else _rank(index, index.bm25.get_scores(tokens(query)), True)
+    semantic: dict[str, float] = {}
+    if mode in {"dense", "rrf"}:
+        vector = _encode([query])[0]
+        semantic = (
+            _pg_rank(index, vector)
+            if _backend() == "pgvector"
+            else _rank(index, index.embeddings() @ vector)
+        )
+    ranked = fuse(list(lexical), list(semantic)) if mode == "rrf" else (lexical or semantic)
+    lexical_ranks = {cid: r for r, cid in enumerate(lexical, 1)}
+    dense_ranks = {cid: r for r, cid in enumerate(semantic, 1)}
+    found: dict[str, Hit] = {}
+    for cid, score in ranked.items():
+        c = index.by_id[cid]
+        found.setdefault(
+            c.block.id,
+            Hit(
+                c.block,
+                score,
+                lexical_ranks.get(cid),
+                dense_ranks.get(cid),
+                mode,
+                index.id,
+                c.start,
+                c.end,
+            ),
+        )
+        if len(found) >= k:
+            break
+    return list(found.values())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("cache", "index"))
+    if parser.parse_args().action == "cache":
+        cache()
+        print("Verified", MODEL_ID, MODEL_REV)
+    else:
+        database = _database(os.getenv("MIGRATION_DATABASE_URL") or os.environ["DATABASE_URL"])
+        with database.begin() as connection:
+            for name in PRODUCTS:
+                print(name, populate(connection, load(name)))

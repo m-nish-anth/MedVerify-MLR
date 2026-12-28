@@ -1,0 +1,41 @@
+[project]
+name = "medverify-mlr"
+version = "0.1.0"
+description = "Synthetic MLR preflight with versioned evidence and single-block revisions"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.116", "uvicorn[standard]", "pydantic>=2.11", "httpx",
+    "sqlalchemy>=2.0", "alembic", "psycopg[binary]", "pgvector", "rfc8785",
+    "jinja2", "defusedxml", "rank-bm25", "numpy", "onnxruntime", "tokenizers",
+    "langgraph>=1", "langgraph-checkpoint-sqlite", "langgraph-checkpoint-postgres",
+    "fastmcp>=2.12", "python-dotenv", "python-docx", "reportlab", "python-multipart",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-cov", "pytest-socket", "ruff", "mypy", "playwright", "pypdf", "pillow"]
+judge = ["ragas", "langchain-openai"]
+reference = ["sentence-transformers"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["browser: headless browser journeys", "postgres: disposable PostgreSQL integration", "integration: process-level tests", "dense: requires cached model files"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 104
+extend-exclude = ["tmp"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","UP"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = "(^tmp/|^\\.venv/)"
