@@ -1,0 +1,53 @@
+[
+  {
+    "product": "JANUVIA",
+    "version": 72,
+    "setid": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+    "spl_id": "72d167c5-63e5-486a-933a-44bc620f3d60",
+    "raw_hash": "dc88a258b21a736f416498453a617788b80bd0e81e01b888242b09891305a27a",
+    "effective_date": "2024-11-14",
+    "published_date": "2026-12-09",
+    "retrieved_at": "2026-12-29T12:52:09+00:00",
+    "labeler": "Merck Sharp & Dohme LLC",
+    "title": "JANUVIA (SITAGLIPTIN) TABLET, FILM COATED [MERCK SHARP & DOHME LLC]",
+    "dosage_form": "TABLET, FILM COATED",
+    "xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f85a48d0-0407-4c50-b0fa-7673a160bf01.xml",
+    "discovery_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=JANUVIA&name_type=brand",
+    "history_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f85a48d0-0407-4c50-b0fa-7673a160bf01/history.json",
+    "manifest_hash": "eb1a2fb0cafe539c24eaa2cf9d069384dbcd8e7a0e58aa67c3e2971ce8b80ac9"
+  },
+  {
+    "product": "VIAGRA",
+    "version": 6,
+    "setid": "d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+    "spl_id": "dcf22623-9736-40dd-8313-394101f02fdc",
+    "raw_hash": "ce1c4b34bd3137d749b7aa8ff6adeac27eccfa659b40a58441af9d4219b43437",
+    "effective_date": "2023-11-17",
+    "published_date": "2026-02-13",
+    "retrieved_at": "2026-12-29T12:52:13+00:00",
+    "labeler": "Viatris Specialty LLC",
+    "title": "VIAGRA (SILDENAFIL CITRATE) TABLET, FILM COATED [VIATRIS SPECIALTY LLC]",
+    "dosage_form": "TABLET, FILM COATED",
+    "xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e.xml",
+    "discovery_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=VIAGRA&name_type=brand",
+    "history_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e/history.json",
+    "manifest_hash": "cdd1ad749524159c68ba2c56b4a834d0af59d98091329dbc24cceac9f665f23a"
+  },
+  {
+    "product": "ZETIA",
+    "version": 9,
+    "setid": "174e45e0-45bb-48b7-9e60-8f6cfc1d22bb",
+    "spl_id": "9e522832-cc7c-4ffd-a4d7-2750acca17b2",
+    "raw_hash": "c4268abb225aa77f6ab15ab5a6314e5a6ac6882c24e7c6bd0bce6eb89e390598",
+    "effective_date": "2026-11-16",
+    "published_date": "2026-11-18",
+    "retrieved_at": "2026-12-29T12:52:18+00:00",
+    "labeler": "Organon LLC",
+    "title": "ZETIA (EZETIMIBE) TABLET [ORGANON LLC]",
+    "dosage_form": "TABLET",
+    "xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/174e45e0-45bb-48b7-9e60-8f6cfc1d22bb.xml",
+    "discovery_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=ZETIA&name_type=brand",
+    "history_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/174e45e0-45bb-48b7-9e60-8f6cfc1d22bb/history.json",
+    "manifest_hash": "ec2283c7b50031be1e4badb41c7813417726cce8348f3e866ef77f7495185bb2"
+  }
+]

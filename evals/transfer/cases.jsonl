@@ -1,0 +1,24 @@
+{"case_id":"TX01","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"PROMO","input":"NDC 0006-0221-54 comes in a bottle of 90 tablets."}
+{"case_id":"TX02","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"PROMO","input":"NDC 0006-0221-54 comes in a bottle of 30 tablets."}
+{"case_id":"TX03","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"PROMO","input":"The 50 mg tablet is marked 112."}
+{"case_id":"TX04","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"PROMO","input":"The 50 mg tablet is marked 221."}
+{"case_id":"TX05","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"PROMO","input":"Indications text: “JANUVIA® is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.”"}
+{"case_id":"TX06","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"PROMO","input":"Indications text: “JANUVIA® is indicated to improve glycemic control in adults with type 2 diabetes mellitus.”"}
+{"case_id":"TX07","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"INQUIRY","input":"Which limitation of use discusses a history of pancreatitis?"}
+{"case_id":"TX08","product":"JANUVIA","source_id":"f85a48d0-0407-4c50-b0fa-7673a160bf01:v72","purpose":"INQUIRY","input":"Where are the storage temperature excursions specified?"}
+{"case_id":"TX09","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"PROMO","input":"NDC 58151-427-93 is supplied in a bottle of 30."}
+{"case_id":"TX10","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"PROMO","input":"NDC 58151-427-93 is supplied in a bottle of 100."}
+{"case_id":"TX11","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"PROMO","input":"The 100 mg tablet is debossed with VGR 100."}
+{"case_id":"TX12","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"PROMO","input":"The 100 mg tablet is debossed with VGR 50."}
+{"case_id":"TX13","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"PROMO","input":"Contraindications text: “Do not use VIAGRA in patients who are using a GC stimulator, such as riociguat. PDE5 inhibitors, including VIAGRA, may potentiate the hypotensive effects of GC stimulators.”"}
+{"case_id":"TX14","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"PROMO","input":"Contraindications text: “Do use VIAGRA in patients who are using a GC stimulator, such as riociguat. PDE5 inhibitors, including VIAGRA, may potentiate the hypotensive effects of GC stimulators.”"}
+{"case_id":"TX15","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"INQUIRY","input":"Which warning mentions resting hypotension and blood pressure thresholds?"}
+{"case_id":"TX16","product":"VIAGRA","source_id":"d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e:v6","purpose":"INQUIRY","input":"Which contraindication discusses the timing of nitrate administration after a dose?"}
+{"case_id":"TX17","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"PROMO","input":"NDC 78206-178-01: bottle of 30 tablets."}
+{"case_id":"TX18","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"PROMO","input":"NDC 78206-178-01: unit-dose package of 30 tablets."}
+{"case_id":"TX19","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"PROMO","input":"10 mg tablets are debossed with 414."}
+{"case_id":"TX20","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"PROMO","input":"10 mg tablets are debossed with 441."}
+{"case_id":"TX21","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"PROMO","input":"Indications text: “In combination with a statin as an adjunct to diet to reduce elevated LDL-C in pediatric patients 10 years of age and older with HeFH.”"}
+{"case_id":"TX22","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"PROMO","input":"Indications text: “In combination with a statin as an adjunct to diet to reduce elevated LDL-C in pediatric patients with HeFH.”"}
+{"case_id":"TX23","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"INQUIRY","input":"Which packaging instruction specifies protection from moisture?"}
+{"case_id":"TX24","product":"ZETIA","source_id":"174e45e0-45bb-48b7-9e60-8f6cfc1d22bb:v9","purpose":"INQUIRY","input":"Which indication mentions both sitosterol and campesterol?"}
