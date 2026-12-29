@@ -114,5 +114,5 @@ def verify_chain(tenant, stream, rows, head, checkpoint=None):
         "items": entries,
         "verified": error is None,
         "error": error,
-        "head": {"seq": head.get("seq", 0), "digest": head.get("digest", ZERO)},
+        "head": {"seq": (head or {}).get("seq", 0), "digest": (head or {}).get("digest", ZERO)},
     }

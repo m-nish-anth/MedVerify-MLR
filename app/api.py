@@ -6,7 +6,6 @@ from contextlib import asynccontextmanager
 from datetime import date
 from time import monotonic
 from typing import Literal
-from urllib.parse import urlsplit
 
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -64,11 +63,10 @@ def create_app(config: Settings | None = None, db=None, seed=False):
         request.state.request_id = trace
         start = monotonic()
         if request.method not in {"GET", "HEAD"}:
-            origin = request.headers.get("origin")
-            if origin and (
-                urlsplit(origin).netloc != request.headers.get("host")
-                or urlsplit(origin).scheme not in {"http", "https"}
-            ):
+            # Private sessions use Secure cookies, including behind TLS termination.
+            scheme = request.scope["scheme"] if settings.local else "https"
+            origins = request.headers.getlist("origin")
+            if origins and origins != [f"{scheme}://{request.headers.get('host')}"]:
                 return JSONResponse({"detail": "Origin denied"}, 403)
             total = 0
             async for part in request.stream():
@@ -339,6 +337,8 @@ def create_app(config: Settings | None = None, db=None, seed=False):
             "view": view,
         }
         if user.role == "safety":
+            if view == "performance":
+                raise Fault(403, "Unavailable")
             ctx.update(view="safety", cases=read("safety")["items"])
         else:
             catalog = read("sources")["items"]

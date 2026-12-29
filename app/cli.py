@@ -20,7 +20,14 @@ def main():
     evaluation.add_argument("--modes", default="bm25,adaptive,dense,rrf")
     evaluation.add_argument("--repeats", type=int, default=1)
     evaluation.add_argument("--output")
+    from review import verify
+
+    audit = sub.add_parser("verify-audit", help="Check history or validate an offline audit bundle")
+    verify.configure(audit)
     args = parser.parse_args()
+    if args.command == "verify-audit":
+        verify.run(args)
+        return
     settings = Settings()
     if args.command == "evaluate":
         from evals.runner import evaluate

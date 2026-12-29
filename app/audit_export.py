@@ -3,6 +3,8 @@
 import csv
 import io
 import json
+import re
+import unicodedata
 from typing import Literal
 
 from fastapi import Response
@@ -32,10 +34,13 @@ COLUMNS = (
 )
 
 
+# CSV quoting protects column boundaries. Also force text for spreadsheet
+# triggers after compatibility folding, whitespace, quotes or separators.
+_FORMULA = re.compile(r'[\s\ufeff",;]*[=+@\-\t\r\n]')
+
+
 def cell(value):
-    if isinstance(value, str) and (
-        value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\n", "\r"))
-    ):
+    if isinstance(value, str) and _FORMULA.match(unicodedata.normalize("NFKC", value)):
         return "'" + value
     return value
 

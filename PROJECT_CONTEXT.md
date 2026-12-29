@@ -1,0 +1,36 @@
+# MedVerify MLR · project context
+
+Read this file with [PROGRESS.md](PROGRESS.md) at session start. Keep enduring design decisions here. Record the tested revision, new measurements, blockers and exact resume instructions in PROGRESS.md at each checkpoint. The repository and saved observations take precedence over retrospective suggestions.
+
+## Product brief
+
+M Nishanth's Indegene applied AI portfolio project began with the 30-page *01_MedVerify_MLR* build guide. The task is to help a reviewer identify an unsupported statement in synthetic promotional material, inspect its precise source and safely revise one paragraph. The opening A20 example deliberately pairs two genuine counts with the wrong product code. Trace the held paragraph, correct 300 to 90, preserve the other 19 body hashes, inspect two dependents, record a human decision and invalidate it after a simulated source change.
+
+The application handles synthetic training material. A positive result means ready for a human reviewer. It provides no clinical advice, approval, distribution, patient handling or automated response to an inquiry. Keep safety routing separate from review and from aggregate event counts. The prototype does not establish 21 CFR Part 11 compliance. It has no validated electronic signature process, independent trusted timestamping, immutable external record store or production identity deployment.
+
+## User decisions
+
+- Local first. No paid inference, paid cloud resources, external messaging or publication. Commit locally. The user retains control over publishing and hosted CI.
+- Keep the optional local model and private cloud configuration. Never commit weights, tokens, working databases, traces or personal data. Default startup uses offline fixtures and SQLite on loopback. PostgreSQL runs use a separate owner, runtime login and checkpoint database.
+- Use parallel agents when requested. Monitor the shared Codex usage window and pause near 98%, preserving a handoff first. The user wants defensible accuracy and end-to-end checks. Uploaded suggestions are optional evidence to evaluate.
+- The user has no consenting peer or independent labels yet. Keep all evaluations developer-tested. [Peer protocol](docs/PEER_TEST.md) and the local worksheet support the future session. Never simulate a participant, testimonial, peer timing, hosted workflow result or clinical review.
+
+## How the parts fit
+
+1. [Source manifest](sources/manifest.py) validates pinned public XML snapshots. [Parser](sources/parse_spl.py) builds citable blocks with section, row, qualifiers, offset and digest. A change to canonical text must not silently change a pinned manifest.
+2. [Analysis](engine/pipeline.py) screens intake, extracts exact spans, retrieves scoped passages, optionally obtains constrained model votes and independently validates tuples and qualifiers. Preserve every assertion. Unknown or inconsistent evidence must hold. Inquiries route to medical staff regardless of passage rank. Model-only measurements live in an isolated research harness.
+3. [Service](review/service.py) owns writes, permissions, preconditions and idempotency. The worker leases jobs and checkpoints human interruptions. [Audit](review/audit.py) binds the event chain to tenant and stream. Preserve original events and externally retained checkpoints. The first database migration deliberately refuses to destroy the ledger.
+4. [API](app/api.py) serves the browser, exports and typed endpoints. Maintain the OpenAPI snapshot and authorization tests. Performance combines role-scoped live counts with a generated static research snapshot. [Operations](docs/OPERATIONS.md) covers recovery. [Runbook](docs/runbook.md) covers the private deployment option.
+
+## Measurement history
+
+| Milestone | Source of truth | Key distinction |
+|---|---|---|
+| Initial implementation `afaffea` | [First results](docs/RESULTS.md) | Five public label series, 50 developer cases, BM25 baseline and controlled edit |
+| Checkpoint 2 `bb6226f`, refreshed tag `v0.2.0-checkpoint2` | [Report](docs/CHECKPOINT2.md) | 17/20 strict first challenge run, 20/20 on the seen retest. Same-family Qwen judge used on 15 summary tasks |
+| Checkpoint 3 `8c98345` | [Report](docs/CHECKPOINT3.md) | 111 tests, 14/14 inquiry references, v4 hybrid false holds 0/20. Qwen alone missed all 20 regression distortions. Real emulated Docker rollback and scan |
+| Current work | [Progress](PROGRESS.md) | Separate first use on new label series from later tuning. Retain every prior benchmark |
+
+## Repeatable handoff
+
+Check Git status and protect user changes. Use `uv sync --frozen`, install Chromium using Playwright, then run `uv run python -m evals.verify_evidence`, the full test suite, Ruff checks and mypy as described in [README](README.md). Record any skips. PostgreSQL and dense tests require deliberate setup. Use [model setup](docs/MODEL.md) for loopback inference. Never copy development credentials to hosted services. Compare denominators, failure counts, citations and unsafe passes alongside accuracy. Save new runs under a distinct name. Verify the UI, ledger and release media before advancing the checkpoint.
