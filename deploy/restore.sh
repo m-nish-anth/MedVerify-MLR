@@ -103,7 +103,9 @@ cmp "$out/source.threads" "$out/restored.threads"
 echo "Matched $(wc -l < "$out/restored.threads") review threads across the restored databases"
 # Only the original, isolated training stack is restarted. No client is
 # redirected to a partially restored copy.
-dc start worker api
+# The migration ran as disposable one-off containers during rehearse.sh.
+# Honor the existing schema without requiring a persistent migrate service.
+dc up -d --no-deps --wait --wait-timeout "${WAIT_SECONDS:-240}" worker api
 check_copy restored
 echo "Restored $target and $graph with matching public row digests and A20 head"
 

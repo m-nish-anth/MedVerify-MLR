@@ -1,0 +1,116 @@
+{
+  "application_commit": "0921b5364dd56d59fb1268ae36b5a84225a2fce3",
+  "test_commit": "d8d5ffc",
+  "environment": "Windows, Python 3.12.8, loopback only",
+  "review": "developer-tested, synthetic, independent evaluation pending",
+  "full": {
+    "passed": 205,
+    "skipped": 0,
+    "coverage": {
+      "covered_lines": 2996,
+      "num_statements": 3503,
+      "covered_branches": 896,
+      "num_branches": 1180
+    },
+    "mypy_files": 56,
+    "ruff_formatted": 102
+  },
+  "offline_clone": {
+    "passed": 197,
+    "deselected": 8,
+    "filter": "not postgres and not dense",
+    "coverage": {
+      "covered_lines": 2967,
+      "num_statements": 3503,
+      "covered_branches": 882,
+      "num_branches": 1180
+    },
+    "preflight": {
+      "ready": true,
+      "checks": {
+        "sqlite": true,
+        "manifests": true,
+        "seed": true,
+        "search": true
+      },
+      "backend": "fixture"
+    }
+  },
+  "configured_postgresql_graph_tests": 6,
+  "browser_views": {
+    "cohorts": [
+      "locked",
+      "challenge"
+    ],
+    "width_px": [
+      360,
+      390,
+      1440
+    ],
+    "page_overflows": 0,
+    "page_errors": 0
+  },
+  "stress": {
+    "pages": 200,
+    "blocks": 2000,
+    "unchanged": 1999,
+    "changed": [
+      "p0007"
+    ],
+    "body_manifest": "f558bb74e8f79ecd43cf94d5fcd88eade7b1ae22d6072b58e06220985ad396aa",
+    "comparator": "global replacement on a repeated-number stress fixture",
+    "subset": 20,
+    "collateral": 19,
+    "model_tokens": 0
+  },
+  "a20_replays": {
+    "journey": {
+      "model": "fixture",
+      "utc": "2026-12-29T18:07:10.037272+00:00",
+      "attempts": 30,
+      "failures": 0,
+      "client_ms": {
+        "p50": 442.52,
+        "p95": 478.21
+      },
+      "server_ms": {
+        "p50": 10.16,
+        "p95": 14.87
+      },
+      "queue_ms": {
+        "p50": 11.52,
+        "p95": 31.01
+      }
+    },
+    "journey-model": {
+      "model": "local",
+      "utc": "2026-12-29T18:07:59.973344+00:00",
+      "attempts": 30,
+      "failures": 0,
+      "client_ms": {
+        "p50": 1475.78,
+        "p95": 1567.45
+      },
+      "server_ms": {
+        "p50": 855.28,
+        "p95": 1051.96
+      },
+      "queue_ms": {
+        "p50": 19.48,
+        "p95": 38.0
+      }
+    }
+  },
+  "prepush": {
+    "scanner": "Gitleaks 8.30.1",
+    "snapshot": "d8d5ffc",
+    "commits": 15,
+    "blobs": 332,
+    "worktree": 224,
+    "unreviewed_findings": 0,
+    "identity_review_pending": true
+  },
+  "peer_sessions": 0,
+  "hosted_ci": "pending",
+  "published": false
+}

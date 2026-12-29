@@ -58,6 +58,22 @@ The earlier parser held the unfamiliar phrasings generically. Each hybrid pass m
 
 A separate 30-attempt A20 journey per mode produced 60 expected holds. The medians were 442.52 ms and 1,475.78 ms under concurrent local load. These repeated A20 probes use a different input mix. The demo capture verified 16 matching audit digests across CSV and JSON. Both cohort views opened the timing and wording details at 360, 390 and 1,440 pixels without browser errors or page overflow.
 
+## Release verification
+
+The full [coverage run](check5/coverage.txt) passed 205 tests with 85.5% statement coverage and 75.9% branch coverage. Ruff passed both checks and mypy passed on 56 source files. The clean local clone at `d8d5ffc` installed from the locked dependency cache, passed 197 offline tests and excluded eight PostgreSQL or dense-search tests. Those eight passed in the full run. Six PostgreSQL checks also passed with a separate graph connection configured. Seed, preflight, MCP reads, an out-of-scope refusal, the benchmark gate and standalone audit replay passed. The 200-page stress fixture changed one of 2,000 blocks.
+
+The [local security review](SECURITY_CHECKS.md) covered all nine POST routes, role and tenant boundaries, protected XML parsing, escaped output, log canaries, ledger permissions and tamper detection. A hidden-character regression now screens both joined and separated representations without altering source offsets. Zero of nine scripted adversarial answers reached review. This is a scoped developer check. The [publication gate](PREPUSH.md) scans reachable history, the index and nonignored files. It preserves explicitly reviewed synthetic media and local examples by digest. Review historical author metadata before sharing.
+
+The [Trivy 0.77.0 record](check5/trivy.json) retains 53 high-severity package findings across 16 vulnerability IDs in the Debian layer. No critical findings or listed fixes were returned by the 29 December database. The Python layer and lockfile had zero high or critical findings. Unresolved operating-system risk remains. Keep the stack local and re-scan before release. The scan covers the application image and Python lockfile only.
+
+The Docker run used a local emulated Linux guest, Compose and PostgreSQL with pgvector. The application ran as UID 10001. Two migration passes reached `0001_workbench`. The broken candidate exited with code 42. The original image recovered read-only service in 95 seconds. The ledger survived the return to writes. This is a controlled rehearsal on synthetic data.
+
+The first paired restore matched three threads but Compose expected a completed migration service when starting the API again. Migrations had run in disposable containers. The [corrected procedure](../deploy/RESTORE.md) restarts the original API and worker without triggering dependencies. The [SQL replay test](../tests/integration/test_ledger.py) also verifies that a conflicting graph receipt cannot acknowledge a pending decision. A fresh saver replays the SQL decision and duplicate delivery leaves the audit head unchanged.
+
+On the [second restore](check5/recovery.txt), both fresh targets matched the original counts and row digests for 20 application and four graph tables. Three review IDs matched three checkpoint threads. The graph owner could connect to the restored checkpoint database and the application role could not. The destructive downgrade was refused. Both databases and A20 sequence 7 still matched after that refusal. The Trivy image configuration was checked against the exported OCI index, platform manifest and 16 layer digests. This exercise used existing cluster roles and a quiescent training stack. It does not demonstrate a production failover.
+
+See the [verification summary](check5/verification.json) for exact denominators. On a fresh checkout of `v0.5.0-checkpoint5`, run `sha256sum -c docs/check5/SHA256SUMS` from the repository root with a compatible checksum utility. This [digest list](check5/SHA256SUMS) identifies the evidence, release media and configuration at this checkpoint. Keep a trusted copy separately.
+
 ## Reproduction
 
 Use the [README](../README.md) for setup. The following examples use a POSIX shell and a fresh output directory. The ONNX weights and the [pinned local model](MODEL.md) must already be available. Only the hybrid and local model commands use the loopback endpoint.

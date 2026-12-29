@@ -25,7 +25,8 @@ the first 12 SHA-256 hex digits of the UTF-8 Git path. A Git diagnostic uses the
 [The exception file](../tools/prepush_allowlist.json) binds each exception to a path and SHA-256.
 File hashes cover the eight compressed public labels, Inter font, synthetic screenshots,
 release PDFs, videos and the disposable role bootstrap SQL. Only `docs/demo.mp4` exceeds
-the threshold in the checkpoint 4 history, at 5,625,262 and 6,154,222 bytes.
+the threshold, at 5,625,262 and 6,154,222 bytes in the checkpoint 4 history and
+6,726,021 bytes for the reviewed checkpoint 5 walkthrough.
 Exact line hashes cover local development and CI examples, a mock token and the public
 tokenizer checksum flagged by Gitleaks in four revisions. Never reuse these fixtures in production.
 

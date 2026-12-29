@@ -40,6 +40,8 @@ Treat the application database and the worker checkpoint database as one recover
 4. SQL owns the human decision. The worker uses tenant, run and review IDs to identify a graph. On a missing thread, `sync_review` can recreate the interrupt. It reads the SQL decision, resumes with that event ID and acknowledges only a matching receipt. A mismatch stops acknowledgement. A delivered outbox entry is no longer pending, so restarting the worker alone cannot rebuild every lost thread.
 5. If checkpoints are lost, prefer a verified matching pair. If none exists, retain the original databases, reconcile every open and decided review against its event IDs in an isolated copy, require operator review and keep writes disabled until that reconciliation passes. No automated full graph reconstruction or live failover has been validated. Never infer a human decision from graph state.
 
+The first checkpoint 5 rehearsal exposed a restart dependency on the disposable migration container. For a paused rehearsal with a verified original image and unchanged schema, use `READ_ONLY=false docker compose up -d --no-deps --wait worker api` to restore the original writable service state before retrying the isolated drill. Keep other clients disconnected. The corrected script uses this mode on the original databases after restoring the copies.
+
 ## Manual same-image restart
 
 Use an unused project name and free loopback ports 8000 and 55432. From the project root in a POSIX shell, run the following.

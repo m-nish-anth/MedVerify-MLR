@@ -1,0 +1,51 @@
+Checkpoint 5 / isolated Compose rehearsal
+0001_workbench (head)
+api runs as 10001
+worker runs as 10001
+OK: ready, forbidden, retry, known hold and ledger
+{"verified": true, "error": null, "head": {"seq": 5, "digest": "a62babdc5921bd8eaffc6c691de0bd81e4c287daacc0e39b6fd0d575f9809076"}}
+OK: read-only writes denied, ledger verified
+Candidate exited with expected code 42
+OK: read-only writes denied, ledger verified
+Recovered read-only API in 95 seconds
+OK: ready, forbidden, retry, known hold and ledger
+{"verified": true, "error": null, "head": {"seq": 7, "digest": "8805a50cb8ce2226842343f19c86e14ab239fa9c4d41880dc67e4ed2fe88235a"}}
+
+First restore matched three threads. Compose start then failed on the absent one-off migrate service.
+Retry in a fresh target with the corrected script
+Quiesced API and worker for restore_20261229182039_10227
+Matched 3 review threads across the restored databases
+Restored restore_20261229182039_10227 and restore_20261229182039_10227_graphs with matching public row digests and A20 head
+RuntimeError: The initial schema contains audit history. Roll back the application image instead.
+Downgrade refused. Revision, row counts and A20 history preserved on restore_20261229182039_10227
+{"verified": true, "error": null, "head": {"seq": 7, "digest": "8805a50cb8ce2226842343f19c86e14ab239fa9c4d41880dc67e4ed2fe88235a"}}
+
+Checkpoint copy CONNECT (medverify_app | graph_owner)
+f|t
+sha256:9bd3dabd11cfd6aee4e606303387566020b898d5c2382aa992e30d8d9f2a03d1
+0001_workbench (head)
+{"digest": "a62babdc5921bd8eaffc6c691de0bd81e4c287daacc0e39b6fd0d575f9809076", "seq": 5, "stream": "A20", "tenant": "demo"}
+{"verified": true, "error": null, "head": {"seq": 7, "digest": "8805a50cb8ce2226842343f19c86e14ab239fa9c4d41880dc67e4ed2fe88235a"}}
+database.txt: OK
+head.json: OK
+source.counts: OK
+source.graph: OK
+medverify.dump: OK
+checkpoints.dump: OK
+       20 source.counts
+        4 source.graph
+        3 source.reviews
+        3 restored.threads
+       30 total
+030a758f7027af38144e22afae1f842c648a4bef0b04ced83931da0497862463  source.counts
+030a758f7027af38144e22afae1f842c648a4bef0b04ced83931da0497862463  source-after.counts
+030a758f7027af38144e22afae1f842c648a4bef0b04ced83931da0497862463  restored.counts
+030a758f7027af38144e22afae1f842c648a4bef0b04ced83931da0497862463  refused.counts
+61ef57e22dd59fb759af9db4a05aaf5ad581286ce4e68537017a519b18fe56e0  source.graph
+61ef57e22dd59fb759af9db4a05aaf5ad581286ce4e68537017a519b18fe56e0  source-after.graph
+61ef57e22dd59fb759af9db4a05aaf5ad581286ce4e68537017a519b18fe56e0  restored.graph
+61ef57e22dd59fb759af9db4a05aaf5ad581286ce4e68537017a519b18fe56e0  refused.graph
+002d20f17d907c09cb95a0c562be596e04c235b2e262289ec59648572dc3052b  source.reviews
+002d20f17d907c09cb95a0c562be596e04c235b2e262289ec59648572dc3052b  restored.threads
+0001_workbench
+0001_workbench
