@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Peer session · MedVerify MLR</title>
+<style>
+:root{color-scheme:light;--ink:#202436;--muted:#565e75;--brand:#5142c4;--line:#dee1eb;--wash:#f1f0ff;
+  font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:#f5f6fa}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:850px;margin:auto;padding:24px}
+header,.bar,.actions,.check{display:flex;align-items:center;gap:12px}
+header,.bar{justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:730;letter-spacing:-.03em}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:white;background:var(--brand)}
+small,.hint,footer{color:var(--muted);font-size:.88rem}
+.pill{background:#dcf5eb;color:#115f4d;font-weight:650;padding:5px 12px;border-radius:20px}
+article{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,5vw,40px);
+  box-shadow:0 8px 30px #29336508}
+h1,h2,p,blockquote{margin:0 0 16px}
+h1,h2{letter-spacing:-.04em;line-height:1.15;font-size:clamp(1.8rem,5vw,2.5rem)}
+.kicker{color:var(--brand);font-weight:750;text-transform:uppercase;letter-spacing:.11em;font-size:.76rem}
+blockquote{background:var(--wash);border-left:4px solid var(--brand);border-radius:2px 12px 12px 2px;
+  padding:18px 20px;font-size:1.08rem}
+.check{align-items:flex-start;padding:14px 0}
+input{width:20px;height:20px;flex:none;accent-color:var(--brand)}
+.actions{border-top:1px solid var(--line);margin-top:18px;padding-top:20px;flex-wrap:wrap}
+button,select{font:inherit;font-weight:600;color:var(--ink);border:1px solid #bfc5d6;background:white;
+  border-radius:9px;padding:10px 14px;cursor:pointer;min-height:46px}
+button:enabled:hover{border-color:var(--brand);box-shadow:0 2px 5px #23224a18}
+.primary{background:var(--brand);color:white;border-color:var(--brand)}
+.danger{color:#a62e40;border-color:transparent}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ad74ed;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{font-weight:400;width:100%;margin-top:5px;min-width:0}
+.grid label{font-weight:650;min-width:0}
+.timer{font-variant-numeric:tabular-nums;font-size:1.45rem;font-weight:680;letter-spacing:-.02em}
+progress{width:100%;height:10px;accent-color:var(--brand);display:block;margin:12px 0 26px}
+footer{padding:16px 4px}
+li{margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:580px){main{padding:14px}.grid{grid-template-columns:1fr}header{margin-bottom:20px}
+  .actions button{width:100%}.timer{font-size:1.18rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><path d="m8 12 3 3 5-6"/></svg></span> MedVerify MLR</div>
+  <small class="pill">Offline · Facilitator copy</small>
+</header>
+<article>
+  <section id="welcome">
+    <p class="kicker">25 minutes · A20 training workspace</p>
+    <h1>Peer review session</h1>
+    <p>Open the local demo separately. Read this invitation before starting.</p>
+    <blockquote>Would you like to try six tasks with a fictional draft? We’re testing the software. I’ll record anonymous timings, outcomes and difficulty categories. The demo keeps synthetic actions in its local history. You can skip, pause or stop at any time. May I take these notes and save an anonymous file locally for the project review?</blockquote>
+    <p class="hint">No names, patient data, audio, video or screen recording. Agree on a deletion date. If they decline, close this page. Keep the answer key out of sight.</p>
+    <label class="check"><input id="consent" type="checkbox" autocomplete="off">The participant freely agreed to participate and to anonymous observations.</label>
+    <div class="actions"><button class="primary" disabled id="start">Start first task</button></div>
+  </section>
+  <section id="session" hidden>
+    <div class="bar"><small id="step"></small><div><span id="clock" class="timer">00:00</span> <small>active · <span id="total"></span> total</small></div></div>
+    <progress id="progress" aria-label="Tasks recorded" max="6" value="0"></progress>
+    <div id="active">
+      <h2 id="title" tabindex="-1"></h2>
+      <p class="kicker">Read aloud</p>
+      <blockquote id="cue"></blockquote>
+      <p id="guide" class="hint"></p>
+      <div id="ratings" class="grid">
+        <label>Observed outcome
+          <select id="outcome" autocomplete="off">
+            <option value="">Choose outcome</option>
+            <option>Correct independently</option><option>Correct with help</option>
+            <option>Incorrect</option><option>Timed out</option><option>Blocked by setup</option><option>Skipped</option>
+          </select>
+        </label>
+        <label>Observed difficulty
+          <select id="difficulty" autocomplete="off">
+            <option value="">Choose difficulty</option><option>None observed</option><option>Minor hesitation</option>
+            <option>Repeated attempts</option><option>Blocked or wrong conclusion</option><option>Unobserved</option>
+          </select>
+        </label>
+      </div>
+      <div id="closing" hidden>
+        <label>Participant’s priority
+          <select id="priority" autocomplete="off">
+            <option value="">Choose a category</option><option>Source evidence</option><option>Correction preview</option>
+            <option>Reviewer permissions</option><option>Undo and history</option><option>Audit download</option>
+            <option>Performance explanation</option><option>Other</option><option>None stated</option>
+          </select>
+        </label>
+      </div>
+      <p id="warning" role="status"></p>
+    </div>
+    <h2 id="paused" hidden>Session paused</h2>
+    <div class="actions">
+      <button class="primary" id="next">Record and continue</button>
+      <button id="pause">Pause</button>
+      <button class="danger" id="stop">Stop and discard</button>
+    </div>
+  </section>
+  <section id="finished" hidden>
+    <p class="kicker">Review before saving</p>
+    <h2 tabindex="-1" id="review">Anonymous observations</h2>
+    <ol id="summary"></ol>
+    <p id="feedback"></p>
+    <label class="check"><input id="retain" type="checkbox" autocomplete="off">The participant agrees to keep this anonymous summary locally.</label>
+    <div class="actions">
+      <button class="primary" id="save" disabled>Download JSON</button>
+      <button class="danger" id="discard">Discard notes</button>
+    </div>
+    <p id="saved" role="status"></p>
+  </section>
+  <noscript>This worksheet requires JavaScript. Use the printed facilitator guide instead.</noscript>
+</article>
+<footer>Notes stay in this tab until you download or discard them. Reloading clears the worksheet. Downloaded files and demo history are separate.</footer>
+</main>
+<script>
+"use strict";
+const tasks = [
+  ["Check the draft", 4, "Find the problem in A20. Show the source row you would use and explain what you would do next."],
+  ["Correct one paragraph", 5, "As Author, show what would change and what would stay the same. If the source supports the correction, apply it and explain the new result."],
+  ["Review the evidence", 3, "Take the Reviewer role for this draft. Claim the current check, record your evidence decision with a synthetic reason and explain its limits."],
+  ["Restore the wording", 3, "Return to Author. Restore the previous wording, recheck it and explain what happened to the revision and earlier decision."],
+  ["Trace the change", 3, "As Auditor, locate A20’s change history. Check whether you can trust the chain, then download the verified event record as JSON."],
+  ["Interpret Performance", 3, "Open Performance. For the 20-case group, compare required citations on the first pass and the retest. Which counts reflect this workspace?"],
+  ["Debrief", 1, "What felt most difficult? What one change would you make? Is there anything you would like me to discard?"]
+];
+const el = id => document.getElementById(id);
+const show = (id, visible) => { el(id).hidden = !visible; };
+const notes = [];
+let started = 0, elapsed = 0, running = false, timer;
+const activeMs = () => elapsed + (running ? performance.now() - started : 0);
+const time = seconds => [Math.floor(seconds/60),seconds%60].map(n => String(n).padStart(2,"0")).join(":");
+const totalSeconds = () => notes.reduce((sum,n) => sum+n.seconds,0);
+function tick() {
+  const seconds = Math.floor(activeMs()/1000);
+  el("clock").textContent = time(seconds);
+  el("total").textContent = time(totalSeconds()+seconds);
+  const warning = seconds >= tasks[notes.length][1]*60 ? "Time box reached. Record the observed outcome." : "";
+  if (el("warning").textContent !== warning) el("warning").textContent = warning;
+}
+function advance() {
+  const i = notes.length, [title,minutes,cue] = tasks[i], last = i === tasks.length-1;
+  el("step").textContent = (last ? "Debrief" : "Task " + (i+1) + " of 6") + " · " + minutes + " min";
+  el("progress").value = i;
+  el("title").textContent = title;
+  el("cue").textContent = cue;
+  el("guide").textContent = last ? "Record only the closest category. Discard all notes on withdrawal." :
+    "Record the first attempt. The timer includes reading and scoring. Choose Skipped and Unobserved for a declined task.";
+  for (const id of ["outcome","difficulty","priority"]) el(id).value = "";
+  show("ratings", !last);
+  show("closing",last);
+  el("next").textContent = last ? "Finish session" : "Record and continue";
+  el("next").disabled = true;
+  started = performance.now();
+  elapsed = 0;
+  running = true;
+  tick();
+  el("title").focus();
+}
+function discard() {
+  clearInterval(timer);
+  running = false;
+  notes.length = 0;
+  location.reload();
+}
+el("stop").onclick = el("discard").onclick = discard;
+el("consent").onchange = () => { el("start").disabled = !el("consent").checked; };
+el("start").onclick = () => {
+  if (!el("consent").checked) return;
+  show("welcome",false);
+  show("session",true);
+  advance();
+  timer = setInterval(tick,250);
+};
+el("pause").onclick = () => {
+  elapsed = activeMs();
+  running = !running;
+  started = performance.now();
+  show("active",running);
+  show("next",running);
+  show("paused",!running);
+  el("pause").textContent = running ? "Pause" : "Resume";
+  tick();
+};
+el("session").onchange = () => {
+  el("next").disabled = notes.length === tasks.length-1 ? !el("priority").value :
+    !(el("outcome").value && el("difficulty").value);
+};
+el("next").onclick = () => {
+  if (!running) return;
+  const seconds = Math.floor(activeMs()/1000);
+  if (notes.length < tasks.length-1) {
+    notes.push({task:tasks[notes.length][0],seconds,outcome:el("outcome").value,difficulty:el("difficulty").value});
+    advance();
+    return;
+  }
+  clearInterval(timer);
+  running = false;
+  elapsed = seconds*1000;
+  show("session",false);
+  show("finished",true);
+  for (const note of notes) {
+    const row = document.createElement("li");
+    row.textContent = [note.task,time(note.seconds),note.outcome,note.difficulty].join(" · ");
+    el("summary").append(row);
+  }
+  el("feedback").textContent = "Priority · " + el("priority").value;
+  el("review").focus();
+};
+el("retain").onchange = () => { el("save").disabled = !el("retain").checked; };
+el("save").onclick = () => {
+  if (!el("retain").checked) return;
+  const record = {protocol:"A20-workflow-v1",observations:notes,priority:el("priority").value,
+    debrief_seconds:elapsed/1000,active_seconds:totalSeconds()+elapsed/1000};
+  const file = new Blob([JSON.stringify(record,null,2)],{type:"application/json"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "peer-session.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+  el("saved").textContent = "Check your downloads. Discarding notes only clears this tab.";
+};
+</script>
+</body>
+</html>
