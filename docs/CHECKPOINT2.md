@@ -45,7 +45,7 @@ Run `uv run python -m evals.verify_evidence` to reconcile all 19 saved JSON file
 
 ## Reproduce
 
-Use the [model launch instructions](MODEL.md). Set REVIEW_VERSION=v2 only for the old experiment. For the current default v3 run the commands below with the 1.5B server running. Run the judge only after fetching and serving the second model with the same launcher and the --judge option. Use PowerShell from the project root.
+Use the [model launch instructions](MODEL.md). Set REVIEW_VERSION=v2 only for the old experiment. To select the checkpoint 2 prompt, set `$env:REVIEW_VERSION="v3"` or use the local tag `v0.2.0-checkpoint2` for the complete earlier code. Then run the commands below with the 1.5B server running. Run the judge only after fetching and serving the second model with the same launcher and the --judge option. Use PowerShell from the project root.
 
 ```powershell
 uv run python -m evals.ablation --set locked --retrieval adaptive --output tmp/ablation.json

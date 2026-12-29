@@ -1,0 +1,288 @@
+{
+  "utc": "2026-12-29T07:33:33.984896+00:00",
+  "model": "local",
+  "retrieval": "adaptive",
+  "description": "Chromium click through two animation frames after the finding appears. One seeded A20, loopback SQLite, one browser. Includes Playwright scheduling.",
+  "attempts": 10,
+  "failures": 0,
+  "concurrency": 1,
+  "first_client_ms": 1508.99,
+  "rows": [
+    {
+      "attempt": 1,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 1508.99,
+      "queue_ms": 13.01,
+      "server_ms": 1032.0,
+      "stages_ms": {
+        "extract": 0.609,
+        "retrieval": 1.65,
+        "model": 1023.78,
+        "validate": 0.768
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 2,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 1500.42,
+      "queue_ms": 10.17,
+      "server_ms": 843.0,
+      "stages_ms": {
+        "extract": 3.283,
+        "retrieval": 1.718,
+        "model": 835.096,
+        "validate": 0.699
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 3,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 1456.42,
+      "queue_ms": 16.0,
+      "server_ms": 844.0,
+      "stages_ms": {
+        "extract": 0.554,
+        "retrieval": 1.121,
+        "model": 839.618,
+        "validate": 0.716
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 4,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 958.63,
+      "queue_ms": 10.0,
+      "server_ms": 859.0,
+      "stages_ms": {
+        "extract": 1.06,
+        "retrieval": 2.254,
+        "model": 844.414,
+        "validate": 0.738
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 5,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 958.44,
+      "queue_ms": 9.01,
+      "server_ms": 844.0,
+      "stages_ms": {
+        "extract": 2.232,
+        "retrieval": 2.095,
+        "model": 830.102,
+        "validate": 0.739
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 6,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 1442.76,
+      "queue_ms": 8.24,
+      "server_ms": 859.0,
+      "stages_ms": {
+        "extract": 1.868,
+        "retrieval": 2.111,
+        "model": 846.318,
+        "validate": 1.426
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 7,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 1477.24,
+      "queue_ms": 19.71,
+      "server_ms": 843.0,
+      "stages_ms": {
+        "extract": 0.569,
+        "retrieval": 1.125,
+        "model": 838.124,
+        "validate": 0.779
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 8,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 959.28,
+      "queue_ms": 9.0,
+      "server_ms": 844.0,
+      "stages_ms": {
+        "extract": 1.879,
+        "retrieval": 3.461,
+        "model": 847.941,
+        "validate": 0.785
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 9,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 1441.93,
+      "queue_ms": 9.0,
+      "server_ms": 860.0,
+      "stages_ms": {
+        "extract": 1.929,
+        "retrieval": 2.076,
+        "model": 841.716,
+        "validate": 0.762
+      },
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "attempt": 10,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 1442.94,
+      "queue_ms": 8.09,
+      "server_ms": 844.0,
+      "stages_ms": {
+        "extract": 0.661,
+        "retrieval": 2.548,
+        "model": 828.847,
+        "validate": 0.748
+      },
+      "calls": 2,
+      "repairs": 0
+    }
+  ],
+  "client_ms": {
+    "p50": 1442.76,
+    "p95": 1508.99
+  },
+  "queue_ms": {
+    "p50": 9.01,
+    "p95": 19.71
+  },
+  "server_ms": {
+    "p50": 844.0,
+    "p95": 1032.0
+  },
+  "example_spans": [
+    {
+      "trace_id": "0f01b317522d8332ba1b80e4f91f7905",
+      "span_id": "32e18d6b4fe7a672",
+      "parent": null,
+      "name": "session.authorize",
+      "at": "2026-12-29T07:33:20.552789+00:00",
+      "duration_ms": 1.0,
+      "tags": {
+        "request_id": "0c336e688ab14a3c94dd32831d88586b",
+        "success": true
+      }
+    },
+    {
+      "trace_id": "a4ca7ec0bd0f28d5c236bd21bc5b1d62",
+      "span_id": "7faebbdd98aada83",
+      "parent": null,
+      "name": "command.run",
+      "at": "2026-12-29T07:33:20.555800+00:00",
+      "duration_ms": 7.991,
+      "tags": {
+        "success": true,
+        "run_id": "fa7bfb48-c60a-4064-9f4b-f4aaa9bb05a1",
+        "request_id": "a1702128-c5a0-4545-bcac-1a98d0d8295c"
+      }
+    },
+    {
+      "trace_id": "e7e6ddb609b573bc80aab9de5c1d96bf",
+      "span_id": "d67a2b1094fcaa6a",
+      "parent": "86876af66f35f774",
+      "name": "source.verify",
+      "at": "2026-12-29T07:33:20.571791+00:00",
+      "duration_ms": 0.0,
+      "tags": {
+        "success": true
+      }
+    },
+    {
+      "trace_id": "e7e6ddb609b573bc80aab9de5c1d96bf",
+      "span_id": "ba970f63f6bfd1f0",
+      "parent": "86876af66f35f774",
+      "name": "evidence.extract",
+      "at": "2026-12-29T07:33:20.573791+00:00",
+      "duration_ms": 0.0,
+      "tags": {
+        "success": true
+      }
+    },
+    {
+      "trace_id": "e7e6ddb609b573bc80aab9de5c1d96bf",
+      "span_id": "b61195c846919e94",
+      "parent": "86876af66f35f774",
+      "name": "evidence.retrieval",
+      "at": "2026-12-29T07:33:20.573791+00:00",
+      "duration_ms": 2.0,
+      "tags": {
+        "success": true
+      }
+    },
+    {
+      "trace_id": "e7e6ddb609b573bc80aab9de5c1d96bf",
+      "span_id": "c0d51ef47f43ab74",
+      "parent": "86876af66f35f774",
+      "name": "evidence.model",
+      "at": "2026-12-29T07:33:20.576790+00:00",
+      "duration_ms": 1023.073,
+      "tags": {
+        "success": true
+      }
+    },
+    {
+      "trace_id": "e7e6ddb609b573bc80aab9de5c1d96bf",
+      "span_id": "0fdde217e177428b",
+      "parent": "86876af66f35f774",
+      "name": "evidence.validate",
+      "at": "2026-12-29T07:33:21.600866+00:00",
+      "duration_ms": 0.0,
+      "tags": {
+        "success": true
+      }
+    },
+    {
+      "trace_id": "e7e6ddb609b573bc80aab9de5c1d96bf",
+      "span_id": "3ea68eefd8cf58a7",
+      "parent": "86876af66f35f774",
+      "name": "db.commit",
+      "at": "2026-12-29T07:33:21.601867+00:00",
+      "duration_ms": 6.999,
+      "tags": {
+        "success": true
+      }
+    },
+    {
+      "trace_id": "e7e6ddb609b573bc80aab9de5c1d96bf",
+      "span_id": "86876af66f35f774",
+      "parent": null,
+      "name": "preflight",
+      "at": "2026-12-29T07:33:20.570801+00:00",
+      "duration_ms": 1038.065,
+      "tags": {
+        "run_id": "fa7bfb48-c60a-4064-9f4b-f4aaa9bb05a1",
+        "request_id": "a1702128-c5a0-4545-bcac-1a98d0d8295c",
+        "attempts": 1,
+        "source_digest": "2411f602c5819fb1c572b9a1fa5972476a3c242c046d46624995995cac3e7c51",
+        "queue_ms": 13.01,
+        "success": true,
+        "calls": 2,
+        "repairs": 0,
+        "disposition": "HOLD_EVIDENCE",
+        "model_mode": "local",
+        "policy": "evidence-v2.2"
+      }
+    }
+  ]
+}

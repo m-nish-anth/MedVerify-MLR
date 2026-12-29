@@ -153,7 +153,7 @@ def _summarize(rows: list[dict]) -> dict:
 
 
 def evaluate(dataset: str, mode: str = "bm25") -> dict:
-    if dataset not in {"dev", "locked"}:
+    if dataset not in {"dev", "locked", "challenge"}:
         raise ValueError("unknown dataset")
     sha, cases = read_cases(dataset)
     verify(ROOT / GGUF, SHA)
@@ -207,7 +207,7 @@ def evaluate(dataset: str, mode: str = "bm25") -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--set", default="dev", choices=["dev", "locked"])
+    parser.add_argument("--set", default="dev", choices=["dev", "locked", "challenge"])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--retrieval", choices=["bm25", "adaptive"], default="bm25")
     args = parser.parse_args()

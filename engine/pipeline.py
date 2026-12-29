@@ -18,7 +18,7 @@ from engine.validate import Decision, check_candidate, validate
 from sources.manifest import load
 from sources.parse_spl import PACKAGING, Block, Label
 
-POLICY = "evidence-v2.1"
+POLICY = "evidence-v2.2"
 
 
 class State(TypedDict, total=False):
@@ -49,7 +49,7 @@ def _retrieve(s: State) -> dict:
             query = (
                 "How supplied packaging " if a.section == PACKAGING else "Indications and usage "
             ) + query
-        hits = search.search(label, query, mode=s["mode"], k=5)
+        hits = search.search(label, query, mode=s["mode"], k=5, inquiry=s["inquiry"])
         blocks = []
         for i, h in enumerate(hits, 1):
             b = h.block

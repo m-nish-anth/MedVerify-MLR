@@ -29,6 +29,7 @@ PROTOCOLS = {
     "evidence-v1": "review-v1-cbd5cf970002",
     "evidence-v2": "review-v2-27a3e2c8fa50",
     "evidence-v2.1": "review-v3-509be4ab752c",
+    "evidence-v2.2": "review-v4-f96fd1b855e7",
 }
 REPORTS = {
     "locked": ("locked", "evidence-v1"),
@@ -198,7 +199,10 @@ def verify_row(row: dict, case: dict, groups: list[set], mode: str, legacy: bool
 
 
 def report(name: str, data: dict, reference: tuple[str, dict, dict]) -> None:
-    cohort, policy = REPORTS[name]
+    if name in {"rank-locked", "rank-challenge", "ablation-locked", "ablation-challenge"}:
+        cohort, policy = name.split("-")[1], "evidence-v2.2"
+    else:
+        cohort, policy = REPORTS[name]
     digest, cases, gold = reference
     manifests = {c["product"]: load(c["product"]).manifest_hash for c in cases.values()}
     fields(
@@ -233,6 +237,8 @@ def report(name: str, data: dict, reference: tuple[str, dict, dict]) -> None:
         if not legacy:
             retest = name == "challenge-retest"
             modes = {"adaptive"} if retest else modes | {"adaptive"}
+            if name.startswith("rank-"):
+                modes = {"bm25", "adaptive"}
             fields(
                 data,
                 retrieval_backend="fixture" if retest else "onnx",
@@ -442,5 +448,26 @@ def verify(docs: Path = ROOT / "docs") -> dict:
     return summary
 
 
+def verify_current(folder: Path = ROOT / "docs" / "evidence") -> dict:
+    def read(name: str):
+        return json.loads((folder / f"{name}.json").read_bytes(), object_pairs_hook=unique)
+
+    summary = {}
+    for cohort in ("locked", "challenge"):
+        reference = dataset(cohort)
+        for method in ("rank", "ablation"):
+            name = f"{method}-{cohort}"
+            data = read(name)
+            report(name, data, reference)
+            summary[name] = {mode: run["metrics"] for mode, run in data["runs"].items()}
+    for prefix in ("", "cp2-"):
+        for suffix, mode in (("", "fixture"), ("-model", "local")):
+            name = f"{prefix}journey{suffix}"
+            data = read(name)
+            journey(data, mode)
+            summary[name] = data["client_ms"]
+    return summary
+
+
 if __name__ == "__main__":
-    print(json.dumps(verify(), indent=2))
+    print(json.dumps({"original": verify(), "evidence": verify_current()}, indent=2))

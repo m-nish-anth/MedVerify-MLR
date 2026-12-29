@@ -6,9 +6,16 @@ from shutil import copyfile
 
 import pytest
 
-from evals.verify_evidence import ROOT, verify
+from evals.verify_evidence import ROOT, verify, verify_current
 
 DOCS = ROOT / "docs"
+
+
+def test_checkpoint_three_evidence():
+    summary = verify_current()
+    for cohort in ("locked", "challenge"):
+        assert summary[f"rank-{cohort}"]["adaptive"]["recall_at_5"] == 1
+        assert summary[f"ablation-{cohort}"]["hybrid"]["unsafe_ready"][0] == 0
 
 
 def test_archived_evidence():

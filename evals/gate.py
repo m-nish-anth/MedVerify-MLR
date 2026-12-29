@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+from evals import inquiries
+
 
 def check(report):
     metrics = report["runs"]["bm25"]["metrics"]
@@ -27,6 +29,7 @@ def check(report):
             and adaptive["recall_at_5"] >= 0.90
         ):
             raise ValueError("Adaptive retrieval or evidence checks regressed")
+        inquiries.check(report)
 
 
 if __name__ == "__main__":

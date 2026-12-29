@@ -18,10 +18,10 @@ from engine.atoms import MAX_ATOMS, MAX_SLICE, Atom
 from sources.parse_spl import Block, digest
 
 ROOT = Path(__file__).resolve().parents[1] / "prompts"
-EXTRACT = (ROOT / "extract-v2.txt").read_text("utf8")
-REVIEW_VERSION = os.getenv("REVIEW_VERSION", "v3")
-if REVIEW_VERSION not in {"v2", "v3"}:
+REVIEW_VERSION = os.getenv("REVIEW_VERSION", "v4")
+if REVIEW_VERSION not in {"v2", "v3", "v4"}:
     raise ValueError("Unknown review prompt version")
+EXTRACT = (ROOT / ("extract-v4.txt" if REVIEW_VERSION == "v4" else "extract-v2.txt")).read_text("utf8")
 PROMPT = (ROOT / f"review-{REVIEW_VERSION}.txt").read_text("utf8")
 DEADLINE = 12.0
 # A stalled or trickling endpoint must not block the worker or queue unbounded background calls.
@@ -226,6 +226,10 @@ class Reviewer:
         if stage == "review":
             n = len(data["assertions"])
             contract["properties"]["findings"].update(minItems=n, maxItems=n)
+            if REVIEW_VERSION == "v4":
+                contract["$defs"]["Vote"]["properties"]["id"]["enum"] = [
+                    item["id"] for item in data["assertions"]
+                ]
         messages = [dict(role="system", content=instruction), dict(role="user", content=prompt)]
         while True:
             _remaining(self.until)
@@ -291,8 +295,20 @@ class Reviewer:
         return parts
 
     def judge(self, parts: list[Slice], pool: dict[str, list[Block]]) -> list[Finding]:
-        records = []
+        records: list[dict] = []
         for p in parts:
+            if REVIEW_VERSION == "v4":
+                records.append(
+                    {
+                        "id": p.id,
+                        "candidates": {
+                            f"e{i}": f"{b.heading} | {b.text}"
+                            for i, b in enumerate(pool[p.id][:5], start=1)
+                        },
+                        "text": p.text,
+                    }
+                )
+                continue
             candidates = [
                 dict(id=f"e{i}", text=b.text, section=b.section, heading=b.heading)
                 for i, b in enumerate(pool[p.id][:5], start=1)

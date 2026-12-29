@@ -4,9 +4,9 @@ A reviewer can trace a disputed packaging claim to a versioned DailyMed row, cor
 
 **Synthetic training only.** A label match cannot establish FDA approval, safety, effectiveness, legal compliance or permission to publish. There is no send or release action. Use fictional text without personal data.
 
-[Measured results](docs/CHECKPOINT2.md) · [Performance dashboard](docs/performance.png) · [System design](docs/workflow.md) · [Peer test kit](docs/PEER_TEST.md)
+[Current results](docs/CHECKPOINT3.md) · [Demo benchmarks](docs/CHECKPOINT2.md) · [Performance dashboard](docs/performance.png) · [System design](docs/workflow.md) · [Peer test kit](docs/PEER_TEST.md)
 
-**Developer-tested on synthetic drafts.** Adaptive retrieval reached 94% evidence Recall@5 across 50 seen cases. On 20 additional cases the strict score was 17/20 on first use and 20/20 on a seen retest. The local 1.5B model alone accepted all 20 distorted regression drafts. The application always requires deterministic validation.
+**Developer-tested on synthetic drafts.** Adaptive retrieval improved from 94% to 100% evidence Recall@5 on 50 seen cases. On 20 additional cases the strict score was 17/20 on first use and 20/20 on a seen retest. The video and Performance view preserve the earlier checkpoint 2 comparison. The local 1.5B model alone accepted all 20 distorted regression drafts. The application always requires deterministic validation.
 
 ```sh
 uv run --frozen python -m app.cli demo

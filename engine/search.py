@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -387,7 +388,37 @@ def _adaptive(
     return dict(sorted(scores.items(), key=lambda pair: (-pair[1], pair[0])))
 
 
-def search(label: Label, query: str, mode: str = "rrf", k: int = 5) -> list[Hit]:
+def _indications(index: Index, query: str) -> dict[str, float]:
+    """Rank the whole indications section for a staff reference packet.
+
+    Shared headings and repeated qualifiers can crowd specific wording out of
+    global top-k. Use body terms weighted by rarity within this section. For
+    unseen topics prefer complete entries in source order over list lead-ins.
+    """
+    terms = set(tokens(query)) - set(
+        "a an the and or of in for to on is are can be does with without this under "
+        "indication indications usage section label use".split()
+    )
+    matches = {}
+    explicit = set()
+    for c in index.chunks:
+        if c.block.section == SECTION_CODES["indications"] and c.block.kind != "header":
+            matches[c.id] = terms.intersection(tokens(c.block.text[c.start : c.end]))
+            if re.search(r"\b(?:is|are) indicated (?:for|to)\b", c.block.text, re.I):
+                explicit.add(c.id)
+    frequency = Counter(term for words in matches.values() for term in words)
+    scores = {
+        cid: sum(1 / frequency[word] for word in sorted(words))
+        + (1.0 if cid in explicit else 0.0)
+        + (0.0 if index.by_id[cid].block.text.rstrip().endswith(":") else 0.01)
+        for cid, words in matches.items()
+    }
+    return dict(sorted(scores.items(), key=lambda item: -item[1]))
+
+
+def search(
+    label: Label, query: str, mode: str = "rrf", k: int = 5, *, inquiry: bool = False
+) -> list[Hit]:
     """Tenant and active source must be resolved by the caller before entering this adapter."""
     if mode not in MODES or not 1 <= k <= 20 or not query.strip():
         raise ValueError("INVALID_SEARCH")
@@ -396,7 +427,8 @@ def search(label: Label, query: str, mode: str = "rrf", k: int = 5) -> list[Hit]
     if not dense and mode not in {"bm25", "adaptive"}:
         mode = "fixture"
     pins, section = _structure(index, query) if mode == "adaptive" else ({}, None)
-    adaptive_dense = mode == "adaptive" and dense and not pins
+    scoped = inquiry and section == SECTION_CODES["indications"]
+    adaptive_dense = mode == "adaptive" and dense and not pins and not scoped
     if adaptive_dense and len(_tokenizer().encode(query).ids) > MAX_WORDPIECES:
         adaptive_dense = False
     lexical = {} if mode == "dense" else _rank(index, index.bm25.get_scores(tokens(query)), True)
@@ -411,7 +443,10 @@ def search(label: Label, query: str, mode: str = "rrf", k: int = 5) -> list[Hit]
     lexical_ranks = {cid: r for r, cid in enumerate(lexical, 1)}
     dense_ranks = {cid: r for r, cid in enumerate(semantic, 1)}
     path = mode + "+" + _backend() if semantic else "bm25"
-    if mode == "adaptive":
+    if scoped:
+        ranked = _indications(index, query)
+        path = "indications+body"
+    elif mode == "adaptive":
         ranked = _adaptive(index, pins, section, lexical_ranks, dense_ranks)
         if pins:
             path = "structural+bm25"
