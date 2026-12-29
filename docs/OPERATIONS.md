@@ -2,7 +2,19 @@
 
 Use a disposable database and synthetic fixtures. The bundled credentials are for the loopback Compose project only. The API and worker share the image built by the migration service. The migration owner seeds public sources. The restricted login runs checks. The worker stores LangGraph checkpoints in a separate database.
 
-## Repeat the checkpoint 3 recovery drill
+## Verify the ledger without changing it
+
+On a freshly seeded local training database, choose unused destinations under .data. Preserve the first head outside the application for later comparison. The standalone check can run with the database offline.
+
+```sh
+uv run python -m app.cli verify-audit --export .data/head.json
+uv run python -m app.cli verify-audit --compare .data/head.json --bundle .data/a20
+uv run python -m app.cli verify-audit --check-bundle .data/a20 --compare .data/head.json
+```
+
+The CLI defaults to tenant demo and stream A20. It replays from genesis, checks links and sequence numbers, and compares the exported JSON, CSV and detached manifest.sha256. A modified history and a newly generated checksum can only be checked against an independently retained head up to that head's sequence. File checks cannot establish authorship. Anyone with local database access must be trusted. The training system has no validated e-signature workflow or external immutable audit custody and makes no 21 CFR Part 11 compliance claim.
+
+## Repeat the recovery and backup drill
 
 Use a fresh disposable training project and free loopback ports. In a POSIX shell with Docker Engine and Compose, run the following from the repository root.
 
@@ -11,11 +23,12 @@ export COMPOSE_PROJECT_NAME=medverify-rehearsal-$(date +%s)
 mkdir -p tmp
 docker compose build migrate
 sh deploy/rehearse.sh "tmp/$COMPOSE_PROJECT_NAME"
+sh deploy/restore.sh "tmp/$COMPOSE_PROJECT_NAME"
 trivy image --scanners vuln --severity HIGH,CRITICAL --format json --output "tmp/$COMPOSE_PROJECT_NAME/scan.json" medverify:local
 docker compose down
 ```
 
-The script checks two upgrades, the migration revision, UID 10001, write retries and ledger continuity. It freezes writes and substitutes a broken API image with a known exit code. Recovery requires the original image ID, a read-only probe, a writable check and successful replay against the earlier ledger head. The initial schema refuses a destructive downgrade. Use an unused project name and evidence directory on each run. The script leaves volumes intact. The workflow runs Trivy on the assembled image and fails on high or critical findings with fixes. Review all findings, including those without a fix. See [checkpoint 3](CHECKPOINT3.md) for actual run status.
+The script checks two upgrades, the migration revision, UID 10001, write retries and ledger continuity. It freezes writes and substitutes a broken API image with a known exit code. Recovery requires the original image ID, a read-only probe, a writable check and successful replay against the earlier ledger head. The initial schema refuses a destructive downgrade. Use an unused project name and evidence directory on each run. The script leaves volumes intact. The workflow runs Trivy on the assembled image and fails on high or critical findings with fixes. Review all findings, including those without a fix. See [checkpoint 4](CHECKPOINT4.md) and the [restore procedure](../deploy/RESTORE.md). Keep dumps and detailed logs private.
 
 ## Manual same-image restart
 

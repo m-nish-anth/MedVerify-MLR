@@ -1,0 +1,25 @@
+sha256:50ac28b5fe07d2ecb88f948175fdddf08eaad28c4fbdad6f591bd4a4b8889684
+0001_workbench (head)
+{"digest": "785ed98f4abd1269307119bbe32747bbf8bc7c38dc9f5133c75102a18e5d32ba", "seq": 5, "stream": "A20", "tenant": "demo"}
+{"verified": true, "error": null, "head": {"seq": 7, "digest": "365a3d78bc577bb60351bcb6e556419bec4d65a45f2af6894b74674715556996"}}
+20 proof4/restore/source.counts
+bfed95fdaa20448a46c100fede70b0c5ea04cf215cc75ef340824e2fdf9dee15  proof4/restore/refused.counts
+bfed95fdaa20448a46c100fede70b0c5ea04cf215cc75ef340824e2fdf9dee15  proof4/restore/restored.counts
+bfed95fdaa20448a46c100fede70b0c5ea04cf215cc75ef340824e2fdf9dee15  proof4/restore/source-after.counts
+bfed95fdaa20448a46c100fede70b0c5ea04cf215cc75ef340824e2fdf9dee15  proof4/restore/source.counts
+
+0001_workbench (head)
+api runs as 10001
+worker runs as 10001
+OK: ready, forbidden, retry, known hold and ledger
+{"verified": true, "error": null, "head": {"seq": 5, "digest": "785ed98f4abd1269307119bbe32747bbf8bc7c38dc9f5133c75102a18e5d32ba"}}
+OK: read-only writes denied, ledger verified
+Candidate exited with expected code 42
+OK: read-only writes denied, ledger verified
+Recovered read-only API in 99 seconds
+OK: ready, forbidden, retry, known hold and ledger
+{"verified": true, "error": null, "head": {"seq": 7, "digest": "365a3d78bc577bb60351bcb6e556419bec4d65a45f2af6894b74674715556996"}}
+Restored restore_20261229132041_12489 with matching public table counts and A20 head
+RuntimeError: The initial schema contains audit history. Roll back the application image instead.
+Downgrade refused. Revision, row counts and A20 history preserved on restore_20261229132041_12489
+{"verified": true, "error": null, "head": {"seq": 7, "digest": "365a3d78bc577bb60351bcb6e556419bec4d65a45f2af6894b74674715556996"}}

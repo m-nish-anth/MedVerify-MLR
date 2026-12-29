@@ -29,7 +29,7 @@ The application handles synthetic training material. A positive result means rea
 | Initial implementation `afaffea` | [First results](docs/RESULTS.md) | Five public label series, 50 developer cases, BM25 baseline and controlled edit |
 | Checkpoint 2 `bb6226f`, refreshed tag `v0.2.0-checkpoint2` | [Report](docs/CHECKPOINT2.md) | 17/20 strict first challenge run, 20/20 on the seen retest. Same-family Qwen judge used on 15 summary tasks |
 | Checkpoint 3 `8c98345` | [Report](docs/CHECKPOINT3.md) | 111 tests, 14/14 inquiry references, v4 hybrid false holds 0/20. Qwen alone missed all 20 regression distortions. Real emulated Docker rollback and scan |
-| Current work | [Progress](PROGRESS.md) | Separate first use on new label series from later tuning. Retain every prior benchmark |
+| Checkpoint 4 implementation `3c372c5` | [Report](docs/CHECKPOINT4.md) | Transfer freeze `7c3d669`, original predictions `375e7fb`. All eight label series are now seen. 168 tests, 200 clicks and a verified PostgreSQL restore |
 
 ## Repeatable handoff
 

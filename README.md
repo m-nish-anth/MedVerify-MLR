@@ -4,9 +4,11 @@ A reviewer can trace a disputed packaging claim to a versioned DailyMed row, cor
 
 **Synthetic training only.** A label match cannot establish FDA approval, safety, effectiveness, legal compliance or permission to publish. There is no send or release action. Use fictional text without personal data.
 
-[Current results](docs/CHECKPOINT3.md) · [Demo benchmarks](docs/CHECKPOINT2.md) · [Performance dashboard](docs/performance.png) · [System design](docs/workflow.md) · [Peer test kit](docs/PEER_TEST.md)
+[Checkpoint 4](docs/CHECKPOINT4.md) · [Performance view](docs/performance.png) · [System design](docs/workflow.md) · [Peer kit](docs/PEER_TEST.md) · [Context and decisions](PROJECT_CONTEXT.md)
 
-**Developer-tested on synthetic drafts.** Adaptive retrieval improved from 94% to 100% evidence Recall@5 on 50 seen cases. On 20 additional cases the strict score was 17/20 on first use and 20/20 on a seen retest. The video and Performance view preserve the earlier checkpoint 2 comparison. The local 1.5B model alone accepted all 20 distorted regression drafts. The application always requires deterministic validation.
+**Developer-tested on synthetic drafts.** On first use of three additional label series, adaptive retrieval found 21/24 references and provided strict proof for 5/9 supported claims. All nine distortions were held. After changing table handling and inquiry ranking, the same cases scored 24/24 for retrieval and 9/9 for support. Independent assessment remains pending. Qwen alone accepted all 20 regression distortions. The application requires deterministic verification.
+
+This prototype does not establish 21 CFR Part 11 compliance. A checksum does not authenticate a signer. No validated electronic signature, trusted timestamp or independent immutable storage is provided.
 
 ```sh
 uv run --frozen python -m app.cli demo
@@ -34,6 +36,7 @@ uv run pytest -q
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy app review sources engine evals tools
+uv run python -m app.cli seed
 uv run python -m app.cli preflight
 uv run python -m evals.verify_evidence
 uv run python -m app.cli evaluate --set locked --modes bm25,adaptive --output .data/compare-local.json
