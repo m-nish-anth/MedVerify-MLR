@@ -51,6 +51,40 @@ def finish(db):
     return db.finish(db.lease(), proof)
 
 
+def test_recovery_refuses_an_unrelated_receipt_then_replays_sql(db, tmp_path, monkeypatch):
+    from langgraph.types import Command
+
+    from app.settings import Settings
+    from app.worker import graph, sync_review
+
+    monkeypatch.delenv("CHECKPOINT_DATABASE_URL", raising=False)
+    run = finish(db)
+    rid = run["review_id"]
+    cfg = {"configurable": {"thread_id": f"demo:{run['id']}:{rid}"}}
+    stale = Settings(data=tmp_path / "stale", local=True)
+    with graph(stale) as workflow:
+        workflow.invoke({"review_id": rid}, cfg)
+        workflow.invoke(Command(resume="unrelated-event"), cfg)
+    sync_review(db, stale, "demo", run["id"], rid)
+    assert db.decision("demo", rid) is None
+    claim = db.mutate(r, "claim", rid, {}, "claim")
+    decision = db.mutate(
+        r, "decision", rid, dict(decision="CHECKED", reason="Checked source"), "decision", claim["etag"]
+    )
+    before = db.verify("demo", "A20")
+    with pytest.raises(RuntimeError, match="Checkpoint receipt mismatch"):
+        sync_review(db, stale, "demo", run["id"], rid)
+    assert len(db.pending_resumes()) == 1
+    fresh = Settings(data=tmp_path / "recovered", local=True)
+    for _ in range(2):
+        sync_review(db, fresh, "demo", run["id"], rid)
+        assert not db.pending_resumes()
+        with graph(fresh) as workflow:
+            state = workflow.get_state(cfg)
+            assert not state.next and state.values["event_id"] == decision["event_id"]
+        assert db.verify("demo", "A20") == before
+
+
 def test_patch_conflict_undo_and_refresh(db):
     run = finish(db)
     content = dict(run_id=run["id"], target="p07", new_text="90")

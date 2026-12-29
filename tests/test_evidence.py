@@ -6,9 +6,34 @@ from shutil import copyfile
 
 import pytest
 
-from evals.verify_evidence import ROOT, verify, verify_checkpoint4, verify_current
+from evals.verify_evidence import (
+    ROOT,
+    dataset,
+    report,
+    verify,
+    verify_checkpoint4,
+    verify_current,
+    warm_timing,
+)
 
 DOCS = ROOT / "docs"
+
+
+def test_real_minilm_reversed_order_preserves_all_decisions_and_ranks():
+    first = json.loads((DOCS / "check5/rank-locked.json").read_bytes())
+    reverse = json.loads((DOCS / "check5/reverse-locked.json").read_bytes())
+    assert list(reverse["runs"]) == list(reversed(first["runs"]))
+    ref = dataset("locked")
+    report("rank-locked", reverse, ref, latest=True, cp5=True)
+    for mode, run in reverse["runs"].items():
+        warm_timing(run, mode, ref[1])
+        original = first["runs"][mode]
+        assert original["metrics"] == run["metrics"]
+        for before, after in zip(original["rows"], run["rows"], strict=True):
+            for field in ("elapsed_ms", "stages_ms"):
+                before.pop(field)
+                after.pop(field)
+            assert before == after
 
 
 def test_new_label_first_use_and_retest():
