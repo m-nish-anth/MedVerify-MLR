@@ -34,6 +34,7 @@ services:
       retries: 30
   migrate:
     <<: *service
+    healthcheck: {disable: true}
     build: .
     environment:
       <<: *runtime
@@ -57,6 +58,7 @@ services:
       retries: 10
   worker:
     <<: *service
+    healthcheck: {disable: true}
     environment:
       <<: *runtime
       READ_ONLY: "${READ_ONLY:-false}"

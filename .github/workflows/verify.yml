@@ -22,6 +22,7 @@ jobs:
       - run: uv run mypy app review sources engine tools evals
       - name: Run offline checks including Chromium and stdio MCP
         run: uv run --offline pytest -q --disable-socket --allow-unix-socket --allow-hosts=127.0.0.1,::1,localhost -m 'not postgres and not dense'
+      - run: uv run --offline python -m evals.verify_evidence > evidence.json
       - run: uv run python -m app.cli seed && uv run python -m app.cli preflight
       - run: uv run python -m app.cli evaluate --set locked --modes bm25,adaptive --output report.json
       - run: uv run python -m evals.gate report.json
@@ -38,37 +39,38 @@ jobs:
           uv run python -m app.cli seed
           uv run python -m app.cli preflight
           uv run pytest -q -m 'postgres and not dense'
-      - name: Build the common image once and check the non-root runtime
+      - name: Build the image and rehearse a failed deployment with retained history
         run: |
+          set -o pipefail
           docker compose build migrate
-          docker image inspect medverify:local --format '{{.Id}}' > image-id.txt
-          docker compose up -d --wait --wait-timeout 180 api worker
-          docker compose exec -T api python -c 'import os; assert os.getuid() == 10001'
-          uv run python -m tools.smoke http://127.0.0.1:8000
-          docker compose exec -T api python -m review.verify --export /tmp/before.json
-          docker compose cp api:/tmp/before.json before.json
-      - name: Freeze writes and restart the same build with the retained database
+          sh deploy/rehearse.sh rehearsal 2>&1 | tee rollback.log
+      - name: Scan the built image and block fixable high or critical findings
         run: |
-          READ_ONLY=true docker compose up -d --wait --wait-timeout 120 --no-deps api worker
-          uv run python -m tools.smoke http://127.0.0.1:8000 --read-only
-          docker compose up -d --wait --wait-timeout 120 --no-deps api worker
-          uv run python -m tools.smoke http://127.0.0.1:8000
-          docker compose cp before.json api:/tmp/before.json
-          docker compose exec -T api python -m review.verify --compare /tmp/before.json
-      - if: startsWith(github.ref, 'refs/tags/')
-        uses: aquasecurity/trivy-action@0.33.1
-        with:
-          image-ref: medverify:local
-          severity: CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
+          curl --proto '=https' --tlsv1.2 --retry 3 -fsSL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o "$RUNNER_TEMP/trivy.tgz"
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tgz" | sha256sum --check -
+          tar xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP" trivy
+          "$RUNNER_TEMP/trivy" image --disable-telemetry --image-src docker --scanners vuln --severity HIGH,CRITICAL --format json -o scan.json medverify:local
+          python - <<'PY'
+          import json, sys
+          report = json.load(open("scan.json"))
+          results = report["Results"]
+          assert any(r.get("Class") == "os-pkgs" for r in results)
+          assert any(r.get("Class") == "lang-pkgs" for r in results)
+          findings = [v for r in results for v in r.get("Vulnerabilities", [])]
+          fixable = [v for v in findings if v.get("FixedVersion")]
+          print(f"High/critical findings {len(findings)}, with fixes {len(fixable)}")
+          sys.exit(int(bool(fixable)))
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: developer-evaluation
           path: |
             report.json
-            image-id.txt
-            before.json
+            evidence.json
+            rehearsal/
+            rollback.log
+            scan.json
           if-no-files-found: error
       - if: failure()
         run: docker compose ps --all
