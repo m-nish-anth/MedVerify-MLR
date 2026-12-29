@@ -7,9 +7,13 @@ from importlib.metadata import version
 from statistics import mean
 
 
-async def score(samples: list[dict], *, llm, revision: str, limit: int) -> dict:
+async def score(samples: list[dict], *, llm, revision: str, limit: int, loopback: bool = False) -> dict:
     """Rows require user_input, retrieved_contexts, reference and generated response."""
-    if not revision or os.getenv("ALLOW_NETWORK") != "true" or not 0 < len(samples) <= limit:
+    if (
+        not revision
+        or (not loopback and os.getenv("ALLOW_NETWORK") != "true")
+        or not 0 < len(samples) <= limit
+    ):
         raise ValueError("Explicit judge configuration and sample cap required")
     from ragas.metrics.collections import ContextPrecision, Faithfulness
 

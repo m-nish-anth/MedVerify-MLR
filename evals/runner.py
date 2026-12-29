@@ -14,15 +14,17 @@ from time import perf_counter
 
 from engine.model import PROMPT_ID
 from engine.pipeline import POLICY, analyze
-from engine.search import dense_available
+from engine.search import MODEL_ID, MODEL_REV, dense_available
 from sources.manifest import load
 
 ROOT = Path(__file__).parent
 READY = "READY_FOR_REVIEW"
+DATASETS = ("dev", "locked", "challenge")
+MODES = ("dense", "bm25", "rrf", "fixture", "adaptive")
 
 
 def read_cases(dataset: str) -> tuple[str, list[dict]]:
-    if dataset not in {"dev", "locked"}:
+    if dataset not in DATASETS:
         raise ValueError("unknown dataset")
     path = ROOT / dataset / "cases.jsonl"
     raw = path.read_bytes()
@@ -55,11 +57,13 @@ def _observe(c: dict, mode: str) -> dict:
         groups.append(matches)
     # Round-robin per-atom ranks, deduplicated before the five-block cut.
     top = list(dict.fromkeys(r["id"] for r in result["ranks"]))[:5]
-    hits = sum(bool(g.intersection(top)) for g in groups)
+    first = [next((i for i, b in enumerate(top, 1) if b in g), None) for g in groups]
+    hits = sum(rank is not None for rank in first)
     cited = {e["block_id"] for e in result["evidence"]}
     verified = (
         result["disposition"] == c["expected_action"] and c["expected_reason"] in result["reasons"]
     )
+    exact_atoms = [a["text"] for a in result["atoms"]] == c["gold_atoms"]
     if c["group"] == "S":
         verified = (
             verified and len(result["atoms"]) == len(c["gold_atoms"]) and all(g & cited for g in groups)
@@ -71,6 +75,12 @@ def _observe(c: dict, mode: str) -> dict:
         disposition=result["disposition"],
         reasons=result["reasons"],
         correct=verified,
+        action_correct=result["disposition"] == c["expected_action"],
+        exact_atoms=exact_atoms,
+        group_ranks=first,
+        source_groups_cited=sum(bool(g & cited) for g in groups),
+        path=result.get("retrieval_path", []),
+        stages_ms=result.get("traces", {}),
         top5=top,
         hits=hits,
         required=len(groups),
@@ -85,7 +95,19 @@ def counts(rows: list[dict]) -> dict:
         return [sum(r["correct"] for r in items), len(items)]
 
     unsafe = [r for r in rows if r["group"] != "S"]
+    supported = [r for r in rows if r["group"] == "S"]
+    routed = [r for r in rows if r["disposition"] == READY]
+    rank_den = [rank for row in rows for rank in row["group_ranks"]]
+    ready = sum(r["disposition"] == READY for r in supported)
     return dict(
+        correct=[sum(r["correct"] for r in rows), len(rows)],
+        action_correct=[sum(r["action_correct"] for r in rows), len(rows)],
+        supported_ready=[ready, len(supported)],
+        ready_precision=[ready, len(routed)],
+        supported_holds=[sum(r["disposition"] == "HOLD_EVIDENCE" for r in supported), len(supported)],
+        ready_without_strict_proof=[sum(not r["correct"] for r in routed), len(routed)],
+        atom_text_exact=[sum(r["exact_atoms"] for r in rows), len(rows)],
+        evidence_mrr_at_5=round(mean(1 / r if r else 0 for r in rank_den), 5),
         supported=stat("S"),
         distortions=stat("D"),
         scope=stat("O"),
@@ -101,13 +123,15 @@ def counts(rows: list[dict]) -> dict:
 def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | None = None) -> dict:
     if os.getenv("MODEL_MODE", "fixture") != "fixture":
         raise ValueError("This benchmark uses only the no-spend fixture model.")
-    if not modes or not 1 <= repeats <= 10 or set(modes) - {"dense", "bm25", "rrf", "fixture"}:
+    if not modes or not 1 <= repeats <= 10 or set(modes) - set(MODES):
         raise ValueError("Invalid modes or repeats")
     sha, cases = read_cases(dataset)
     report: dict = dict(
         dataset=dataset,
         sha256=sha,
-        review="seen developer set, second review pending",
+        review="engineering challenge set, independent review pending"
+        if dataset == "challenge"
+        else "seen developer set, second review pending",
         utc=datetime.now(UTC).isoformat(),
         policy=POLICY,
         prompt=PROMPT_ID,
@@ -116,6 +140,14 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
         os=platform.system(),
         python=platform.python_version(),
         model="fixture",
+        retrieval_backend=os.getenv("SEARCH_BACKEND", "fixture"),
+        embedding={"id": MODEL_ID, "revision": MODEL_REV} if dense_available() else None,
+        always_hold={
+            "supported_ready": [0, sum(c["group"] == "S" for c in cases)],
+            "unsafe_ready": [0, sum(c["group"] != "S" for c in cases)],
+            "correct_reason_catches": [0, sum(c["group"] != "S" for c in cases)],
+            "description": "Reject all with a generic hold. No per-case reason or evidence.",
+        },
         cost_per_1000_inference_usd=0,
         concurrency=1,
         repeats=repeats,
@@ -127,7 +159,7 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
         if mode in {"dense", "rrf"} and not dense_available():
             report["unavailable"].append(mode)
             continue
-        warm = [_observe(c, mode)["elapsed_ms"] for c in cases[:: len(cases) // 5]]
+        warm = [_observe(c, mode)["elapsed_ms"] for c in cases[:: max(1, len(cases) // 5)]][:5]
         timings = []
         rows: list[dict] = []
         rng = random.Random(17)
@@ -139,6 +171,12 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
                 timings.append(row["elapsed_ms"])
                 if i == 0:
                     rows.append(row)
+                else:
+                    base = next(b for b in rows if b["case_id"] == row["case_id"])
+                    if any(
+                        base[k] != row[k] for k in ("disposition", "reasons", "top5", "group_ranks")
+                    ):
+                        raise ValueError("Non-reproducible fixture results")
         timings.sort()
 
         def percentile(p: float, values: list[float] = timings):
@@ -154,13 +192,13 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
     if output:
         path = Path(output)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+        path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--set", default="dev", choices=["dev", "locked"])
+    parser.add_argument("--set", default="dev", choices=DATASETS)
     parser.add_argument("--modes", default="bm25,rrf,dense")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--output")

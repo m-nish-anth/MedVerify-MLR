@@ -1,0 +1,50 @@
+# PostgreSQL and container verification
+
+Use a disposable database and synthetic fixtures. The bundled credentials are for the loopback Compose project only. The API and worker share the image built by the migration service. The migration owner seeds public sources. The restricted login runs checks. The worker stores LangGraph checkpoints in a separate database.
+
+## Run the container rehearsal
+
+Use an unused project name and free loopback ports 8000 and 55432. From the project root in a POSIX shell, run the following.
+
+```sh
+export COMPOSE_PROJECT_NAME=medverify-rehearsal
+docker compose config --quiet
+docker compose build migrate
+docker compose up -d --wait --wait-timeout 180 api worker
+docker compose ps --all
+uv run --frozen python -m tools.smoke http://127.0.0.1:8000
+docker compose exec -T api python -m review.verify --export /tmp/before.json
+docker compose cp api:/tmp/before.json ./before.json
+READ_ONLY=true docker compose up -d --no-deps --wait api worker
+uv run --frozen python -m tools.smoke http://127.0.0.1:8000 --read-only
+docker compose up -d --no-deps --wait api worker
+uv run --frozen python -m tools.smoke http://127.0.0.1:8000
+docker compose cp ./before.json api:/tmp/before.json
+docker compose exec -T api python -m review.verify --compare /tmp/before.json
+```
+
+The migration must exit successfully. Each writable smoke invocation queues a fresh known hold and retries it once. Read-only mode should deny new work with HTTP 503 while retaining access to verified history. Keep the checkpoint outside the application and retain the image ID, database revision and report together.
+
+For an actual rollback, first rehearse against a disposable copy. Leave writes frozen. Set `MEDVERIFY_IMAGE` to a compatible previous local image with the matching prompts and index. Start API and worker with `--no-deps` to avoid rebuilding or seeding. Repeat the checkpoint comparison and read-only probe before restoring writes. Preserve the database and all audit events. Use `docker compose down` to stop. Only add `--volumes` to discard this disposable project's database after retaining the evidence.
+
+## Reproduce the database tests
+
+The workflow in [verify.yml](../.github/workflows/verify.yml) provides the four local connection URLs. Set them in the test process and set `EMBEDDED_WORKER=false`. Run the following against a new Compose database.
+
+```sh
+docker compose up -d --wait db
+uv run --frozen alembic upgrade head
+uv run --frozen python -m app.cli seed
+uv run --frozen python -m app.cli preflight
+uv run --frozen pytest -q -m postgres
+```
+
+The tests require a seeded `TEST_POSTGRES_URL` and create fresh synthetic tenants. Supply `MIGRATION_DATABASE_URL` for the owner rejection check and `CHECKPOINT_DATABASE_URL` for PostgreSQL graph replay. Unset database overrides before the SQLite suite. Python socket restrictions in CI apply to pytest's process. They do not establish host-wide or subprocess network isolation.
+
+## Checkpoint 2 evidence
+
+On a fresh Windows loopback PostgreSQL 16.2 database with pgvector 0.6.2, migration, seeding, readiness and five PostgreSQL tests passed. Concurrent checks covered three worker connections, competing reviews and edits, a database error during receipt insertion, duplicate graph delivery, tenant isolation, stale reads and lease expiry. The local checkpoint test used a migration account on the original disposable database. The separate Compose graph owner still needs verification.
+
+Both writable and read-only HTTP smoke probes passed on the fresh database. On the existing 1,670-chunk index, ordered top-five NORVASC block IDs agreed between ONNX and pgvector for dense and RRF on three queries, `58151-354-77 bottle`, `How Supplied` and `package strength tablets`. This is a small parity check.
+
+Checksum-verified standalone Compose v2.39.4 accepted both configurations. No Docker engine was available. The container build, Linux network and filesystem behavior, image scan, hosted workflow and previous-image rollback remain unverified. CI rehearses a same-image restart.

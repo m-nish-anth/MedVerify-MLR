@@ -53,7 +53,8 @@ def append(
         "outcome": outcome,
         "reason": reason,
         "policy": POLICY,
-        "prompt": result.get("prompt_revision"),
+        "evidence_policy": result.get("policy"),
+        "prompt": result.get("prompt_revision") or result.get("prompt"),
         "model": result.get("model_revision"),
         **details,
     }
@@ -77,8 +78,11 @@ def verify_chain(tenant, stream, rows, head, checkpoint=None):
     error = None
     for seq, row in enumerate(rows, start=1):
         payload = row["payload"]
+        if not isinstance(payload, dict):
+            error = error or f"Invalid payload at {seq}"
+            break
         if not error:
-            if seq != row["seq"] or seq != payload.get("seq"):
+            if seq != row["seq"] or type(payload.get("seq")) is not int or seq != payload["seq"]:
                 error = f"Sequence gap at {seq}"
             elif (
                 payload.get("stream") != stream
@@ -86,8 +90,12 @@ def verify_chain(tenant, stream, rows, head, checkpoint=None):
                 or row["event_id"] != payload.get("id")
             ):
                 error = f"Wrong stream or event at {seq}"
-            elif prev != payload.get("prev") or row["digest"] != digest(payload):
-                error = f"Digest mismatch at {seq}"
+            else:
+                try:
+                    if prev != payload.get("prev") or row["digest"] != digest(payload):
+                        error = f"Digest mismatch at {seq}"
+                except ValueError:  # Invalid RFC 8785 numbers or Unicode.
+                    error = f"Invalid payload at {seq}"
         prev = row["digest"]
         entries.append({**payload, "digest": prev})
     if not error and (not head or len(entries) != head["seq"] or prev != head["digest"]):
@@ -97,6 +105,8 @@ def verify_chain(tenant, stream, rows, head, checkpoint=None):
         if (
             type(index) is not int
             or not 1 <= index <= len(entries)
+            or checkpoint.get("tenant", tenant) != tenant
+            or checkpoint.get("stream", stream) != stream
             or entries[index - 1]["digest"] != checkpoint.get("digest")
         ):
             error = "External checkpoint mismatch"

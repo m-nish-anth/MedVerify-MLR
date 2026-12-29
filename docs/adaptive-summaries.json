@@ -1,0 +1,281 @@
+{
+  "utc": "2026-12-29T00:49:15.437910+00:00",
+  "mode": "adaptive",
+  "dataset": "a780b3b5a78f428aa4ca049e104039c215083c113c72239446b754286197cf7a",
+  "models": {
+    "Qwen2.5-1.5B-Instruct-Q4_K_M": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "Qwen2.5-3B-Instruct-Q4_K_M": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+  },
+  "generator_prompt": "a1fd318452716cea70d47e3bb109f845b3118f18ec466d5714813d7e7c395ace",
+  "runtime": "llama.cpp b13774",
+  "count": 15,
+  "samples": {
+    "ZOCOR-S4": {
+      "context_ids": [
+        "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+        "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+        "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+        "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+        "1b25b597a4c7e91ef35ad537bf8c685e0eeb054153128145ded95b086577fb8c"
+      ],
+      "response": "The 40 mg tablet is brick red. The 20 mg tablet is marked MSD 740.",
+      "ms": 509.96,
+      "tokens": {
+        "completion_tokens": 25,
+        "prompt_tokens": 332,
+        "total_tokens": 357,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "COZAAR-S4": {
+      "context_ids": [
+        "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+        "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+        "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+        "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024"
+      ],
+      "response": "The 25 mg tablet is marked 951, and the 50 mg tablet is scored.",
+      "ms": 206.32,
+      "tokens": {
+        "completion_tokens": 24,
+        "prompt_tokens": 233,
+        "total_tokens": 257,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "LIPITOR-S2": {
+      "context_ids": [
+        "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+        "167b8627b1a4e4b6b7f57786094c69a3688b267b48bb32b828751a3a04d6d4a3",
+        "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+        "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e"
+      ],
+      "response": "The 10 mg tablet is elliptical.",
+      "ms": 128.35,
+      "tokens": {
+        "completion_tokens": 11,
+        "prompt_tokens": 338,
+        "total_tokens": 349,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "NORVASC-S2": {
+      "context_ids": [
+        "e27b0124f89f99af234942698bab272c2f9ad570221cbb0807ef89ebd6b0db85",
+        "ac7ef00bc0693832c67ecbf6a063824a5e7f0b1238f9c3d067d9afcf4109db65",
+        "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d",
+        "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b"
+      ],
+      "response": "The 2.5 mg tablet is diamond-shaped.",
+      "ms": 138.2,
+      "tokens": {
+        "completion_tokens": 12,
+        "prompt_tokens": 249,
+        "total_tokens": 261,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "COZAAR-S1": {
+      "context_ids": [
+        "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+        "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+        "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+        "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+        "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae"
+      ],
+      "response": "NDC 78206-123-01 is supplied in a bottle of 30.",
+      "ms": 228.55,
+      "tokens": {
+        "completion_tokens": 26,
+        "prompt_tokens": 267,
+        "total_tokens": 293,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "PLAVIX-S2": {
+      "context_ids": [
+        "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+        "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e"
+      ],
+      "response": "The 75 mg tablet is biconvex.",
+      "ms": 138.64,
+      "tokens": {
+        "completion_tokens": 13,
+        "prompt_tokens": 202,
+        "total_tokens": 215,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "PLAVIX-S4": {
+      "context_ids": [
+        "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+        "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+        "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+        "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf"
+      ],
+      "response": "The 75 mg tablet is round. The 300 mg tablet is oblong.",
+      "ms": 215.18,
+      "tokens": {
+        "completion_tokens": 21,
+        "prompt_tokens": 304,
+        "total_tokens": 325,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "ZOCOR-S1": {
+      "context_ids": [
+        "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+        "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+        "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+        "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+        "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e"
+      ],
+      "response": "NDC 78206-182-02 is supplied in a bottle of 90.",
+      "ms": 233.19,
+      "tokens": {
+        "completion_tokens": 26,
+        "prompt_tokens": 338,
+        "total_tokens": 364,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "LIPITOR-S1": {
+      "context_ids": [
+        "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+        "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+        "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+        "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27"
+      ],
+      "response": "NDC 58151-157-77 is supplied in a bottle of 90.",
+      "ms": 234.09,
+      "tokens": {
+        "completion_tokens": 26,
+        "prompt_tokens": 373,
+        "total_tokens": 399,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "COZAAR-S2": {
+      "context_ids": [
+        "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+        "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0"
+      ],
+      "response": "The 100 mg tablet is teardrop-shaped.",
+      "ms": 133.36,
+      "tokens": {
+        "completion_tokens": 14,
+        "prompt_tokens": 170,
+        "total_tokens": 184,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "NORVASC-S4": {
+      "context_ids": [
+        "cb461a41c5d676e3a22b9edbde9b39f514fa60fcad58e004ddcb250120d3b316",
+        "5cfd552ac8ee81157f932f8bd043a2bee5eb750e1faac919340941013c2a2b52",
+        "7e055d1c0c15e9fed9d79cbeac34a796c5c7c9fbbfb15527618aa02bf8ef0d44",
+        "757369d9adc50b2eac242a7bf9dc7dc16c146ff01b634c8278273269d4c2095b",
+        "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb"
+      ],
+      "response": "The 10 mg tablet is round. The 5 mg tablet is an elongated octagon.",
+      "ms": 221.94,
+      "tokens": {
+        "completion_tokens": 22,
+        "prompt_tokens": 316,
+        "total_tokens": 338,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "ZOCOR-S2": {
+      "context_ids": [
+        "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+        "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+        "9528765a1f0ebd0335a229e45287e2c97d20a7236f5fe536aaf785c0b24e6781"
+      ],
+      "response": "The 10 mg tablet is peach, oval, marked MSD 735 on one side and plain on the other.",
+      "ms": 225.17,
+      "tokens": {
+        "completion_tokens": 27,
+        "prompt_tokens": 220,
+        "total_tokens": 247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "PLAVIX-S1": {
+      "context_ids": [
+        "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+        "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a"
+      ],
+      "response": "NDC 0024-1171-90 is supplied in a bottle of 90.",
+      "ms": 216.52,
+      "tokens": {
+        "completion_tokens": 26,
+        "prompt_tokens": 167,
+        "total_tokens": 193,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "NORVASC-S1": {
+      "context_ids": [
+        "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+        "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+        "4d423ccba4bba6b25f11ad41aeb6deb70696d5769a24d23351590d47272d818a",
+        "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b"
+      ],
+      "response": "NDC 58151-355-88 is supplied in a unit-dose package of 100.",
+      "ms": 249.63,
+      "tokens": {
+        "completion_tokens": 30,
+        "prompt_tokens": 217,
+        "total_tokens": 247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "LIPITOR-S4": {
+      "context_ids": [
+        "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+        "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+        "ed89ff7f8195c3db70e761c506af8af1a10886d7cc1ddc3fe54f72fb91c2aba1",
+        "b44b30b586dc276cfa156b3d94093978a84101139ae156b37ee7c1c427668a4e"
+      ],
+      "response": "The 80 mg tablet is white. The 40 mg tablet is film-coated.",
+      "ms": 201.86,
+      "tokens": {
+        "completion_tokens": 21,
+        "prompt_tokens": 328,
+        "total_tokens": 349,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  }
+}

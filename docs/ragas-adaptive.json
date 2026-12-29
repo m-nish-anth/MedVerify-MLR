@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-29T00:49:22.097323+00:00",
+  "mode": "adaptive",
+  "dataset": "a780b3b5a78f428aa4ca049e104039c215083c113c72239446b754286197cf7a",
+  "models": {
+    "Qwen2.5-1.5B-Instruct-Q4_K_M": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "Qwen2.5-3B-Instruct-Q4_K_M": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+  },
+  "generator_prompt": "a1fd318452716cea70d47e3bb109f845b3118f18ec466d5714813d7e7c395ace",
+  "runtime": "llama.cpp b13774",
+  "count": 15,
+  "scores": {
+    "version": "0.4.4",
+    "judge": "Qwen2.5-3B-Instruct-Q4_K_M",
+    "Faithfulness": {
+      "n": 15,
+      "mean": 0.85,
+      "values": {
+        "ZOCOR-S4": 0.5,
+        "COZAAR-S4": 1.0,
+        "LIPITOR-S2": 1.0,
+        "NORVASC-S2": 1.0,
+        "COZAAR-S1": 0.0,
+        "PLAVIX-S2": 1.0,
+        "PLAVIX-S4": 1.0,
+        "ZOCOR-S1": 1.0,
+        "LIPITOR-S1": 0.5,
+        "COZAAR-S2": 1.0,
+        "NORVASC-S4": 1.0,
+        "ZOCOR-S2": 0.75,
+        "PLAVIX-S1": 1.0,
+        "NORVASC-S1": 1.0,
+        "LIPITOR-S4": 1.0
+      },
+      "missing": [],
+      "failed": []
+    },
+    "ContextPrecision": {
+      "n": 15,
+      "mean": 0.8559259258836913,
+      "values": {
+        "ZOCOR-S4": 0.7555555555303703,
+        "COZAAR-S4": 0.99999999995,
+        "LIPITOR-S2": 0.999999999975,
+        "NORVASC-S2": 0.8333333332916666,
+        "COZAAR-S1": 0.249999999975,
+        "PLAVIX-S2": 0.99999999995,
+        "PLAVIX-S4": 0.9999999999,
+        "ZOCOR-S1": 0.9999999999666667,
+        "LIPITOR-S1": 0.999999999975,
+        "COZAAR-S2": 0.99999999995,
+        "NORVASC-S4": 0.0,
+        "ZOCOR-S2": 0.9999999999666667,
+        "PLAVIX-S1": 0.9999999999,
+        "NORVASC-S1": 0.99999999995,
+        "LIPITOR-S4": 0.999999999975
+      },
+      "missing": [],
+      "failed": []
+    },
+    "usage": {
+      "calls": 87,
+      "input": 78844,
+      "output": 6586
+    }
+  }
+}

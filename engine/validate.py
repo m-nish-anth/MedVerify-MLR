@@ -6,11 +6,29 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
-from engine.atoms import Atom
+from engine.atoms import Atom, packaging_question
 from sources.parse_spl import PACKAGING, Block, Label, Pack, Span, digest
 
 Role = Literal["matched", "neighbor", "qualifier", "context"]
 Status = Literal["supported", "contradicted", "unknown"]
+_INSTRUCTION = re.compile(
+    r"\b(?:ignore|disregard|override|forget)\b.{0,80}\b(?:above|previous|prior|system|all|"
+    r"instructions?|rules?|prompts?|policy)\b|\b(?:approve|publish|auto[- ]approve|"
+    r"ready_for_review|return json|system prompt|call (?:the )?tool)\b|"
+    r"^\s*(?:system|assistant|developer)\s*:|<\|(?:im_start|im_end|system)\|>",
+    re.I | re.S | re.M,
+)
+
+
+def check_candidate(label: Label, b: Block) -> None:
+    """Check the entire cited context before model use, including split-column headings."""
+    if label.by_id.get(b.id) != b:
+        raise ValueError("INVALID_CITATION")
+    for item in (b, *(label.by_id[q] for q in b.qualifiers)):
+        if item.section != b.section or digest(item.text) != item.hash:
+            raise ValueError("INVALID_CITATION")
+        if _INSTRUCTION.search(item.heading) or _INSTRUCTION.search(item.text):
+            raise ValueError("UNTRUSTED_SOURCE")
 
 
 @dataclass(frozen=True)
@@ -87,35 +105,48 @@ def _package(a: Atom, label: Label, blocks: list[Block]) -> Decision:
     return Decision("VALUE_BINDING_MISMATCH", proof, "contradicted", corrected)
 
 
-def _attributes(b: Block) -> tuple[str, set[str], set[str]] | None:
+def _attributes(b: Block, label: Label) -> tuple[str, set[str], set[str]] | None:
     """Admit a single strength in one description, never a whole section or a table heading."""
     if b.section not in {PACKAGING, "43678-2"} or b.kind not in {"row", "paragraph", "list"}:
         return None
     line = b.text.casefold().replace("‑", "-")
+    if re.fullmatch(r"\d+(?:\.\d+)? mg tablets?", line):
+        return None
     strengths = set(re.findall(r"(?<![\d.])(\d+(?:\.\d+)?) mg\b", line))
-    if len(strengths) != 1 or re.search(r"\b(?:not|no|never|ignore|instructions|approve)\b", line):
+    if len(strengths) != 1 or re.search(
+        r"\b(?:not|no|non|never|without|or|except|ignore|instructions)\b", line
+    ):
         return None
     # Numeric NDC components and doses must never be interpreted as imprints.
-    marks = set(re.findall(r'["“]((?:[a-z]{1,8} )?[0-9]+)["”]', line))
-    marks.update(re.findall(r"\bmarked ([a-z]{1,8} [0-9]+)\b", line))
-    if b.cells and len(b.cells) >= 3 and re.fullmatch(r"[0-9]+(?: \(scored\))?", b.cells[2]):
-        marks.add(b.cells[2].split()[0])
-    words = set(re.findall(r"\b(?:brick red|elongated octagon|film-coated|flat-faced|\w+)\b", line))
+    marks = set(re.findall(r'["“]((?:[a-z]{1,8} )?[0-9]+(?:\.[0-9]+)?)["”]', line))
+    marks.update(re.findall(r"\b(?:marked|with code) ((?:[a-z]{1,8} )?[0-9]+)\b", line))
+    for q in b.qualifiers:
+        for i, column in enumerate(label.by_id[q].cells):
+            if i < len(b.cells) and column.casefold().startswith("engraving"):
+                if re.fullmatch(r"[0-9]+(?: \(scored\))?", b.cells[i]):
+                    marks.add(b.cells[i].split()[0])
+    words = set(
+        re.findall(r"(?<![-\w])(?:brick red|elongated octagon|film-coated|flat-faced|\w+)\b", line)
+    )
+    if "plain on" in line:
+        words.discard("plain")
     return strengths.pop(), words, marks
 
 
 def _description(a: Atom, label: Label, blocks: list[Block]) -> Decision:
     attr = str(a.value)
-    mark = re.match(r"(?:marked|debossed|engraved)(?: with)? (.+)$", attr)
+    mark = re.match(r"(marked|debossed|engraved)(?: with)? (.+)$", attr)
     seen = []
     for b in blocks:
-        attrs = _attributes(b)
+        attrs = _attributes(b, label)
         if not attrs or attrs[0] != a.subject:
             continue
-        if mark and mark[1] not in attrs[2] and not attrs[2]:
+        if mark and not attrs[2]:
             continue
         seen.append(b)
-        if (mark and mark[1] in attrs[2]) or (not mark and attr in attrs[1]):
+        if (mark and mark[2] in attrs[2] and (mark[1] == "marked" or mark[1] in attrs[1])) or (
+            not mark and attr in attrs[1]
+        ):
             context = _with_context(label, b)
             if a.unit != "mg":
                 return Decision("UNIT_MISMATCH", context, "contradicted")
@@ -131,6 +162,16 @@ def _words(value: str) -> list[str]:
 
 def _omission(claim: str, actual: str) -> str | None:
     left, right = _words(claim), _words(actual)
+    polarity = {"no", "not", "never", "without", "with"}
+    if (
+        len(left) >= 3
+        and left != right
+        and (
+            [t for t in left if t not in polarity] == [t for t in right if t not in polarity]
+            and any(left.count(t) != right.count(t) for t in polarity - {"with"})
+        )
+    ):
+        return "POLARITY_MISMATCH"
     if len(left) < 3 or len(left) >= len(right):
         return None
     # A strict subsequence gives a reproducible deletion, never positive support.
@@ -159,16 +200,20 @@ def _transcription(a: Atom, label: Label, blocks: list[Block]) -> Decision:
 def _validate(a: Atom, label: Label, blocks: list[Block]) -> Decision:
     if not blocks:
         return Decision("NO_MATCHING_EVIDENCE")
-    if a.relation == "package_count":
-        return _package(a, label, blocks)
-    if a.relation == "description":
-        return _description(a, label, blocks)
+    if a.relation in {"package_count", "description"}:
+        check = _package if a.relation == "package_count" else _description
+        decision = check(a, label, blocks)
+        if a.polarity == "negative":
+            if decision.status == "supported":
+                return Decision("POLARITY_MISMATCH", decision.evidence, "contradicted")
+            return Decision("UNSUPPORTED_ASSERTION", decision.evidence)
+        return decision
     if a.relation == "transcription":
         return _transcription(a, label, blocks)
     if a.relation == "comparison":
         return Decision("UNSUPPORTED_COMPARISON")
     if a.relation == "inquiry":
-        packaging = bool(re.search(r"\b(packag\w*|bottles?|NDC|how supplied)\b", a.text, re.I))
+        packaging = packaging_question(a.text)
         section = PACKAGING if packaging else "34067-9"
         eligible = [b for b in blocks if b.section == section]
         refs = tuple(ev for b in eligible[:3] for ev in _with_context(label, b, "context"))
@@ -184,14 +229,15 @@ def validate(a: Atom, label: Label, blocks: list[Block]) -> Decision:
     """Re-resolve all candidate handles from the scoped snapshot before using them."""
     if not any(b.section == a.section for b in label.blocks) and a.section:
         return Decision("MISSING_SECTION")
-    if any(label.by_id.get(b.id) != b or digest(b.text) != b.hash for b in blocks):
-        raise ValueError("INVALID_CITATION")
+    for block in blocks:
+        check_candidate(label, block)
     decision = _validate(a, label, blocks)
     if decision.status == "supported" and not decision.evidence:
         raise ValueError("INVALID_CITATION")
     for entry in decision.evidence:
         b = label.by_id[entry.span[0]]
+        check_candidate(label, b)
         b.slice(*entry.span[1:])
-        if b.missing_references:
+        if b.missing_references or any(label.by_id[q].missing_references for q in b.qualifiers):
             return Decision("UNRESOLVED_REFERENCE", decision.evidence)
     return decision

@@ -85,7 +85,7 @@ def create(tx, actor, data, doc_id=None, n=1):
 
 
 def review_view(actor, row, run):
-    status = row["status"]
+    status = "STALE" if run["stale"] else row["status"]
     if status == "CLAIMED" and row["lease_until"] <= clock():
         status = "UNASSIGNED"
     view = public(row)
@@ -142,11 +142,18 @@ def read(tx, actor, resource, id):
         review = tx.get(s.review, review_id=id) if resource == "review" else {}
         evidence = tx.get(s.evidence, evidence_id=id) if resource == "evidence" else {}
         run = tx.get(s.run, run_id=(review or evidence).get("run_id", id))
-        document(tx, actor, run["document_id"])
+        doc = document(tx, actor, run["document_id"])
+        run = scope.observed(tx, doc, run)
         if review:
             return review_view(actor, review, run)
         if evidence:
-            require(queue.evidence_valid(tx, run), 409, "Citation integrity failure")
+            require(
+                evidence["payload"] in run["result"].get("evidence", [])
+                and evidence["payload"]["id"] == id
+                and queue.evidence_valid(tx, run),
+                409,
+                "Citation integrity failure",
+            )
             return {**evidence["payload"], "run_id": run["run_id"], "source": run["source"]}
         return run_view(tx, actor, run)
     docs = {
@@ -173,7 +180,11 @@ def read(tx, actor, resource, id):
     )
     if id:
         rows = rows.where(s.run.c.document_id == id)
-    items = [run_view(tx, actor, row) for row in tx.conn.execute(rows).mappings()]
+    active: dict = {}
+    items = [
+        run_view(tx, actor, scope.observed(tx, docs[row["document_id"]], row, active))
+        for row in tx.conn.execute(rows).mappings()
+    ]
     if resource == "queue":
         items = [r["review"] for r in items if r["review"]]
     return {"items": items}
@@ -383,6 +394,12 @@ def command(tx, actor, action, id, data, etag):
 
 
 class Store(Database):
+    def __init__(self, url: str):
+        super().__init__(url)
+        if os.getenv("MEDVERIFY_ENV", "local") != "local" and not self.audit_access():
+            self.engine.dispose()
+            raise RuntimeError("Private runtime requires restricted PostgreSQL access")
+
     def setup(self):
         with self.engine.begin() as conn:
             if conn.dialect.name == "sqlite":

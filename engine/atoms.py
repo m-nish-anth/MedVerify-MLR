@@ -35,18 +35,18 @@ _SENSITIVE = re.compile(
 )
 NDC = r"[0-9]{4,5}-[0-9]{3,4}-[0-9]{1,2}"
 _PACK = re.compile(
-    rf"(?:NDC\s*)?(?P<ndc>{NDC})\s+(?:(?:is\s+)?(?:supplied|provided|available|packaged)\s+"
+    rf"(?:NDC\s*)?(?P<ndc>{NDC})(?:\s*[:,]\s*|\s+)(?:(?:is\s+(?:not\s+)?)?(?:supplied|provided|available|packaged)\s+"
     r"(?:as|in)\s+|comes in\s+|has\s+)?(?:an?\s+)?"
     r"(?P<container>bottles?|unit[ -]dose packages?)\s+"
-    r"(?:of|with|containing)\s+(?P<count>[1-9][0-9]{0,5})(?:\s+tablets)?\.?",
+    r"(?:of|with|containing|contains?)\s+(?P<count>[1-9][0-9]{0,5})(?:\s+tablets)?\.?",
     re.I | re.ASCII,
 )
 _DESCRIPTION = re.compile(
     r"(?:the\s+)?(?P<value>[1-9][0-9]{0,3}(?:\.[0-9]{1,3})?)\s*(?P<unit>mg|mcg|µg|g|kg|ml)"
-    r"\s+(?:tablet is|tablets are)\s+(?:(?:an?|of)\s+)?"
+    r"\s+(?:tablet is|tablets are)\s+(?:not\s+)?(?:(?:an?|of)\s+)?"
     r"(?P<attribute>white|pink|peach|tan|brick red|diamond|elongated octagon|round|oval|"
     r"teardrop|elliptical|oblong|biconvex|film-coated|scored|plain|flat-faced|"
-    r"(?:marked|debossed|engraved)(?: with)? (?:[A-Z]{1,8} )?[0-9]{1,6})"
+    r"(?:marked|debossed|engraved)(?: with)? (?:[A-Z]{1,8} )?[0-9]{1,6}(?:\.[0-9]{1,3})?)"
     r"(?P<shape>-shaped)?\.?",
     re.I,
 )
@@ -61,12 +61,18 @@ _COMPARATIVE = re.compile(
     re.I,
 )
 _BOUNDARY = re.compile(
-    r"(?<=[.!?])\s+|(?:\s*;\s*|[\r\n]+)|"
+    r'(?:(?<=[.!?])|(?<=[.!?]["”]))\s+(?=\S)|(?:\s*;\s*|[\r\n]+)|'
     r"(?:,\s*|\s+)(?:and|but|yet|while|plus)\s+(?=(?:NDC\b|the \d|\d{4,5}-|"
+    r"(?:Indications|Contraindications|Warnings) text:|"
+    r"\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|kg|ml)\s+tablets?\b|"
     r"(?:it |this |is |works |has |offers |delivers |provides )?\b(?:\w+\s+){0,3}"
     r"(?:safer|faster|superior|better|more|less|best|compared|most|outperforms)\b))",
     re.I,
 )
+
+
+def packaging_question(text: str) -> bool:
+    return bool(re.search(r"\b(packag\w*|bottles?|NDC|how supplied)\b", text, re.I))
 
 
 def screen(text: str) -> str:
@@ -104,7 +110,8 @@ class Atom(BaseModel):
 
 def _parse(text: str, product: str, inquiry: bool) -> dict:
     if inquiry:
-        return {"subject": product, "relation": "inquiry", "section": "34067-9"}
+        section = "34069-5" if packaging_question(text) else "34067-9"
+        return {"subject": product, "relation": "inquiry", "section": section}
     if m := _PACK.fullmatch(text):
         return {
             "subject": m["ndc"],
@@ -147,7 +154,12 @@ def extract(text: str, product: str, block: str, *, inquiry: bool = False) -> li
     """Split the exact draft and keep every residual clause, including unrecognized clauses."""
     if not text.strip() or len(text) > MAX_TEXT:
         raise ValueError("INPUT_BOUNDS")
-    boundaries = [] if inquiry or _SECTION.fullmatch(text.strip()) else list(_BOUNDARY.finditer(text))
+    quotes = [m.span() for m in _SECTION.finditer(text)]
+    boundaries = (
+        []
+        if inquiry
+        else [m for m in _BOUNDARY.finditer(text) if not any(lo <= m.start() < hi for lo, hi in quotes)]
+    )
     pairs = zip(
         [0] + [m.end() for m in boundaries], [m.start() for m in boundaries] + [len(text)], strict=True
     )

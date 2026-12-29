@@ -17,6 +17,16 @@ def check(report):
         and metrics["caught"][0] >= 27
     ):
         raise ValueError("Review regression in supported coverage, catches, leakage or failures")
+    if "adaptive" in report["runs"]:
+        adaptive = report["runs"]["adaptive"]["metrics"]
+        if not (
+            adaptive["failures"] == [0, 50]
+            and adaptive["unsafe_ready"] == [0, 30]
+            and adaptive["supported"] == [20, 20]
+            and adaptive["caught"] == [30, 30]
+            and adaptive["recall_at_5"] >= 0.90
+        ):
+            raise ValueError("Adaptive retrieval or evidence checks regressed")
 
 
 if __name__ == "__main__":

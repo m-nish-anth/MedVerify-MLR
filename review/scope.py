@@ -129,6 +129,18 @@ def current(tx, document, run):
     )
 
 
+def observed(tx, document, run, cache=None):
+    """Expiry and deactivation can occur without a refresh writing the stale flag."""
+    if run["stale"] or document["revision"] != run["revision"]:
+        return {**run, "stale": True}
+    if cache is None:
+        cache = {}
+    key = tuple(document[k] for k in KEYS)
+    if key not in cache:
+        cache[key] = resolve(tx, document)
+    return {**run, "stale": cache[key] != run["source"]}
+
+
 def stale(tx: Tx, run_ids: list[str]):
     if not run_ids:
         return
@@ -152,15 +164,9 @@ def refresh(tx: Tx, actor: Actor, data: dict):
     source = resolve(tx, dict(DEFAULT, product=product))
     if source is None:
         raise Fault(409, "Cannot simulate an inactive source")
-    runs = (
-        tx.conn.execute(
-            tx.query(s.run, product=product, stale=False).where(
-                s.run.c.source_id == source["source_id"]
-            )
-        )
-        .mappings()
-        .all()
-    )
+    # Generation advanced for all purposes and audiences, even if an inquiry
+    # resolves to a different source ID from the promotion.
+    runs = tx.conn.execute(tx.query(s.run, product=product, stale=False)).mappings().all()
     stale(tx, [r["run_id"] for r in runs])
     # A refresh has its own stream, plus a reference on each affected document.
     change_id = audit.append(

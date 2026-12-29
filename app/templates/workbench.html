@@ -17,7 +17,7 @@
 <blockquote>{% if issue and r.proposal and r.atoms and r.atoms[0].value %}{% set value=r.atoms[0].value|string %}{% set parts=target.text.rsplit(value,1) %}{{parts[0]}}{% if parts|length==2 %}<mark>{{value}}</mark>{{parts[1]}}{% endif %}{% else %}{{target.text}}{% endif %}</blockquote>
 {% if r.atoms %}<div class="row wrap">{% for a in r.atoms %}<button class="chip" data-atom="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{icon('scan-line',15)}}Claim {{loop.index}}</button>{% endfor %}</div>{% endif %}
 </section>
-{% if pending %}<section id="poll" hx-get="/?run={{r.run_id}}" hx-trigger="every 1s" hx-select="#surface" hx-target="#surface" hx-swap="outerHTML"><b role="status">Checking the pinned label…</b></section>
+{% if pending %}<section id="poll" hx-get="/?run={{r.run_id}}" hx-trigger="every 250ms" hx-select="#surface" hx-target="#surface" hx-swap="outerHTML"><b role="status">Checking the pinned label…</b></section>
 {% elif r %}
 <section class="finding {{'good' if ready and not r.stale else ''}}">
 {% if r.stale %}<h3>{{icon('history',20)}}Prior review is stale</h3><p>The document or source has changed. This record is retained for replay.</p><a href="/?doc={{asset.id}}&block={{targetid}}">Open current draft {{icon('arrow-right')}}</a>
@@ -51,7 +51,9 @@
 <section><p>Trace {{r.trace_id}} · Model {{r.model or 'unavailable'}} · Queue {{r.queue_ms}} ms · Worker {{r.server_ms}} ms</p>
 <table><thead><tr><th>Source block</th><th>Section</th><th>BM25</th><th>Dense</th><th>Final rank</th></tr></thead><tbody>
 {% for hit in r.ranks %}<tr><td>{{hit.id[:12]}}</td><td>{{hit.section}}</td><td>{{hit.bm25 or '–'}}</td><td>{{hit.dense or '–'}}</td><td>{{hit.rrf or '–'}}</td></tr>{% endfor %}</tbody></table>
-<p>{{r.traces}}</p></section></details>{% endif %}
+<p class="muted">{{ r.retrieval_path|default([])|join(' · ') }}{% if r.policy %} · {{r.policy}}{% endif %}{% if r.prompt %} · {{ r.prompt }}{% endif %}</p>
+<div class="stages">{% for stage,value in (r.traces or {}).items() if value is number %}<div><span>{{stage|capitalize}}</span><strong>{{value}} ms</strong></div>{% endfor %}</div>
+{% if r.usage %}<p class="muted">{{r.usage.calls or 0}} model calls · {{r.usage.repairs or 0}} repairs</p>{% endif %}</section></details>{% endif %}
 <dialog id="outline"><div class="between"><h2>Document outline</h2><button data-close>Close</button></div>
 <select id="selectDoc" aria-label="Document">{% for d in documents %}<option value="{{d.id}}" {{'selected' if d.id==asset.id}}>{{d.product}} · {{d.id[:8]}} · Revision {{d.revision}}</option>{% endfor %}</select>
 {% for b in asset.blocks %}<a class="outlineLink" href="/?doc={{asset.id}}&block={{b.id}}&revision={{asset.revision}}"><b>{{b.id}}</b> {{b.text}}</a>{% endfor %}</dialog>

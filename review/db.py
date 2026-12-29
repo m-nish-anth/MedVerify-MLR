@@ -48,7 +48,7 @@ def body_hash(text: str) -> str:
 
 
 def make_engine(url: str) -> sa.Engine:
-    options: dict = {"pool_pre_ping": True}
+    options: dict = {"pool_pre_ping": True, "hide_parameters": True}
     sqlite = url.startswith("sqlite")
     if sqlite:
         options.update(connect_args={"check_same_thread": False, "timeout": 15})
@@ -101,6 +101,37 @@ class Database:
     def __init__(self, url: str):
         self.engine = make_engine(url)
         self._memory_lock = RLock() if isinstance(self.engine.pool, StaticPool) else nullcontext()
+
+    def audit_access(self) -> bool:
+        """Check the effective PostgreSQL login, including inherited privileges."""
+        from .schema_v1 import metadata
+
+        if self.engine.dialect.name != "postgresql":
+            return False  # SQLite isolation is application-only.
+        private = [t.name for t in metadata.tables.values() if "tenant_id" in t.c]
+        with self.engine.connect() as conn:
+            return bool(
+                conn.scalar(
+                    sa.text("""
+                SELECT current_user = 'medverify_app'
+                   AND NOT rolsuper AND NOT rolbypassrls
+                   AND NOT has_schema_privilege('public', 'CREATE')
+                   AND (SELECT count(*) FROM pg_class
+                        WHERE relnamespace = 'public'::regnamespace
+                          AND relname = ANY(:tables) AND relowner <> r.oid
+                          AND relforcerowsecurity AND row_security_active(oid)
+                          AND NOT has_table_privilege(oid, 'DELETE, TRUNCATE')) = :expected
+                   AND NOT EXISTS (
+                       SELECT FROM unnest(ARRAY['source_version','source_block','chunk',
+                                                'source_quarantine']) AS t
+                       WHERE has_table_privilege(t, 'INSERT, UPDATE, DELETE, TRUNCATE'))
+                   AND NOT has_table_privilege('event', 'UPDATE')
+                   AND NOT has_table_privilege('revision', 'UPDATE')
+                FROM pg_roles r WHERE rolname = current_user
+            """),
+                    {"tables": private, "expected": len(private)},
+                )
+            )
 
     @contextmanager
     def transaction(self, tenant: str, *, write=False, engine=None) -> Iterator[Tx]:

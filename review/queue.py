@@ -119,6 +119,8 @@ def evidence_valid(tx, run):
         if (
             not stored
             or stored["payload"] != item
+            or stored["source_id"] != run["source_id"]
+            or any(stored[k] != item[k] for k in ("block_id", "start", "end", "quote_hash"))
             or stored["quote_hash"] != body_hash(item["quote"])
             or not checked_quote(tx, run["source"], item)
         ):

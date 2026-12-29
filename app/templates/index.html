@@ -1,5 +1,5 @@
 {% macro icon(name, size=17) -%}<svg width="{{ size }}" height="{{ size }}" class="icon" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>{%- endmacro %}
-{% set pages={'workbench':('columns-2','Workbench'),'queue':('inbox','Review queue'),'library':('library','Source library'),'history':('history','Audit trail'),'events':('activity','Event reports'),'safety':('lock','Safety desk')} %}
+{% set pages={'workbench':('columns-2','Workbench'),'queue':('inbox','Review queue'),'library':('library','Source library'),'history':('history','Audit trail'),'performance':('activity','Performance'),'events':('clipboard-list','Event reports'),'safety':('lock','Safety desk')} %}
 {% set persona={'author':'Author','reviewer':'Reviewer','curator':'Curator','medical':'Medical information','auditor':'Auditor','safety':'Safety desk'} %}
 {% macro badge(status) %}<span class="badge {{status|lower}}">{{ status|replace('_',' ')|lower|capitalize }}</span>{% endmacro %}
 <!doctype html><html lang="en"><head>
@@ -24,7 +24,7 @@
 <header><div class="row crumbs">Workspace {{icon('chevron-right',14)}} <b>{{pages[view][1]}}</b></div>
 <div class="row"><span class="dot"></span>{{'Local demo' if settings.local else 'Private workspace'}}<span class="divider"></span>{{icon('shield-check')}}Synthetic data</div></header>
 <div id="surface">
-{% if view=='workbench' %}{% include 'workbench.html' %}{% else %}{% include 'records.html' %}{% endif %}
+{% if view=='workbench' %}{% include 'workbench.html' %}{% elif view=='performance' %}{% include 'performance.html' %}{% else %}{% include 'records.html' %}{% endif %}
 </div></main>
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <dialog id="reset"><h2>Start a fresh demo?</h2><p>This session will switch to a new copy of A20. Existing records stay in the database.</p><footer><button data-close>Cancel</button><button class="primary" id="resetDemo">Start fresh</button></footer></dialog>

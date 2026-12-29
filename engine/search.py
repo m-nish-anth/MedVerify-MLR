@@ -14,8 +14,9 @@ import sqlalchemy as sa
 from pgvector.sqlalchemy import Vector
 from rank_bm25 import BM25Okapi
 
+from engine.atoms import NDC, SECTION_CODES
 from sources.manifest import PRODUCTS, load
-from sources.parse_spl import Block, Label, digest
+from sources.parse_spl import PACKAGING, Block, Label, digest
 
 MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 MODEL_REV = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
@@ -24,6 +25,10 @@ FILES = {
     "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
 }
 TOKEN = re.compile(r"\d{4,5}-\d{3,4}-\d{2}|\d+(?:\.\d+)?|[^\W\d_]+|[≤≥<>%]")
+MODES = {"adaptive", "bm25", "dense", "fixture", "rrf"}
+MAX_WORDPIECES = 256
+_DOSE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:mg|mcg|µg|g|kg|ml)\s+tablets?\b", re.I)
+_STRENGTH = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?) mg\b", re.I)
 
 
 def chunk_table(metadata: sa.MetaData) -> sa.Table:
@@ -55,6 +60,7 @@ class Hit:
     index_id: str
     start: int
     end: int
+    path: str = ""
 
 
 @dataclass(frozen=True)
@@ -157,7 +163,7 @@ def _encode(texts: list[str]) -> np.ndarray:
     for start in range(0, len(order), 16):
         batch = order[start : start + 16]
         width = len(ids[batch[-1]])
-        if width > 256:
+        if width > MAX_WORDPIECES:
             raise ValueError("EMBEDDING_CONTEXT_EXCEEDED")
         x = np.zeros((len(batch), width), dtype=np.int64)
         mask = np.zeros_like(x)
@@ -199,7 +205,7 @@ def _chunks(label: Label, dense: bool) -> list[Chunk]:
             continue
         size = max(32, 180 - overhead)
         if b.kind in ("row", "header", "list"):
-            if overhead + len(spans) > 254:
+            if overhead + len(spans) > MAX_WORDPIECES - 2:
                 continue
             size = len(spans)
         i = 0
@@ -210,7 +216,10 @@ def _chunks(label: Label, dense: bool) -> list[Chunk]:
             a = spans[i][0] if i else 0
             z = spans[j - 1][1] if j < len(spans) else len(b.text)
             full = prefix + b.text[a:z]
-            if len(offsets(full)) <= 254:
+            if len(offsets(full)) <= MAX_WORDPIECES - 2:
+                # Check the actual model input including special tokens and derived context.
+                if dense and len(_tokenizer().encode(full).ids) > MAX_WORDPIECES:
+                    raise ValueError("EMBEDDING_CONTEXT_EXCEEDED")
                 chunks.append(Chunk(digest(f"{b.id}-{a}-{z}-{full}"), b, a, z, full))
             if j == len(spans):
                 break
@@ -230,6 +239,19 @@ class Index:
         )
         self.bm25 = BM25Okapi([tokens(c.text) for c in self.chunks])
         self.vectors: np.ndarray | None = None
+        # Structure may rescue candidates outside the lexical top 20. Only point at
+        # indexed blocks and parse strengths from the body, never a prefixed header.
+        self.by_ndc: dict[str, set[str]] = {}
+        self.by_strength: dict[str, set[str]] = {}
+        for c in self.chunks:
+            if c.block.section not in {PACKAGING, "43678-2"}:
+                continue
+            for pack in label.packs:
+                if c.block.id == pack.block_id:
+                    self.by_ndc.setdefault(pack.ndc, set()).add(c.id)
+            if c.block.kind in {"row", "list", "paragraph"}:
+                for strength in _STRENGTH.findall(c.block.text[c.start : c.end]):
+                    self.by_strength.setdefault(strength, set()).add(c.id)
 
     def embeddings(self) -> np.ndarray:
         if self.vectors is None:
@@ -325,26 +347,80 @@ def _pg_rank(index: Index, vector: np.ndarray) -> dict[str, float]:
         return {cid: 1.0 - float(dist) for cid, dist in conn.execute(query)}
 
 
+def _structure(index: Index, query: str) -> tuple[dict[str, float], str | None]:
+    """Select candidates for a *subject*, independent of the asserted attribute or count."""
+    codes = set(re.findall(rf"\b{NDC}\b", query))
+    if codes:
+        return {cid: 1.0 for code in codes for cid in index.by_ndc.get(code, ())}, None
+    if query.casefold().startswith("how supplied packaging "):
+        return {}, PACKAGING
+    for name, section in SECTION_CODES.items():
+        if query.casefold().startswith((name + " text:", name + " and usage ")):
+            return {}, section
+    pins = {}
+    for strength in _DOSE.findall(query):
+        for cid in index.by_strength.get(strength, ()):
+            b = index.by_id[cid].block
+            # Prefer packaging, where the reviewer can also inspect associated identifiers.
+            pins[cid] = 2.0 if b.section == PACKAGING else 1.0
+    return pins, None
+
+
+def _adaptive(
+    index: Index,
+    pins: dict[str, float],
+    section: str | None,
+    lexical: dict[str, int],
+    dense: dict[str, int],
+) -> dict[str, float]:
+    """A lexical first place alone beats a candidate ranked sixth by both branches."""
+    scores = {}
+    for cid in pins.keys() | lexical.keys() | dense.keys():
+        score = pins.get(cid, 0.0)
+        if index.by_id[cid].block.section == section:
+            score += 1
+        if cid in lexical:
+            score += 0.7 / (10 + lexical[cid])
+        if cid in dense:
+            score += 0.3 / (10 + dense[cid])
+        scores[cid] = score
+    return dict(sorted(scores.items(), key=lambda pair: (-pair[1], pair[0])))
+
+
 def search(label: Label, query: str, mode: str = "rrf", k: int = 5) -> list[Hit]:
     """Tenant and active source must be resolved by the caller before entering this adapter."""
-    if mode not in {"rrf", "bm25", "dense", "fixture"} or not 1 <= k <= 20 or not query.strip():
+    if mode not in MODES or not 1 <= k <= 20 or not query.strip():
         raise ValueError("INVALID_SEARCH")
     dense = mode != "fixture" and dense_available()
     index = _index(label.product, label.manifest_hash, dense)
-    if not dense and mode != "bm25":
+    if not dense and mode not in {"bm25", "adaptive"}:
         mode = "fixture"
+    pins, section = _structure(index, query) if mode == "adaptive" else ({}, None)
+    adaptive_dense = mode == "adaptive" and dense and not pins
+    if adaptive_dense and len(_tokenizer().encode(query).ids) > MAX_WORDPIECES:
+        adaptive_dense = False
     lexical = {} if mode == "dense" else _rank(index, index.bm25.get_scores(tokens(query)), True)
     semantic: dict[str, float] = {}
-    if mode in {"dense", "rrf"}:
+    if mode in {"dense", "rrf"} or adaptive_dense:
         vector = _encode([query])[0]
         semantic = (
             _pg_rank(index, vector)
             if _backend() == "pgvector"
             else _rank(index, index.embeddings() @ vector)
         )
-    ranked = fuse(list(lexical), list(semantic)) if mode == "rrf" else (lexical or semantic)
     lexical_ranks = {cid: r for r, cid in enumerate(lexical, 1)}
     dense_ranks = {cid: r for r, cid in enumerate(semantic, 1)}
+    path = mode + "+" + _backend() if semantic else "bm25"
+    if mode == "adaptive":
+        ranked = _adaptive(index, pins, section, lexical_ranks, dense_ranks)
+        if pins:
+            path = "structural+bm25"
+        else:
+            path = ("section+" if section else "") + (
+                "weighted+" + _backend() if adaptive_dense else "bm25"
+            )
+    else:
+        ranked = fuse(list(lexical), list(semantic)) if mode == "rrf" else (lexical or semantic)
     found: dict[str, Hit] = {}
     for cid, score in ranked.items():
         c = index.by_id[cid]
@@ -359,6 +435,7 @@ def search(label: Label, query: str, mode: str = "rrf", k: int = 5) -> list[Hit]
                 index.id,
                 c.start,
                 c.end,
+                path,
             ),
         )
         if len(found) >= k:

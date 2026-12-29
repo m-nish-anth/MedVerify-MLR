@@ -7,6 +7,15 @@ x-runtime: &runtime
   SEARCH_BACKEND: fixture
   ALLOW_NETWORK: "false"
   TRACE_CONTENT: "false"
+x-service: &service
+  image: ${MEDVERIFY_IMAGE:-medverify:local}
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs:
+    - /tmp:size=64m,mode=1777
+    - /srv/.data:size=64m,uid=10001,gid=10001,mode=0700
 services:
   db:
     image: pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
@@ -24,8 +33,8 @@ services:
       timeout: 3s
       retries: 30
   migrate:
+    <<: *service
     build: .
-    image: medverify:local
     environment:
       <<: *runtime
       MIGRATION_DATABASE_URL: postgresql+psycopg://migrator:local_admin@db/medverify
@@ -33,10 +42,10 @@ services:
       db: {condition: service_healthy}
     command: ["sh", "-c", "alembic upgrade head && python -m app.cli seed --mode fixture"]
   api:
-    build: .
-    image: medverify:local
+    <<: *service
     environment:
       <<: *runtime
+      READ_ONLY: "${READ_ONLY:-false}"
       LOOPBACK_PUBLISHED: "true"
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -47,10 +56,10 @@ services:
       timeout: 6s
       retries: 10
   worker:
-    build: .
-    image: medverify:local
+    <<: *service
     environment:
       <<: *runtime
+      READ_ONLY: "${READ_ONLY:-false}"
       CHECKPOINT_DATABASE_URL: postgresql://graph_owner:local_graph@db/checkpoints
     depends_on:
       migrate: {condition: service_completed_successfully}

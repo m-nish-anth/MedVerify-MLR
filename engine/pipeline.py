@@ -13,11 +13,12 @@ from langsmith import tracing_context
 from engine import search
 from engine.atoms import Atom, extract, screen
 from engine.model import PROMPT_ID, Finding, propose
-from engine.validate import Decision, validate
+from engine.telemetry import span
+from engine.validate import Decision, check_candidate, validate
 from sources.manifest import load
-from sources.parse_spl import Block, Label
+from sources.parse_spl import PACKAGING, Block, Label
 
-POLICY = "evidence-v1"
+POLICY = "evidence-v2.1"
 
 
 class State(TypedDict, total=False):
@@ -46,14 +47,13 @@ def _retrieve(s: State) -> dict:
         query = a.text
         if s["inquiry"]:
             query = (
-                "How supplied packaging " if "packag" in query.lower() else "Indications and usage "
+                "How supplied packaging " if a.section == PACKAGING else "Indications and usage "
             ) + query
-        hits = search.search(label, query[:500], mode=s["mode"], k=5)
+        hits = search.search(label, query, mode=s["mode"], k=5)
         blocks = []
         for i, h in enumerate(hits, 1):
             b = h.block
-            if label.by_id.get(b.id) != b:
-                raise ValueError("INVALID_CITATION")
+            check_candidate(label, b)
             b.slice(0, len(b.text))
             blocks.append(b)
             ranks.append(
@@ -69,16 +69,21 @@ def _retrieve(s: State) -> dict:
                     start=h.start,
                     end=h.end,
                     mode=h.mode,
+                    path=h.path,
                 )
             )
             s["result"]["mode"] = h.mode
         pool[a.id] = blocks
     s["result"]["ranks"] = sorted(ranks, key=lambda r: r["rrf"])
+    s["result"]["retrieval_path"] = sorted({r["path"] for r in ranks})
     return {"pool": pool}
 
 
 def _model(s: State) -> dict:
-    return {"votes": propose(s["atoms"], s["pool"], s["result"]["usage"])}
+    out = s["result"]
+    if out["model"] == "fixture":
+        return {"votes": propose(s["atoms"], s["pool"], out["usage"])}
+    return {"votes": propose(s["atoms"], s["pool"], out["usage"], text=s["text"])}
 
 
 def _validate(s: State) -> dict:
@@ -88,11 +93,29 @@ def _validate(s: State) -> dict:
     atoms = []
     for i, a in enumerate(s["atoms"]):
         decision = validate(a, s["label"], s["pool"][a.id])
+        # Packaging and dosage-form sections can independently state the same attribute.
+        # Retain one verified proof from each section, with its own qualifications.
+        if s["mode"] == "adaptive" and a.relation == "description" and decision.status == "supported":
+            first_section = s["label"].by_id[decision.evidence[0].span[0]].section
+            alternate = [b for b in s["pool"][a.id] if b.section != first_section]
+            if alternate:
+                second = validate(a, s["label"], alternate)
+                if second.status == "supported":
+                    decision = Decision(
+                        decision.reason,
+                        tuple(dict.fromkeys((*decision.evidence, *second.evidence))),
+                        "supported",
+                    )
         vote = s["votes"][i] if s.get("votes") else None
         if (
             vote
             and decision.status == "supported"
-            and (vote.status != "supported" or decision.evidence[0].span[0] not in vote.evidence_ids)
+            and (
+                vote.status != "supported"
+                or not any(
+                    e.role == "matched" and e.span[0] in vote.evidence_ids for e in decision.evidence
+                )
+            )
         ):
             decision = Decision("MODEL_DISAGREEMENT", decision.evidence)
         decisions.append(decision)
@@ -132,7 +155,8 @@ def _timed(stage, fn):
     def run(s: State):
         t = time.perf_counter()
         try:
-            return fn(s)
+            with span("evidence." + stage):
+                return fn(s)
         finally:
             s["result"]["traces"][stage] = round((time.perf_counter() - t) * 1000, 3)
 
@@ -174,6 +198,7 @@ def analyze(
         evidence=[],
         proposal=None,
         ranks=[],
+        retrieval_path=[],
         traces={},
         mode=mode,
         model=os.getenv("MODEL_MODE", "fixture"),
@@ -184,7 +209,7 @@ def analyze(
     )
     if screen(text) != "OK":
         return {**out, "reasons": ["INTAKE_BLOCKED"]}
-    if kind not in {"PROMO", "INQUIRY"} or mode not in {"bm25", "dense", "rrf", "fixture"}:
+    if kind not in {"PROMO", "INQUIRY"} or mode not in search.MODES:
         return {**out, "reasons": ["INVALID_REQUEST"]}
     try:
         label = load(product)
@@ -218,6 +243,8 @@ def analyze(
             "INPUT_BOUNDS",
             "INDEX_MANIFEST_MISMATCH",
             "SOURCE_HASH_MISMATCH",
+            "UNTRUSTED_SOURCE",
+            "EMBEDDING_CONTEXT_EXCEEDED",
         }
         reason = str(error) if str(error) in public else "ANALYSIS_FAILED"
     return {

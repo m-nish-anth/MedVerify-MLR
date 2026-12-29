@@ -4,11 +4,30 @@ version = "0.1.0"
 description = "Synthetic MLR preflight with versioned evidence and single-block revisions"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "fastapi>=0.116", "uvicorn[standard]", "pydantic>=2.11", "httpx",
-    "sqlalchemy>=2.0", "alembic", "psycopg[binary]", "pgvector", "rfc8785",
-    "jinja2", "defusedxml", "rank-bm25", "numpy", "onnxruntime", "tokenizers",
-    "langgraph>=1", "langgraph-checkpoint-sqlite", "langgraph-checkpoint-postgres",
-    "fastmcp>=2.12", "python-dotenv", "python-docx", "reportlab", "python-multipart",
+    "fastapi>=0.116",
+    "uvicorn[standard]",
+    "pydantic>=2.11",
+    "httpx",
+    "sqlalchemy>=2.0",
+    "alembic",
+    "psycopg[binary]",
+    "pgvector",
+    "rfc8785",
+    "jinja2",
+    "defusedxml",
+    "rank-bm25",
+    "numpy",
+    "onnxruntime",
+    "tokenizers",
+    "langgraph>=1",
+    "langgraph-checkpoint-sqlite",
+    "langgraph-checkpoint-postgres",
+    "fastmcp>=2.12",
+    "python-dotenv",
+    "python-docx",
+    "reportlab",
+    "python-multipart",
+    "opentelemetry-sdk>=1.40,<2",
 ]
 
 [dependency-groups]

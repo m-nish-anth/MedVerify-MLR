@@ -17,6 +17,7 @@ def preflight(store, settings):
     checks = {}
     try:
         if store.engine.dialect.name == "postgresql":
+            checks["runtime_access"] = store.audit_access()
             with store.engine.connect() as c:
                 checks["vector"] = bool(
                     c.scalar(text("select 1 from pg_extension where extname='vector'"))

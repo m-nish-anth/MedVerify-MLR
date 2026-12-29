@@ -5,6 +5,7 @@ import uuid
 from contextlib import asynccontextmanager
 from datetime import date
 from time import monotonic
+from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, Query, Request, Response
@@ -15,10 +16,13 @@ from fastapi.templating import Jinja2Templates
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import contracts as c
+from app import insights
+from app.audit_export import export_chain
 from app.auth import Sessions
 from app.seed import bootstrap
 from app.settings import PRODUCTS, QUESTIONS, ROLES, ROOT, Settings
 from app.worker import process
+from engine.telemetry import span
 from review.service import Actor, Fault, Store
 from sources.event_counts import count_events
 from sources.manifest import load
@@ -57,6 +61,7 @@ def create_app(config: Settings | None = None, db=None, seed=False):
     @app.middleware("http")
     async def boundary(request: Request, call_next):
         trace = uuid.uuid4().hex
+        request.state.request_id = trace
         start = monotonic()
         if request.method not in {"GET", "HEAD"}:
             origin = request.headers.get("origin")
@@ -135,7 +140,8 @@ def create_app(config: Settings | None = None, db=None, seed=False):
             alias="Idempotency-Key", min_length=1, max_length=120, pattern=r"^[a-zA-Z0-9._:-]+$"
         ),
     ):
-        session = auth.get(request, True)
+        with span("session.authorize", request_id=request.state.request_id):
+            session = auth.get(request, True)
         if settings.readonly:
             raise Fault(503, "Read-only maintenance window")
         return session.actor, key, request.headers.get("if-match")
@@ -182,7 +188,9 @@ def create_app(config: Settings | None = None, db=None, seed=False):
 
     def mutate(cmd, action, data, ident="", response=None, tasks=None):
         user, key, etag = cmd
-        result = store.mutate(user, action, ident, data, key, etag)
+        with span("command." + action) as tags:
+            result = store.mutate(user, action, ident, data, key, etag)
+            tags.update(run_id=result.get("run_id"), request_id=result.get("trace_id"))
         if response is not None and result.get("etag"):
             response.headers["ETag"] = result["etag"]
         if tasks is not None and settings.embedded:
@@ -276,6 +284,14 @@ def create_app(config: Settings | None = None, db=None, seed=False):
         except ValueError as exc:
             raise Fault(422, str(exc)) from exc
 
+    @app.get("/v1/history/{id}/export")
+    def audit_download(id: str, format: Literal["json", "csv"] = "json", user=Depends(actor)):
+        return export_chain(store.read(user, "history", id), format)
+
+    @app.get("/v1/metrics")
+    def metrics(user=Depends(actor)):
+        return insights.operational(store, user)
+
     @app.get("/v1/export/{id}")
     def export(
         id: str, revision: int, format: str = Query(pattern="^(docx|pdf)$"), user=Depends(actor)
@@ -336,6 +352,15 @@ def create_app(config: Settings | None = None, db=None, seed=False):
                     history=read("history", doc),
                     asset=read("document", doc),
                     documents=read("documents")["items"],
+                )
+            elif view == "performance":
+                cohort = request.query_params.get("cohort", "locked")
+                if cohort not in {"challenge", "locked"}:
+                    raise Fault(422, "Invalid cohort")
+                ctx.update(
+                    operations=insights.operational(store, user),
+                    report=insights.benchmarks(),
+                    cohort=cohort,
                 )
             elif view == "library":
                 pass

@@ -135,6 +135,16 @@ def test_author_to_audit(base, tmp_path):
         capture(
             "history", "The audit trail preserves the original review and the reason it became stale."
         )
+        with page.expect_download() as download:
+            page.get_by_text("Export JSON").click()
+        assert download.value.suggested_filename.endswith(".json")
+        page.get_by_role("link", name="Performance").click()
+        expect(page.get_by_text("Evidence performance")).to_be_visible()
+        capture("performance")
+        page.get_by_text("20 new cases").click()
+        expect(page.get_by_text("5/8").first).to_be_visible()
+        page.set_viewport_size({"width": 390, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors
         context.close()
         if movie:

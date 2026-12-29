@@ -3,9 +3,10 @@
 import logging
 import os
 from contextlib import contextmanager
+from contextvars import copy_context
 from datetime import UTC, datetime
 from queue import Empty, Queue
-from threading import BoundedSemaphore, Thread
+from threading import BoundedSemaphore, Lock, Thread
 from time import monotonic, sleep
 from typing import Any, TypedDict
 
@@ -14,10 +15,12 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from app.settings import Settings
+from engine.telemetry import span
 from review.service import Store
 
 log = logging.getLogger(__name__)
 capacity = BoundedSemaphore(4)
+local_checkpoint_lock = Lock()
 
 
 class Pending(TypedDict, total=False):
@@ -50,9 +53,27 @@ def graph(settings):
         yield builder.compile(checkpointer=saver)
 
 
+@contextmanager
+def checkpoint_lock():
+    """Serialize saver setup and replay, outside analysis and business transactions."""
+    url = os.getenv("CHECKPOINT_DATABASE_URL")
+    if url:
+        import psycopg
+
+        # A dedicated session keeps saver DDL in autocommit mode, and avoids
+        # exhausting the business connection pool with waiting workers.
+        with psycopg.connect(url, connect_timeout=5) as lock:
+            lock.execute("SET LOCAL lock_timeout = '15s'")
+            lock.execute("SELECT pg_advisory_xact_lock(hashtextextended('medverify.graph', 0))")
+            yield
+    else:
+        with local_checkpoint_lock:
+            yield
+
+
 def sync_review(store, settings, tenant, run_id, review_id):
     """Rebuild a missing interrupt after a crash, always read the decision from SQL."""
-    with graph(settings) as workflow:
+    with checkpoint_lock(), graph(settings) as workflow:
         cfg = {"configurable": {"thread_id": f"{tenant}:{run_id}:{review_id}"}}
         current = workflow.get_state(cfg)
         if not current.values:
@@ -81,6 +102,7 @@ def hold(reason, disposition="HOLD_ERROR"):
 
 
 def inspect_job(job):
+    from engine.atoms import extract
     from engine.pipeline import analyze, screen
     from sources.manifest import load
 
@@ -89,16 +111,23 @@ def inspect_job(job):
         return hold("NO_ELIGIBLE_SOURCE", "HOLD_EVIDENCE")
     if any(screen(block["text"]) != "OK" for block in job["blocks"]):
         return hold("RESTRICTED_INPUT")
-    label = load(job["product"])
-    if source["digest"] != label.raw_hash or source["manifest_hash"] != label.manifest_hash:
-        return hold("INDEX_MANIFEST_MISMATCH")
+    with span("source.verify"):
+        label = load(job["product"])
+        if source["digest"] != label.raw_hash or source["manifest_hash"] != label.manifest_hash:
+            return hold("INDEX_MANIFEST_MISMATCH")
+    if len(job["blocks"]) > 1:
+        try:
+            n = sum(
+                len(extract(b["text"], job["product"], b["id"], inquiry=job["kind"] == "INQUIRY"))
+                for b in job["blocks"]
+            )
+        except ValueError:
+            return hold("ATOM_BOUNDS")
+        if n > 10:
+            return hold("ATOM_LIMIT")
     results = []
     for b in job["blocks"]:
-        # Identifier-heavy label searches favored BM25 in the developer comparison.
-        mode = os.getenv(
-            "RETRIEVAL_MODE",
-            "fixture" if os.getenv("SEARCH_BACKEND", "fixture") == "fixture" else "bm25",
-        )
+        mode = os.getenv("RETRIEVAL_MODE", "adaptive")
         part = analyze(b["text"], job["product"], block=b["id"], kind=job["kind"], mode=mode)
         if not part["atoms"] and part["disposition"] == "READY_FOR_REVIEW":
             return hold("INCOMPLETE_COVERAGE")
@@ -108,7 +137,12 @@ def inspect_job(job):
     if sum(len(item["atoms"]) for item in results) > 10:
         return hold("ATOM_LIMIT")
     combined = hold("", "READY_FOR_REVIEW")
-    combined.update(reasons=[], model=results[0].get("model"), mode=results[0].get("mode"), usage={})
+    combined.update(
+        reasons=[],
+        usage={"calls": 0, "repairs": 0, "tokens": []},
+        retrieval_path=sorted({s for r in results for s in r.get("retrieval_path", [])}),
+        **{k: results[0].get(k) for k in ("model", "mode", "policy", "prompt", "model_revision")},
+    )
     priority = ["READY_FOR_REVIEW", "REFER_MEDICAL", "HOLD_EVIDENCE", "HOLD_ERROR"]
     for index, part in enumerate(results):
         prefix = f"b{index}-"
@@ -121,12 +155,17 @@ def inspect_job(job):
                 )
             )
         combined["evidence"].extend(dict(e, id=prefix + e["id"]) for e in part["evidence"])
-        combined["ranks"].extend(part["ranks"])
+        combined["ranks"].extend(dict(rank, atom_id=prefix + rank["atom_id"]) for rank in part["ranks"])
         combined["reasons"].extend(part["reasons"])
         if priority.index(part["disposition"]) > priority.index(combined["disposition"]):
             combined["disposition"] = part["disposition"]
-        combined["traces"][str(index)] = part.get("traces", {})
-        combined["usage"][str(index)] = part.get("usage", {})
+        for stage, elapsed in part.get("traces", {}).items():
+            combined["traces"][stage] = round(combined["traces"].get(stage, 0) + elapsed, 3)
+        usage = part.get("usage", {})
+        for key in ("calls", "repairs"):
+            combined["usage"][key] += usage.get(key, 0)
+        combined["usage"]["tokens"].extend(usage.get("tokens", []))
+    combined["reasons"] = list(dict.fromkeys(combined["reasons"]))
     return combined
 
 
@@ -145,7 +184,7 @@ def bounded(job, seconds=30):
         finally:
             capacity.release()
 
-    Thread(target=run, daemon=True).start()
+    Thread(target=copy_context().run, args=(run,), daemon=True).start()
     try:
         return outputs.get(timeout=seconds)
     except Empty:
@@ -162,11 +201,28 @@ def process(store, settings, tenant="demo", limit=16, run_id=None):
             break
         start = monotonic()
         wait = (datetime.now(UTC) - datetime.fromisoformat(job["created_at"])).total_seconds()
-        result = bounded(job)
-        result["queue_ms"] = round(max(0, wait * 1000), 2)
-        result["server_ms"] = round((monotonic() - start) * 1000, 2)
-        before = monotonic()
-        saved = store.finish(job, result)
+        with span(
+            "preflight",
+            run_id=job["run_id"],
+            request_id=job["trace_id"],
+            attempts=job.get("attempts"),
+            source_digest=(job.get("source") or {}).get("digest"),
+            queue_ms=round(max(0, wait * 1000), 2),
+        ) as tags:
+            result = bounded(job)
+            result["queue_ms"] = round(max(0, wait * 1000), 2)
+            result["server_ms"] = round((monotonic() - start) * 1000, 2)
+            before = monotonic()
+            with span("db.commit"):
+                saved = store.finish(job, result)
+            usage = result.get("usage", {})
+            tags.update(
+                calls=usage.get("calls", 0),
+                repairs=usage.get("repairs", 0),
+                disposition=saved["disposition"],
+                model_mode=result.get("model"),
+                policy=result.get("policy"),
+            )
         log.info(
             "run=%s commit_ms=%.2f outcome=%s",
             job["run_id"],

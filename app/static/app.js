@@ -129,4 +129,4 @@ document.addEventListener("change",e=>{
 const stale=new URLSearchParams(location.search).get("stale");
 if(stale!==null)notify("Source updated · "+stale+" reviews marked stale");
 let polls=0;
-document.addEventListener("htmx:beforeRequest",e=>{if(++polls>60){e.preventDefault();$("#poll")?.remove();notify("Still processing. Refresh for the latest status.");}});
+document.addEventListener("htmx:beforeRequest",e=>{if(++polls>160){e.preventDefault();$("#poll")?.remove();notify("Still processing. Refresh for the latest status.");}});
