@@ -1,3 +1,17 @@
+# Checkpoint 2 · 29 December 2026
+
+Paused near the requested 98% limit. Implementation 50446d3 plus the final typing fix and [measured results](docs/CHECKPOINT2.md). Local commits only. No push, paid inference, cloud deployment or human test. The running preview uses .data/checkpoint2.db on port 8000. Both GPU inference servers and the disposable PostgreSQL instance were stopped after testing.
+
+Verified 87 tests, 81% statement coverage, Ruff and mypy. An offline local clone with cached dependencies passed readiness, BM25 and adaptive gates and 80 tests with 7 environment-dependent checks excluded. The full run included PostgreSQL and dense tests. Adaptive retrieval, multi-section proof, local inference, separate Ragas judge, measured browser timing, OpenTelemetry, audit downloads, live openFDA smoke, Docker Compose config and the Performance view are implemented. The earlier release form and captioned video describe checkpoint 1.
+
+## Resume here
+
+1. Refresh the release PDF, recording and older documentation for v2. Review docs/CHECKPOINT2.md including first-pass and repeated results. Verify after the final journey typing fix.
+2. Focus on inquiry reference misses, better local model discrimination and fresh independent cases. Preserve all prior runs. Explore cost caps and telemetry robustness. Keep the deterministic validator mandatory.
+3. A Docker engine, remote CI, hosted rollback and a human peer session remain unverified. Follow docs/OPERATIONS.md and the peer kit. No publication, paid calls or cloud provisioning without explicit authorization.
+
+---
+
 # MedVerify MLR · checkpoint 1
 
 **Paused by request near the account limit.** Local build afaffea on main. No remote, push, paid inference or deployment. Use only synthetic data, no paid calls and local commits. The account reported 93% used in its five-hour window at the checkpoint. Reset was scheduled for 29 December 2026, 07:51 IST.

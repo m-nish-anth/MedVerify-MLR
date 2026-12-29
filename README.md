@@ -4,13 +4,13 @@ A reviewer can trace a disputed packaging claim to a versioned DailyMed row, cor
 
 **Synthetic training only.** A label match cannot establish FDA approval, safety, effectiveness, legal compliance or permission to publish. There is no send or release action. Use fictional text without personal data.
 
-[Measured results](docs/RESULTS.md) · [System design](docs/workflow.md) · [Peer test kit](docs/PEER_TEST.md)
+[Latest results](docs/CHECKPOINT2.md) · [Performance dashboard](docs/performance.png) · [System design](docs/workflow.md) · [Peer test kit](docs/PEER_TEST.md)
 
 ```sh
 uv run --frozen python -m app.cli demo
 ```
 
-Open [the local workbench](http://127.0.0.1:8000/). Install [uv](https://docs.astral.sh/uv/) first. Initial setup downloads the locked Python environment. The application then runs offline on SQLite with the public snapshots in Git, BM25 fixture search and deterministic checks. The login switcher is for a single-user loopback demo. Never expose this mode to a network.
+Open [the local workbench](http://127.0.0.1:8000/). Install [uv](https://docs.astral.sh/uv/) first. Initial setup downloads the locked Python environment. The application then runs offline on SQLite with the public snapshots in Git, adaptive offline retrieval and deterministic checks. The login switcher is for a single-user loopback demo. Never expose this mode to a network.
 
 ![A20 pairs a real 300 count with a code whose row says 90](docs/workbench.png)
 

@@ -69,9 +69,11 @@ def cohort(directory: Path, n: int, live: bool):
                     previous = page.url
                     start = perf_counter()
                     button.click()
-                    page.wait_for_url(
-                        lambda url, previous=previous: url != previous and "/?run=" in url
-                    )
+
+                    def navigated(url: str, old: str = previous) -> bool:
+                        return url != old and "/?run=" in url
+
+                    page.wait_for_url(navigated)
                     rid = page.url.split("?run=")[1]
                     expect(page.locator("#workspace")).to_have_attribute("data-run", rid)
                     page.wait_for_selector("#workspace .finding", timeout=35000)
