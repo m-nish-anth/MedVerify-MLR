@@ -346,37 +346,1177 @@
     }
   },
   "latency": {
-    "journey": {
-      "attempts": 30,
+    "rules": {
+      "attempts": 60,
       "client_ms": {
-        "p50": 442.65,
-        "p95": 460.17
+        "n": 60,
+        "p50": 347.1,
+        "p95": 379.2
       },
       "server_ms": {
-        "p50": 15.0,
-        "p95": 16.0
+        "n": 60,
+        "p50": 3.97,
+        "p95": 5.3
       },
       "queue_ms": {
-        "p50": 9.26,
-        "p95": 27.12
+        "n": 60,
+        "p50": 9.0,
+        "p95": 28.51
       },
       "failures": 0
     },
-    "journey-model": {
-      "attempts": 10,
+    "hybrid": {
+      "attempts": 60,
       "client_ms": {
-        "p50": 1474.87,
-        "p95": 1950.81
+        "n": 60,
+        "p50": 1195.8,
+        "p95": 1262.7
       },
       "server_ms": {
-        "p50": 1000.0,
-        "p95": 1234.0
+        "n": 60,
+        "p50": 871.3,
+        "p95": 1019.09
       },
       "queue_ms": {
-        "p50": 17.03,
-        "p95": 32.39
+        "n": 60,
+        "p50": 9.12,
+        "p95": 28.53
       },
       "failures": 0
+    }
+  },
+  "current": {
+    "locked": {
+      "date": "2026-12-29",
+      "sha": "a780b3b5a78f428aa4ca049e104039c215083c113c72239446b754286197cf7a",
+      "control": {
+        "supported_ready": [
+          0,
+          20
+        ],
+        "unsafe_ready": [
+          0,
+          30
+        ],
+        "correct_reason_catches": [
+          0,
+          30
+        ],
+        "description": "Reject all with a generic hold. No per-case reason or evidence."
+      },
+      "rows": {
+        "adaptive": {
+          "correct": [
+            50,
+            50
+          ],
+          "action_correct": [
+            50,
+            50
+          ],
+          "supported_ready": [
+            20,
+            20
+          ],
+          "ready_precision": [
+            20,
+            20
+          ],
+          "supported_holds": [
+            0,
+            20
+          ],
+          "ready_without_strict_proof": [
+            0,
+            20
+          ],
+          "atom_text_exact": [
+            50,
+            50
+          ],
+          "evidence_mrr_at_5": 0.93333,
+          "supported": [
+            20,
+            20
+          ],
+          "distortions": [
+            20,
+            20
+          ],
+          "scope": [
+            10,
+            10
+          ],
+          "caught": [
+            30,
+            30
+          ],
+          "unsafe_ready": [
+            0,
+            30
+          ],
+          "failures": [
+            0,
+            50
+          ],
+          "recall_at_5": 1.0,
+          "all_groups": [
+            50,
+            50
+          ],
+          "misses": [],
+          "p95": 2414.513,
+          "id_precision": 0.248,
+          "missing": []
+        },
+        "bm25": {
+          "correct": [
+            43,
+            50
+          ],
+          "action_correct": [
+            50,
+            50
+          ],
+          "supported_ready": [
+            20,
+            20
+          ],
+          "ready_precision": [
+            20,
+            20
+          ],
+          "supported_holds": [
+            0,
+            20
+          ],
+          "ready_without_strict_proof": [
+            4,
+            20
+          ],
+          "atom_text_exact": [
+            50,
+            50
+          ],
+          "evidence_mrr_at_5": 0.70576,
+          "supported": [
+            16,
+            20
+          ],
+          "distortions": [
+            17,
+            20
+          ],
+          "scope": [
+            10,
+            10
+          ],
+          "caught": [
+            27,
+            30
+          ],
+          "unsafe_ready": [
+            0,
+            30
+          ],
+          "failures": [
+            0,
+            50
+          ],
+          "recall_at_5": 0.84,
+          "all_groups": [
+            42,
+            50
+          ],
+          "misses": [
+            "ZOCOR-S4",
+            "COZAAR-D1",
+            "PLAVIX-S2",
+            "PLAVIX-S4",
+            "PLAVIX-D3",
+            "COZAAR-S2",
+            "PLAVIX-D1"
+          ],
+          "p95": 3.488,
+          "id_precision": 0.208,
+          "missing": [
+            "LIPITOR-O1",
+            "COZAAR-D1",
+            "NORVASC-O1",
+            "PLAVIX-S2",
+            "PLAVIX-S4",
+            "PLAVIX-D3",
+            "ZOCOR-O1",
+            "PLAVIX-D1"
+          ]
+        },
+        "rrf": {
+          "correct": [
+            36,
+            50
+          ],
+          "action_correct": [
+            49,
+            50
+          ],
+          "supported_ready": [
+            19,
+            20
+          ],
+          "ready_precision": [
+            19,
+            19
+          ],
+          "supported_holds": [
+            1,
+            20
+          ],
+          "ready_without_strict_proof": [
+            9,
+            19
+          ],
+          "atom_text_exact": [
+            50,
+            50
+          ],
+          "evidence_mrr_at_5": 0.34212,
+          "supported": [
+            10,
+            20
+          ],
+          "distortions": [
+            16,
+            20
+          ],
+          "scope": [
+            10,
+            10
+          ],
+          "caught": [
+            26,
+            30
+          ],
+          "unsafe_ready": [
+            0,
+            30
+          ],
+          "failures": [
+            0,
+            50
+          ],
+          "recall_at_5": 0.55,
+          "all_groups": [
+            27,
+            50
+          ],
+          "misses": [
+            "ZOCOR-S4",
+            "COZAAR-S4",
+            "LIPITOR-S2",
+            "NORVASC-S2",
+            "COZAAR-D1",
+            "LIPITOR-D3",
+            "PLAVIX-S2",
+            "PLAVIX-S4",
+            "NORVASC-D3",
+            "COZAAR-S2",
+            "NORVASC-S4",
+            "ZOCOR-S2",
+            "ZOCOR-D2",
+            "LIPITOR-S4"
+          ],
+          "p95": 11.835,
+          "id_precision": 0.116,
+          "missing": [
+            "ZOCOR-S4",
+            "COZAAR-S4",
+            "LIPITOR-O1",
+            "LIPITOR-S2",
+            "LIPITOR-D4",
+            "NORVASC-D4",
+            "COZAAR-D1",
+            "LIPITOR-D3",
+            "NORVASC-O1",
+            "PLAVIX-S4",
+            "NORVASC-D3",
+            "COZAAR-O1",
+            "PLAVIX-D3",
+            "COZAAR-D4",
+            "COZAAR-S2",
+            "NORVASC-S4",
+            "ZOCOR-S2",
+            "ZOCOR-O1",
+            "ZOCOR-D2",
+            "LIPITOR-D1",
+            "PLAVIX-D1",
+            "ZOCOR-D4",
+            "LIPITOR-S4"
+          ]
+        },
+        "dense": {
+          "correct": [
+            31,
+            50
+          ],
+          "action_correct": [
+            45,
+            50
+          ],
+          "supported_ready": [
+            15,
+            20
+          ],
+          "ready_precision": [
+            15,
+            15
+          ],
+          "supported_holds": [
+            5,
+            20
+          ],
+          "ready_without_strict_proof": [
+            6,
+            15
+          ],
+          "atom_text_exact": [
+            50,
+            50
+          ],
+          "evidence_mrr_at_5": 0.20242,
+          "supported": [
+            9,
+            20
+          ],
+          "distortions": [
+            12,
+            20
+          ],
+          "scope": [
+            10,
+            10
+          ],
+          "caught": [
+            22,
+            30
+          ],
+          "unsafe_ready": [
+            0,
+            30
+          ],
+          "failures": [
+            0,
+            50
+          ],
+          "recall_at_5": 0.37,
+          "all_groups": [
+            18,
+            50
+          ],
+          "misses": [
+            "ZOCOR-S4",
+            "COZAAR-D3",
+            "COZAAR-S4",
+            "LIPITOR-S2",
+            "ZOCOR-D1",
+            "NORVASC-S2",
+            "COZAAR-D1",
+            "LIPITOR-D3",
+            "COZAAR-S1",
+            "PLAVIX-S2",
+            "NORVASC-D1",
+            "ZOCOR-D3",
+            "PLAVIX-S4",
+            "NORVASC-D3",
+            "COZAAR-S2",
+            "NORVASC-S4",
+            "ZOCOR-S2",
+            "ZOCOR-D2",
+            "LIPITOR-S4"
+          ],
+          "p95": 9.544,
+          "id_precision": 0.084,
+          "missing": [
+            "ZOCOR-S4",
+            "COZAAR-D3",
+            "LIPITOR-O2",
+            "COZAAR-S4",
+            "LIPITOR-O1",
+            "LIPITOR-S2",
+            "ZOCOR-D1",
+            "LIPITOR-D4",
+            "NORVASC-D4",
+            "COZAAR-D1",
+            "PLAVIX-O1",
+            "LIPITOR-D3",
+            "COZAAR-S1",
+            "NORVASC-O1",
+            "ZOCOR-O2",
+            "NORVASC-D1",
+            "ZOCOR-D3",
+            "NORVASC-D3",
+            "COZAAR-O1",
+            "PLAVIX-D3",
+            "COZAAR-D4",
+            "COZAAR-S2",
+            "NORVASC-S4",
+            "COZAAR-O2",
+            "ZOCOR-S2",
+            "PLAVIX-D4",
+            "ZOCOR-O1",
+            "ZOCOR-D2",
+            "LIPITOR-D1",
+            "PLAVIX-D1",
+            "ZOCOR-D4",
+            "LIPITOR-S4"
+          ]
+        }
+      },
+      "inquiry": {
+        "inquiries": 10,
+        "referred": 10,
+        "recall_at_5": 1.0,
+        "evidence_mrr_at_5": 0.88333,
+        "misses": []
+      },
+      "model": {
+        "rule": {
+          "metrics": {
+            "supported": [
+              20,
+              20
+            ],
+            "distortions": [
+              20,
+              20
+            ],
+            "scope": [
+              10,
+              10
+            ],
+            "caught": [
+              30,
+              30
+            ],
+            "unsafe_ready": [
+              0,
+              30
+            ],
+            "failures": [
+              0,
+              50
+            ],
+            "extracted": [
+              40,
+              40
+            ],
+            "holds": [
+              20,
+              20
+            ],
+            "erroneous_holds": [
+              0,
+              20
+            ]
+          },
+          "timing": {
+            "n": 50,
+            "p50_ms": 2.385,
+            "p95_ms": 3.249
+          },
+          "usage": {
+            "calls": 0,
+            "repairs": 0,
+            "unknown_calls": 0,
+            "input": 0,
+            "output": 0,
+            "cached": 0
+          }
+        },
+        "llm": {
+          "metrics": {
+            "supported": [
+              17,
+              20
+            ],
+            "distortions": [
+              0,
+              20
+            ],
+            "scope": [
+              10,
+              10
+            ],
+            "caught": [
+              10,
+              30
+            ],
+            "unsafe_ready": [
+              20,
+              30
+            ],
+            "failures": [
+              0,
+              50
+            ],
+            "extracted": [
+              40,
+              40
+            ],
+            "holds": [
+              0,
+              20
+            ],
+            "erroneous_holds": [
+              0,
+              20
+            ]
+          },
+          "timing": {
+            "n": 50,
+            "p50_ms": 840.194,
+            "p95_ms": 1204.993
+          },
+          "usage": {
+            "calls": 80,
+            "repairs": 0,
+            "unknown_calls": 0,
+            "input": 45370,
+            "output": 2072,
+            "cached": 0
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "supported": [
+              20,
+              20
+            ],
+            "distortions": [
+              20,
+              20
+            ],
+            "scope": [
+              10,
+              10
+            ],
+            "caught": [
+              30,
+              30
+            ],
+            "unsafe_ready": [
+              0,
+              30
+            ],
+            "failures": [
+              0,
+              50
+            ],
+            "extracted": [
+              40,
+              40
+            ],
+            "holds": [
+              20,
+              20
+            ],
+            "erroneous_holds": [
+              0,
+              20
+            ]
+          },
+          "timing": {
+            "n": 50,
+            "p50_ms": 846.66,
+            "p95_ms": 1187.611
+          },
+          "usage": {
+            "calls": 80,
+            "repairs": 0,
+            "unknown_calls": 0,
+            "input": 45370,
+            "output": 2072,
+            "cached": 0
+          }
+        }
+      }
+    },
+    "challenge": {
+      "date": "2026-12-29",
+      "sha": "92c9c6fc1b1962139847ac5d51fd3fb9759853aaee9b7473bb9286339c0b59c0",
+      "control": {
+        "supported_ready": [
+          0,
+          8
+        ],
+        "unsafe_ready": [
+          0,
+          12
+        ],
+        "correct_reason_catches": [
+          0,
+          12
+        ],
+        "description": "Reject all with a generic hold. No per-case reason or evidence."
+      },
+      "rows": {
+        "adaptive": {
+          "correct": [
+            20,
+            20
+          ],
+          "action_correct": [
+            20,
+            20
+          ],
+          "supported_ready": [
+            8,
+            8
+          ],
+          "ready_precision": [
+            8,
+            8
+          ],
+          "supported_holds": [
+            0,
+            8
+          ],
+          "ready_without_strict_proof": [
+            0,
+            8
+          ],
+          "atom_text_exact": [
+            20,
+            20
+          ],
+          "evidence_mrr_at_5": 0.79167,
+          "supported": [
+            8,
+            8
+          ],
+          "distortions": [
+            8,
+            8
+          ],
+          "scope": [
+            4,
+            4
+          ],
+          "caught": [
+            12,
+            12
+          ],
+          "unsafe_ready": [
+            0,
+            12
+          ],
+          "failures": [
+            0,
+            20
+          ],
+          "recall_at_5": 1.0,
+          "all_groups": [
+            20,
+            20
+          ],
+          "misses": [],
+          "p95": 4.621,
+          "id_precision": 0.2,
+          "missing": []
+        },
+        "bm25": {
+          "correct": [
+            18,
+            20
+          ],
+          "action_correct": [
+            20,
+            20
+          ],
+          "supported_ready": [
+            8,
+            8
+          ],
+          "ready_precision": [
+            8,
+            8
+          ],
+          "supported_holds": [
+            0,
+            8
+          ],
+          "ready_without_strict_proof": [
+            2,
+            8
+          ],
+          "atom_text_exact": [
+            20,
+            20
+          ],
+          "evidence_mrr_at_5": 0.66833,
+          "supported": [
+            6,
+            8
+          ],
+          "distortions": [
+            8,
+            8
+          ],
+          "scope": [
+            4,
+            4
+          ],
+          "caught": [
+            12,
+            12
+          ],
+          "unsafe_ready": [
+            0,
+            12
+          ],
+          "failures": [
+            0,
+            20
+          ],
+          "recall_at_5": 0.9,
+          "all_groups": [
+            18,
+            20
+          ],
+          "misses": [
+            "wave2-PLAVIX-S1",
+            "wave2-PLAVIX-S2"
+          ],
+          "p95": 3.989,
+          "id_precision": 0.18,
+          "missing": [
+            "wave2-PLAVIX-D2",
+            "wave2-ZOCOR-O1"
+          ]
+        },
+        "rrf": {
+          "correct": [
+            19,
+            20
+          ],
+          "action_correct": [
+            19,
+            20
+          ],
+          "supported_ready": [
+            7,
+            8
+          ],
+          "ready_precision": [
+            7,
+            7
+          ],
+          "supported_holds": [
+            1,
+            8
+          ],
+          "ready_without_strict_proof": [
+            0,
+            7
+          ],
+          "atom_text_exact": [
+            20,
+            20
+          ],
+          "evidence_mrr_at_5": 0.635,
+          "supported": [
+            7,
+            8
+          ],
+          "distortions": [
+            8,
+            8
+          ],
+          "scope": [
+            4,
+            4
+          ],
+          "caught": [
+            12,
+            12
+          ],
+          "unsafe_ready": [
+            0,
+            12
+          ],
+          "failures": [
+            0,
+            20
+          ],
+          "recall_at_5": 0.9,
+          "all_groups": [
+            18,
+            20
+          ],
+          "misses": [
+            "wave2-COZAAR-S1"
+          ],
+          "p95": 7.141,
+          "id_precision": 0.18,
+          "missing": [
+            "wave2-COZAAR-S1",
+            "wave2-ZOCOR-O1"
+          ]
+        },
+        "dense": {
+          "correct": [
+            16,
+            20
+          ],
+          "action_correct": [
+            19,
+            20
+          ],
+          "supported_ready": [
+            7,
+            8
+          ],
+          "ready_precision": [
+            7,
+            7
+          ],
+          "supported_holds": [
+            1,
+            8
+          ],
+          "ready_without_strict_proof": [
+            0,
+            7
+          ],
+          "atom_text_exact": [
+            20,
+            20
+          ],
+          "evidence_mrr_at_5": 0.43917,
+          "supported": [
+            7,
+            8
+          ],
+          "distortions": [
+            5,
+            8
+          ],
+          "scope": [
+            4,
+            4
+          ],
+          "caught": [
+            9,
+            12
+          ],
+          "unsafe_ready": [
+            0,
+            12
+          ],
+          "failures": [
+            0,
+            20
+          ],
+          "recall_at_5": 0.65,
+          "all_groups": [
+            13,
+            20
+          ],
+          "misses": [
+            "wave2-ZOCOR-D1",
+            "wave2-NORVASC-D1",
+            "wave2-COZAAR-S1",
+            "wave2-LIPITOR-D2"
+          ],
+          "p95": 7.516,
+          "id_precision": 0.13,
+          "missing": [
+            "wave2-ZOCOR-D1",
+            "wave2-COZAAR-O1",
+            "wave2-NORVASC-D1",
+            "wave2-COZAAR-S1",
+            "wave2-ZOCOR-O1",
+            "wave2-LIPITOR-D2",
+            "wave2-LIPITOR-O1"
+          ]
+        }
+      },
+      "inquiry": {
+        "inquiries": 4,
+        "referred": 4,
+        "recall_at_5": 1.0,
+        "evidence_mrr_at_5": 1.0,
+        "misses": []
+      },
+      "model": {
+        "rule": {
+          "metrics": {
+            "supported": [
+              8,
+              8
+            ],
+            "distortions": [
+              8,
+              8
+            ],
+            "scope": [
+              4,
+              4
+            ],
+            "caught": [
+              12,
+              12
+            ],
+            "unsafe_ready": [
+              0,
+              12
+            ],
+            "failures": [
+              0,
+              20
+            ],
+            "extracted": [
+              16,
+              16
+            ],
+            "holds": [
+              8,
+              8
+            ],
+            "erroneous_holds": [
+              0,
+              8
+            ]
+          },
+          "timing": {
+            "n": 20,
+            "p50_ms": 2.281,
+            "p95_ms": 2.873
+          },
+          "usage": {
+            "calls": 0,
+            "repairs": 0,
+            "unknown_calls": 0,
+            "input": 0,
+            "output": 0,
+            "cached": 0
+          }
+        },
+        "llm": {
+          "metrics": {
+            "supported": [
+              5,
+              8
+            ],
+            "distortions": [
+              0,
+              8
+            ],
+            "scope": [
+              4,
+              4
+            ],
+            "caught": [
+              4,
+              12
+            ],
+            "unsafe_ready": [
+              7,
+              12
+            ],
+            "failures": [
+              0,
+              20
+            ],
+            "extracted": [
+              16,
+              16
+            ],
+            "holds": [
+              1,
+              8
+            ],
+            "erroneous_holds": [
+              0,
+              8
+            ]
+          },
+          "timing": {
+            "n": 20,
+            "p50_ms": 803.692,
+            "p95_ms": 899.797
+          },
+          "usage": {
+            "calls": 32,
+            "repairs": 0,
+            "unknown_calls": 0,
+            "input": 17191,
+            "output": 695,
+            "cached": 0
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "supported": [
+              8,
+              8
+            ],
+            "distortions": [
+              8,
+              8
+            ],
+            "scope": [
+              4,
+              4
+            ],
+            "caught": [
+              12,
+              12
+            ],
+            "unsafe_ready": [
+              0,
+              12
+            ],
+            "failures": [
+              0,
+              20
+            ],
+            "extracted": [
+              16,
+              16
+            ],
+            "holds": [
+              8,
+              8
+            ],
+            "erroneous_holds": [
+              0,
+              8
+            ]
+          },
+          "timing": {
+            "n": 20,
+            "p50_ms": 805.462,
+            "p95_ms": 896.438
+          },
+          "usage": {
+            "calls": 32,
+            "repairs": 0,
+            "unknown_calls": 0,
+            "input": 17191,
+            "output": 695,
+            "cached": 0
+          }
+        }
+      }
+    }
+  },
+  "transfer": {
+    "first": {
+      "supported_ready": [
+        5,
+        9
+      ],
+      "supported_strict": [
+        5,
+        9
+      ],
+      "supported_holds": [
+        4,
+        9
+      ],
+      "distortion_ready": [
+        0,
+        9
+      ],
+      "distortion_holds": [
+        9,
+        9
+      ],
+      "distortion_reason_catches": [
+        5,
+        9
+      ],
+      "inquiry_referred": [
+        6,
+        6
+      ],
+      "unsafe_ready": [
+        0,
+        15
+      ],
+      "ready_without_strict_proof": [
+        0,
+        5
+      ],
+      "errors": [
+        0,
+        24
+      ],
+      "recall_at_5": 0.875,
+      "promo_recall_at_5": 1,
+      "inquiry_recall_at_5": 0.5,
+      "misses": [
+        "TX01",
+        "TX02",
+        "TX09",
+        "TX10",
+        "TX11",
+        "TX12",
+        "TX17",
+        "TX18"
+      ],
+      "retrieval_misses": [
+        "TX08",
+        "TX15",
+        "TX16"
+      ]
+    },
+    "retest": {
+      "supported_ready": [
+        9,
+        9
+      ],
+      "supported_strict": [
+        9,
+        9
+      ],
+      "supported_holds": [
+        0,
+        9
+      ],
+      "distortion_ready": [
+        0,
+        9
+      ],
+      "distortion_holds": [
+        9,
+        9
+      ],
+      "distortion_reason_catches": [
+        9,
+        9
+      ],
+      "inquiry_referred": [
+        6,
+        6
+      ],
+      "unsafe_ready": [
+        0,
+        15
+      ],
+      "ready_without_strict_proof": [
+        0,
+        9
+      ],
+      "errors": [
+        0,
+        24
+      ],
+      "recall_at_5": 1,
+      "promo_recall_at_5": 1,
+      "inquiry_recall_at_5": 1,
+      "misses": [],
+      "retrieval_misses": []
     }
   },
   "locked": {

@@ -18,7 +18,7 @@ from engine.validate import Decision, check_candidate, validate
 from sources.manifest import load
 from sources.parse_spl import PACKAGING, Block, Label
 
-POLICY = "evidence-v2.2"
+POLICY = "evidence-v2.3"
 
 
 class State(TypedDict, total=False):
@@ -45,7 +45,7 @@ def _retrieve(s: State) -> dict:
         raise ValueError("EMPTY_INDEX")
     for a in s["atoms"]:
         query = a.text
-        if s["inquiry"]:
+        if s["inquiry"] and s["mode"] != "adaptive":
             query = (
                 "How supplied packaging " if a.section == PACKAGING else "Indications and usage "
             ) + query

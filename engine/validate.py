@@ -6,7 +6,8 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
-from engine.atoms import Atom, packaging_question
+from engine.atoms import Atom
+from engine.bindings import imprint_column, packages
 from sources.parse_spl import PACKAGING, Block, Label, Pack, Span, digest
 
 Role = Literal["matched", "neighbor", "qualifier", "context"]
@@ -83,7 +84,8 @@ def _proof(pack: Pack, role: Role = "matched") -> tuple[Evidence, ...]:
 
 
 def _package(a: Atom, label: Label, blocks: list[Block]) -> Decision:
-    packs = [p for p in label.packs if p.ndc == a.subject]
+    bindings = packages(label)
+    packs = [p for p in bindings if p.ndc == a.subject]
     if len(packs) != 1:
         return Decision("UNRESOLVED_IDENTIFIER")
     p = packs[0]
@@ -96,7 +98,7 @@ def _package(a: Atom, label: Label, blocks: list[Block]) -> Decision:
         return Decision("SUPPORTED", proof, "supported")
 
     # Show a conflicting real pair in the same scoped label if one exists.
-    neighbors = [n for n in label.packs if n.container == p.container and n.count == a.value]
+    neighbors = [n for n in bindings if n.container == p.container and n.count == a.value]
     if neighbors:
         same_prefix = p.ndc.rsplit("-", 1)[0]
         neighbor = min(neighbors, key=lambda n: (n.ndc.rsplit("-", 1)[0] != same_prefix, n.ndc))
@@ -138,6 +140,18 @@ def _description(a: Atom, label: Label, blocks: list[Block]) -> Decision:
     mark = re.match(r"(marked|debossed|engraved)(?: with)? (.+)$", attr)
     seen = []
     for b in blocks:
+        if (
+            mark
+            and mark[1] in {"marked", "debossed"}
+            and (matrix := imprint_column(label, b, a.subject))
+        ):
+            code, header, row = matrix
+            proof = (*_with_context(label, b), _full(header, "qualifier"), _full(row, "qualifier"))
+            if a.unit != "mg":
+                return Decision("UNIT_MISMATCH", proof, "contradicted")
+            if code != mark[2]:
+                return Decision("VALUE_BINDING_MISMATCH", proof, "contradicted")
+            return Decision("SUPPORTED", proof, "supported")
         attrs = _attributes(b, label)
         if not attrs or attrs[0] != a.subject:
             continue
@@ -213,11 +227,13 @@ def _validate(a: Atom, label: Label, blocks: list[Block]) -> Decision:
     if a.relation == "comparison":
         return Decision("UNSUPPORTED_COMPARISON")
     if a.relation == "inquiry":
-        packaging = packaging_question(a.text)
-        section = PACKAGING if packaging else "34067-9"
-        eligible = [b for b in blocks if b.section == section]
+        eligible = [b for b in blocks if b.section == a.section]
         refs = tuple(ev for b in eligible[:3] for ev in _with_context(label, b, "context"))
-        return Decision("REFERENCE_PACKET" if packaging and refs else "POSSIBLE_SCOPE_MISMATCH", refs)
+        if not refs and a.section != "34067-9":
+            return Decision("NO_MATCHING_EVIDENCE")
+        return Decision(
+            "POSSIBLE_SCOPE_MISMATCH" if a.section == "34067-9" else "REFERENCE_PACKET", refs
+        )
     if re.search(r"\b(?:openFDA|FAERS|event counts?|reported events?)\b", a.text, re.I):
         return Decision("INVALID_EVIDENCE_TYPE")
     if any(reason := _omission(a.text, b.text) for b in blocks):

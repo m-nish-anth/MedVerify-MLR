@@ -6,9 +6,17 @@ from shutil import copyfile
 
 import pytest
 
-from evals.verify_evidence import ROOT, verify, verify_current
+from evals.verify_evidence import ROOT, verify, verify_checkpoint4, verify_current
 
 DOCS = ROOT / "docs"
+
+
+def test_new_label_first_use_and_retest():
+    result = verify_checkpoint4()
+    assert result["first"]["adaptive"]["supported_strict"] == [5, 9]
+    assert result["retest"]["adaptive"]["supported_strict"] == [9, 9]
+    assert result["retest"]["adaptive"]["unsafe_ready"] == [0, 15]
+    assert result["hybrid"]["n"] == 60
 
 
 def test_checkpoint_three_evidence():

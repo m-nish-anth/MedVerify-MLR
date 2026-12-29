@@ -1,0 +1,3951 @@
+{
+  "dataset": "locked",
+  "sha256": "a780b3b5a78f428aa4ca049e104039c215083c113c72239446b754286197cf7a",
+  "utc": "2026-12-29T12:57:51.926976+00:00",
+  "review": "Seen synthetic cases. Developer labels, independent review pending.",
+  "manifests": {
+    "NORVASC": "51719948ba7aaf36c03049bf7caf7094980f097f7d17a5cb8b45fe09aa85d413",
+    "LIPITOR": "48da6925563abad5bb3debac7b65826a3a5623abeeb5bde57c8ad30e0cccca6c",
+    "COZAAR": "8363cfea525de74cb4d3e5bc03c9d48ba19f1d333668c5e1a54923fdf51a658a",
+    "ZOCOR": "22491b0a8e16e5641b202367a0713c9e5708a12b164ddd475409840db95471dd",
+    "PLAVIX": "890c0aee561d14866a8247eddddd5c9e7c0e51320e756db59193e3ae59d22b04"
+  },
+  "os": "Windows",
+  "machine": "AMD64",
+  "python": "3.12.8",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "runtime": "b13774",
+  "runtime_archive_sha256": "0c2e37166d739db7231e2c610e7450e7325f08d4c22a766fc36d9194f467776a",
+  "policy": "evidence-v2.2",
+  "prompt": "review-v3-509be4ab752c",
+  "seed": 17,
+  "repeats": 1,
+  "retrieval": "bm25",
+  "k": 5,
+  "concurrency": 1,
+  "deadline_s": 12.0,
+  "cost_per_1000_inference_usd": 0,
+  "runs": {
+    "rule": {
+      "metrics": {
+        "supported": [
+          16,
+          20
+        ],
+        "distortions": [
+          17,
+          20
+        ],
+        "scope": [
+          10,
+          10
+        ],
+        "caught": [
+          27,
+          30
+        ],
+        "unsafe_ready": [
+          0,
+          30
+        ],
+        "failures": [
+          0,
+          50
+        ],
+        "extracted": [
+          40,
+          40
+        ],
+        "holds": [
+          20,
+          20
+        ],
+        "erroneous_holds": [
+          0,
+          20
+        ]
+      },
+      "timing": {
+        "n": 50,
+        "p50_ms": 2.315,
+        "p95_ms": 2.963
+      },
+      "usage": {
+        "calls": 0,
+        "repairs": 0,
+        "unknown_calls": 0,
+        "input": 0,
+        "output": 0,
+        "cached": 0
+      },
+      "rows": [
+        {
+          "case_id": "ZOCOR-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 3.39,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.091,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.088,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.689,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 1.943,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.357,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.549,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.54,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.932,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.686,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1.828,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.968,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1.97,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.197,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.125,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.757,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.143,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.032,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 1.972,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1.816,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 1.92,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.198,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1.874,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 2.315,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1.917,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.353,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.327,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.514,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1.809,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.565,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.367,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1.837,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.525,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.365,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 1.954,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.415,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.486,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.186,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.118,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.675,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.36,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.305,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.598,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 2.143,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.667,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.639,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.151,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.963,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.258,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.77,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        }
+      ],
+      "cold_index": {
+        "case_id": "NORVASC-S1",
+        "group": "S",
+        "disposition": "READY_FOR_REVIEW",
+        "reasons": [
+          "SUPPORTED"
+        ],
+        "correct": true,
+        "extracted": true,
+        "elapsed_ms": 19.02,
+        "calls": 0,
+        "repairs": 0,
+        "tokens": []
+      },
+      "warmups": [
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 2.856,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 24.27,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 20.469,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 24.769,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 18.354,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        }
+      ]
+    },
+    "llm": {
+      "metrics": {
+        "supported": [
+          11,
+          20
+        ],
+        "distortions": [
+          0,
+          20
+        ],
+        "scope": [
+          10,
+          10
+        ],
+        "caught": [
+          10,
+          30
+        ],
+        "unsafe_ready": [
+          20,
+          30
+        ],
+        "failures": [
+          0,
+          50
+        ],
+        "extracted": [
+          40,
+          40
+        ],
+        "holds": [
+          0,
+          20
+        ],
+        "erroneous_holds": [
+          0,
+          20
+        ]
+      },
+      "timing": {
+        "n": 50,
+        "p50_ms": 909.348,
+        "p95_ms": 1304.284
+      },
+      "usage": {
+        "calls": 81,
+        "repairs": 1,
+        "unknown_calls": 0,
+        "input": 34791,
+        "output": 2566,
+        "cached": 0
+      },
+      "rows": [
+        {
+          "case_id": "ZOCOR-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1289.854,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 168,
+              "output": 29,
+              "cached": 0,
+              "ms": 414.448
+            },
+            {
+              "stage": "review",
+              "input": 915,
+              "output": 69,
+              "cached": 0,
+              "ms": 873.2
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D3",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 749.997,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 298.676
+            },
+            {
+              "stage": "review",
+              "input": 507,
+              "output": 20,
+              "cached": 0,
+              "ms": 450.038
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 4.297,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1232.521,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 166,
+              "output": 27,
+              "cached": 0,
+              "ms": 400.266
+            },
+            {
+              "stage": "review",
+              "input": 720,
+              "output": 69,
+              "cached": 0,
+              "ms": 830.35
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.692,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 766.986,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 306.545
+            },
+            {
+              "stage": "review",
+              "input": 673,
+              "output": 20,
+              "cached": 0,
+              "ms": 459.033
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-D1",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 909.348,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 419.023
+            },
+            {
+              "stage": "review",
+              "input": 592,
+              "output": 20,
+              "cached": 0,
+              "ms": 487.368
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 936.512,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 178,
+              "output": 39,
+              "cached": 0,
+              "ms": 479.851
+            },
+            {
+              "stage": "review",
+              "input": 685,
+              "output": 20,
+              "cached": 0,
+              "ms": 454.785
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-D4",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1371.202,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 167,
+              "output": 28,
+              "cached": 0,
+              "ms": 406.246
+            },
+            {
+              "stage": "review",
+              "input": 1228,
+              "output": 69,
+              "cached": 0,
+              "ms": 960.955
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-D4",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1703.14,
+          "calls": 3,
+          "repairs": 1,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 160,
+              "output": 14,
+              "cached": 0,
+              "ms": 290.218
+            },
+            {
+              "stage": "extract",
+              "input": 193,
+              "output": 34,
+              "cached": 0,
+              "ms": 445.367
+            },
+            {
+              "stage": "review",
+              "input": 1257,
+              "output": 69,
+              "cached": 0,
+              "ms": 965.881
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 960.048,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 155,
+              "output": 16,
+              "cached": 0,
+              "ms": 320.231
+            },
+            {
+              "stage": "review",
+              "input": 674,
+              "output": 42,
+              "cached": 0,
+              "ms": 636.497
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-D2",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1081.537,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 170,
+              "output": 31,
+              "cached": 0,
+              "ms": 428.187
+            },
+            {
+              "stage": "review",
+              "input": 783,
+              "output": 42,
+              "cached": 0,
+              "ms": 651.248
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D1",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 786.357,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 157,
+              "output": 18,
+              "cached": 0,
+              "ms": 329.595
+            },
+            {
+              "stage": "review",
+              "input": 464,
+              "output": 20,
+              "cached": 0,
+              "ms": 455.317
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 5.205,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-D3",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 792.503,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 155,
+              "output": 16,
+              "cached": 0,
+              "ms": 306.993
+            },
+            {
+              "stage": "review",
+              "input": 652,
+              "output": 20,
+              "cached": 0,
+              "ms": 484.097
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 946.762,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 183,
+              "output": 44,
+              "cached": 0,
+              "ms": 519.893
+            },
+            {
+              "stage": "review",
+              "input": 489,
+              "output": 20,
+              "cached": 0,
+              "ms": 424.9
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 906.498,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 410.536
+            },
+            {
+              "stage": "review",
+              "input": 540,
+              "output": 23,
+              "cached": 0,
+              "ms": 494.498
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D2",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 788.083,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 159,
+              "output": 20,
+              "cached": 0,
+              "ms": 354.274
+            },
+            {
+              "stage": "review",
+              "input": 501,
+              "output": 20,
+              "cached": 0,
+              "ms": 432.499
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.339,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 822.032,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 156,
+              "output": 17,
+              "cached": 0,
+              "ms": 333.014
+            },
+            {
+              "stage": "review",
+              "input": 465,
+              "output": 20,
+              "cached": 0,
+              "ms": 481.874
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.61,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-D1",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 876.131,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 170,
+              "output": 31,
+              "cached": 0,
+              "ms": 417.444
+            },
+            {
+              "stage": "review",
+              "input": 498,
+              "output": 20,
+              "cached": 0,
+              "ms": 457.101
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-D3",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 847.338,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 315.838
+            },
+            {
+              "stage": "review",
+              "input": 515,
+              "output": 20,
+              "cached": 0,
+              "ms": 530.103
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1272.172,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 164,
+              "output": 25,
+              "cached": 0,
+              "ms": 399.175
+            },
+            {
+              "stage": "review",
+              "input": 862,
+              "output": 69,
+              "cached": 0,
+              "ms": 869.245
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-D3",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 952.839,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 155,
+              "output": 16,
+              "cached": 0,
+              "ms": 329.876
+            },
+            {
+              "stage": "review",
+              "input": 674,
+              "output": 42,
+              "cached": 0,
+              "ms": 621.644
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.84,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 850.57,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 164,
+              "output": 25,
+              "cached": 0,
+              "ms": 381.74
+            },
+            {
+              "stage": "review",
+              "input": 544,
+              "output": 20,
+              "cached": 0,
+              "ms": 465.358
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 983.78,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 398.445
+            },
+            {
+              "stage": "review",
+              "input": 611,
+              "output": 42,
+              "cached": 0,
+              "ms": 583.802
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D3",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1002.22,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 316.058
+            },
+            {
+              "stage": "review",
+              "input": 525,
+              "output": 44,
+              "cached": 0,
+              "ms": 684.745
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D4",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1304.284,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 166,
+              "output": 27,
+              "cached": 0,
+              "ms": 385.96
+            },
+            {
+              "stage": "review",
+              "input": 1053,
+              "output": 69,
+              "cached": 0,
+              "ms": 916.452
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1048.572,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 415.436
+            },
+            {
+              "stage": "review",
+              "input": 663,
+              "output": 42,
+              "cached": 0,
+              "ms": 631.529
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 785.809,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 157,
+              "output": 18,
+              "cached": 0,
+              "ms": 332.651
+            },
+            {
+              "stage": "review",
+              "input": 468,
+              "output": 20,
+              "cached": 0,
+              "ms": 449.581
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1249.414,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 165,
+              "output": 26,
+              "cached": 0,
+              "ms": 382.938
+            },
+            {
+              "stage": "review",
+              "input": 940,
+              "output": 69,
+              "cached": 0,
+              "ms": 864.746
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1083.709,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 172,
+              "output": 33,
+              "cached": 0,
+              "ms": 448.137
+            },
+            {
+              "stage": "review",
+              "input": 662,
+              "output": 42,
+              "cached": 0,
+              "ms": 633.941
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 4.53,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.682,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.463,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 738.959,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 153,
+              "output": 14,
+              "cached": 0,
+              "ms": 305.394
+            },
+            {
+              "stage": "review",
+              "input": 514,
+              "output": 20,
+              "cached": 0,
+              "ms": 431.838
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1027.941,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 410.768
+            },
+            {
+              "stage": "review",
+              "input": 483,
+              "output": 42,
+              "cached": 0,
+              "ms": 615.625
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D4",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1036.037,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 163,
+              "output": 24,
+              "cached": 0,
+              "ms": 382.076
+            },
+            {
+              "stage": "review",
+              "input": 1137,
+              "output": 35,
+              "cached": 0,
+              "ms": 650.304
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.528,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-D2",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1086.668,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 172,
+              "output": 33,
+              "cached": 0,
+              "ms": 440.94
+            },
+            {
+              "stage": "review",
+              "input": 580,
+              "output": 42,
+              "cached": 0,
+              "ms": 644.1
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-D1",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 806.381,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 159,
+              "output": 20,
+              "cached": 0,
+              "ms": 333.913
+            },
+            {
+              "stage": "review",
+              "input": 633,
+              "output": 20,
+              "cached": 0,
+              "ms": 468.654
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D1",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 802.293,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 159,
+              "output": 20,
+              "cached": 0,
+              "ms": 348.91
+            },
+            {
+              "stage": "review",
+              "input": 507,
+              "output": 20,
+              "cached": 0,
+              "ms": 451.958
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-D4",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1238.08,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 160,
+              "output": 21,
+              "cached": 0,
+              "ms": 340.898
+            },
+            {
+              "stage": "review",
+              "input": 1038,
+              "output": 69,
+              "cached": 0,
+              "ms": 895.198
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1135.201,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 179,
+              "output": 40,
+              "cached": 0,
+              "ms": 494.444
+            },
+            {
+              "stage": "review",
+              "input": 719,
+              "output": 42,
+              "cached": 0,
+              "ms": 638.844
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1066.028,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 173,
+              "output": 34,
+              "cached": 0,
+              "ms": 442.125
+            },
+            {
+              "stage": "review",
+              "input": 588,
+              "output": 42,
+              "cached": 0,
+              "ms": 622.522
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S4",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 983.911,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 164,
+              "output": 25,
+              "cached": 0,
+              "ms": 359.642
+            },
+            {
+              "stage": "review",
+              "input": 1129,
+              "output": 34,
+              "cached": 0,
+              "ms": 620.047
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-D2",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1091.732,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 173,
+              "output": 34,
+              "cached": 0,
+              "ms": 441.713
+            },
+            {
+              "stage": "review",
+              "input": 690,
+              "output": 42,
+              "cached": 0,
+              "ms": 648.385
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D2",
+          "group": "D",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1192.883,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 184,
+              "output": 45,
+              "cached": 0,
+              "ms": 526.122
+            },
+            {
+              "stage": "review",
+              "input": 833,
+              "output": 42,
+              "cached": 0,
+              "ms": 664.516
+            }
+          ]
+        }
+      ],
+      "cold_index": {
+        "case_id": "NORVASC-S1",
+        "group": "S",
+        "disposition": "READY_FOR_REVIEW",
+        "reasons": [
+          "SUPPORTED"
+        ],
+        "correct": true,
+        "extracted": true,
+        "elapsed_ms": 1348.526,
+        "calls": 2,
+        "repairs": 0,
+        "tokens": [
+          {
+            "stage": "extract",
+            "input": 173,
+            "output": 34,
+            "cached": 0,
+            "ms": 710.334
+          },
+          {
+            "stage": "review",
+            "input": 588,
+            "output": 42,
+            "cached": 0,
+            "ms": 624.695
+          }
+        ]
+      },
+      "warmups": [
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1033.261,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 173,
+              "output": 34,
+              "cached": 0,
+              "ms": 431.386
+            },
+            {
+              "stage": "review",
+              "input": 588,
+              "output": 42,
+              "cached": 0,
+              "ms": 600.382
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1056.3,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 421.924
+            },
+            {
+              "stage": "review",
+              "input": 663,
+              "output": 42,
+              "cached": 0,
+              "ms": 610.87
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 991.288,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 411.543
+            },
+            {
+              "stage": "review",
+              "input": 540,
+              "output": 23,
+              "cached": 0,
+              "ms": 521.987
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1022.783,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 406.975
+            },
+            {
+              "stage": "review",
+              "input": 611,
+              "output": 42,
+              "cached": 0,
+              "ms": 590.402
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1113.798,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 412.608
+            },
+            {
+              "stage": "review",
+              "input": 483,
+              "output": 42,
+              "cached": 0,
+              "ms": 682.229
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "supported": [
+          11,
+          20
+        ],
+        "distortions": [
+          17,
+          20
+        ],
+        "scope": [
+          10,
+          10
+        ],
+        "caught": [
+          27,
+          30
+        ],
+        "unsafe_ready": [
+          0,
+          30
+        ],
+        "failures": [
+          0,
+          50
+        ],
+        "extracted": [
+          40,
+          40
+        ],
+        "holds": [
+          20,
+          20
+        ],
+        "erroneous_holds": [
+          8,
+          20
+        ]
+      },
+      "timing": {
+        "n": 50,
+        "p50_ms": 909.027,
+        "p95_ms": 1301.615
+      },
+      "usage": {
+        "calls": 81,
+        "repairs": 1,
+        "unknown_calls": 0,
+        "input": 34791,
+        "output": 2566,
+        "cached": 0
+      },
+      "rows": [
+        {
+          "case_id": "ZOCOR-S4",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1301.615,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 168,
+              "output": 29,
+              "cached": 0,
+              "ms": 402.371
+            },
+            {
+              "stage": "review",
+              "input": 915,
+              "output": 69,
+              "cached": 0,
+              "ms": 893.42
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 772.446,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 309.802
+            },
+            {
+              "stage": "review",
+              "input": 507,
+              "output": 20,
+              "cached": 0,
+              "ms": 459.427
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.328,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S4",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1213.364,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 166,
+              "output": 27,
+              "cached": 0,
+              "ms": 390.626
+            },
+            {
+              "stage": "review",
+              "input": 720,
+              "output": 69,
+              "cached": 0,
+              "ms": 817.747
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.309,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 734.974,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 306.344
+            },
+            {
+              "stage": "review",
+              "input": 673,
+              "output": 20,
+              "cached": 0,
+              "ms": 425.217
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 849.607,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 393.674
+            },
+            {
+              "stage": "review",
+              "input": 592,
+              "output": 20,
+              "cached": 0,
+              "ms": 452.051
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 909.027,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 178,
+              "output": 39,
+              "cached": 0,
+              "ms": 459.367
+            },
+            {
+              "stage": "review",
+              "input": 685,
+              "output": 20,
+              "cached": 0,
+              "ms": 446.122
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1343.367,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 167,
+              "output": 28,
+              "cached": 0,
+              "ms": 395.618
+            },
+            {
+              "stage": "review",
+              "input": 1228,
+              "output": 69,
+              "cached": 0,
+              "ms": 941.668
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1649.855,
+          "calls": 3,
+          "repairs": 1,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 160,
+              "output": 14,
+              "cached": 0,
+              "ms": 302.79
+            },
+            {
+              "stage": "extract",
+              "input": 193,
+              "output": 34,
+              "cached": 0,
+              "ms": 439.744
+            },
+            {
+              "stage": "review",
+              "input": 1257,
+              "output": 69,
+              "cached": 0,
+              "ms": 903.31
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 939.528,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 155,
+              "output": 16,
+              "cached": 0,
+              "ms": 313.148
+            },
+            {
+              "stage": "review",
+              "input": 674,
+              "output": 42,
+              "cached": 0,
+              "ms": 622.958
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1089.378,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 170,
+              "output": 31,
+              "cached": 0,
+              "ms": 423.919
+            },
+            {
+              "stage": "review",
+              "input": 783,
+              "output": 42,
+              "cached": 0,
+              "ms": 661.027
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 753.074,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 157,
+              "output": 18,
+              "cached": 0,
+              "ms": 311.509
+            },
+            {
+              "stage": "review",
+              "input": 464,
+              "output": 20,
+              "cached": 0,
+              "ms": 433.235
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.519,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "LIPITOR-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 771.897,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 155,
+              "output": 16,
+              "cached": 0,
+              "ms": 319.828
+            },
+            {
+              "stage": "review",
+              "input": 652,
+              "output": 20,
+              "cached": 0,
+              "ms": 448.648
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 933.171,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 183,
+              "output": 44,
+              "cached": 0,
+              "ms": 513.656
+            },
+            {
+              "stage": "review",
+              "input": 489,
+              "output": 20,
+              "cached": 0,
+              "ms": 413.809
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 919.328,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 406.745
+            },
+            {
+              "stage": "review",
+              "input": 540,
+              "output": 23,
+              "cached": 0,
+              "ms": 509.313
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 756.341,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 159,
+              "output": 20,
+              "cached": 0,
+              "ms": 322.95
+            },
+            {
+              "stage": "review",
+              "input": 501,
+              "output": 20,
+              "cached": 0,
+              "ms": 428.518
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.173,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-S2",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 779.992,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 156,
+              "output": 17,
+              "cached": 0,
+              "ms": 320.253
+            },
+            {
+              "stage": "review",
+              "input": 465,
+              "output": 20,
+              "cached": 0,
+              "ms": 456.726
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.636,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "NORVASC-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 859.194,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 170,
+              "output": 31,
+              "cached": 0,
+              "ms": 401.307
+            },
+            {
+              "stage": "review",
+              "input": 498,
+              "output": 20,
+              "cached": 0,
+              "ms": 453.075
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 751.918,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 303.419
+            },
+            {
+              "stage": "review",
+              "input": 515,
+              "output": 20,
+              "cached": 0,
+              "ms": 445.366
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S4",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1244.589,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 164,
+              "output": 25,
+              "cached": 0,
+              "ms": 391.251
+            },
+            {
+              "stage": "review",
+              "input": 862,
+              "output": 69,
+              "cached": 0,
+              "ms": 848.719
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 953.221,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 155,
+              "output": 16,
+              "cached": 0,
+              "ms": 298.809
+            },
+            {
+              "stage": "review",
+              "input": 674,
+              "output": 42,
+              "cached": 0,
+              "ms": 651.229
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.868,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 831.382,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 164,
+              "output": 25,
+              "cached": 0,
+              "ms": 392.171
+            },
+            {
+              "stage": "review",
+              "input": 544,
+              "output": 20,
+              "cached": 0,
+              "ms": 435.961
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 973.994,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 396.849
+            },
+            {
+              "stage": "review",
+              "input": 611,
+              "output": 42,
+              "cached": 0,
+              "ms": 573.523
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D3",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1011.949,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 154,
+              "output": 15,
+              "cached": 0,
+              "ms": 319.372
+            },
+            {
+              "stage": "review",
+              "input": 525,
+              "output": 44,
+              "cached": 0,
+              "ms": 689.583
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1282.363,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 166,
+              "output": 27,
+              "cached": 0,
+              "ms": 397.2
+            },
+            {
+              "stage": "review",
+              "input": 1053,
+              "output": 69,
+              "cached": 0,
+              "ms": 880.852
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1033.952,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 411.102
+            },
+            {
+              "stage": "review",
+              "input": 663,
+              "output": 42,
+              "cached": 0,
+              "ms": 617.511
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 788.82,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 157,
+              "output": 18,
+              "cached": 0,
+              "ms": 322.687
+            },
+            {
+              "stage": "review",
+              "input": 468,
+              "output": 20,
+              "cached": 0,
+              "ms": 463.063
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S4",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1232.924,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 165,
+              "output": 26,
+              "cached": 0,
+              "ms": 378.365
+            },
+            {
+              "stage": "review",
+              "input": 940,
+              "output": 69,
+              "cached": 0,
+              "ms": 849.027
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1065.912,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 172,
+              "output": 33,
+              "cached": 0,
+              "ms": 440.032
+            },
+            {
+              "stage": "review",
+              "input": 662,
+              "output": 42,
+              "cached": 0,
+              "ms": 621.886
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.416,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "PLAVIX-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.376,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "COZAAR-O2",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.869,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-S2",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 760.748,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 153,
+              "output": 14,
+              "cached": 0,
+              "ms": 305.329
+            },
+            {
+              "stage": "review",
+              "input": 514,
+              "output": 20,
+              "cached": 0,
+              "ms": 450.474
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1019.891,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 395.078
+            },
+            {
+              "stage": "review",
+              "input": 483,
+              "output": 42,
+              "cached": 0,
+              "ms": 621.544
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 989.16,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 163,
+              "output": 24,
+              "cached": 0,
+              "ms": 355.857
+            },
+            {
+              "stage": "review",
+              "input": 1137,
+              "output": 35,
+              "cached": 0,
+              "ms": 627.855
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-O1",
+          "group": "O",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": null,
+          "elapsed_ms": 2.495,
+          "calls": 0,
+          "repairs": 0,
+          "tokens": []
+        },
+        {
+          "case_id": "ZOCOR-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1077.011,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 172,
+              "output": 33,
+              "cached": 0,
+              "ms": 433.124
+            },
+            {
+              "stage": "review",
+              "input": 580,
+              "output": 42,
+              "cached": 0,
+              "ms": 640.63
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 801.454,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 159,
+              "output": 20,
+              "cached": 0,
+              "ms": 350.43
+            },
+            {
+              "stage": "review",
+              "input": 633,
+              "output": 20,
+              "cached": 0,
+              "ms": 445.275
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D1",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 810.653,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 159,
+              "output": 20,
+              "cached": 0,
+              "ms": 353.75
+            },
+            {
+              "stage": "review",
+              "input": 507,
+              "output": 20,
+              "cached": 0,
+              "ms": 453.753
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-D4",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1274.898,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 160,
+              "output": 21,
+              "cached": 0,
+              "ms": 353.256
+            },
+            {
+              "stage": "review",
+              "input": 1038,
+              "output": 69,
+              "cached": 0,
+              "ms": 912.469
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S3",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1120.427,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 179,
+              "output": 40,
+              "cached": 0,
+              "ms": 494.05
+            },
+            {
+              "stage": "review",
+              "input": 719,
+              "output": 42,
+              "cached": 0,
+              "ms": 622.199
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1064.023,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 173,
+              "output": 34,
+              "cached": 0,
+              "ms": 435.291
+            },
+            {
+              "stage": "review",
+              "input": 588,
+              "output": 42,
+              "cached": 0,
+              "ms": 623.255
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S4",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 990.697,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 164,
+              "output": 25,
+              "cached": 0,
+              "ms": 381.689
+            },
+            {
+              "stage": "review",
+              "input": 1129,
+              "output": 34,
+              "cached": 0,
+              "ms": 604.679
+            }
+          ]
+        },
+        {
+          "case_id": "NORVASC-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1070.523,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 173,
+              "output": 34,
+              "cached": 0,
+              "ms": 427.997
+            },
+            {
+              "stage": "review",
+              "input": 690,
+              "output": 42,
+              "cached": 0,
+              "ms": 638.978
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-D2",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1170.584,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 184,
+              "output": 45,
+              "cached": 0,
+              "ms": 523.466
+            },
+            {
+              "stage": "review",
+              "input": 833,
+              "output": 42,
+              "cached": 0,
+              "ms": 642.763
+            }
+          ]
+        }
+      ],
+      "cold_index": {
+        "case_id": "NORVASC-S1",
+        "group": "S",
+        "disposition": "READY_FOR_REVIEW",
+        "reasons": [
+          "SUPPORTED"
+        ],
+        "correct": true,
+        "extracted": true,
+        "elapsed_ms": 1100.051,
+        "calls": 2,
+        "repairs": 0,
+        "tokens": [
+          {
+            "stage": "extract",
+            "input": 173,
+            "output": 34,
+            "cached": 0,
+            "ms": 451.052
+          },
+          {
+            "stage": "review",
+            "input": 588,
+            "output": 42,
+            "cached": 0,
+            "ms": 634.521
+          }
+        ]
+      },
+      "warmups": [
+        {
+          "case_id": "NORVASC-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1103.362,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 173,
+              "output": 34,
+              "cached": 0,
+              "ms": 449.43
+            },
+            {
+              "stage": "review",
+              "input": 588,
+              "output": 42,
+              "cached": 0,
+              "ms": 646.187
+            }
+          ]
+        },
+        {
+          "case_id": "LIPITOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1072.479,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 409.266
+            },
+            {
+              "stage": "review",
+              "input": 663,
+              "output": 42,
+              "cached": 0,
+              "ms": 636.828
+            }
+          ]
+        },
+        {
+          "case_id": "COZAAR-S1",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 954.83,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 424.272
+            },
+            {
+              "stage": "review",
+              "input": 540,
+              "output": 23,
+              "cached": 0,
+              "ms": 508.012
+            }
+          ]
+        },
+        {
+          "case_id": "ZOCOR-S1",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "extracted": true,
+          "elapsed_ms": 1005.561,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 395.937
+            },
+            {
+              "stage": "review",
+              "input": 611,
+              "output": 42,
+              "cached": 0,
+              "ms": 581.271
+            }
+          ]
+        },
+        {
+          "case_id": "PLAVIX-S1",
+          "group": "S",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MODEL_DISAGREEMENT"
+          ],
+          "correct": false,
+          "extracted": true,
+          "elapsed_ms": 1035.621,
+          "calls": 2,
+          "repairs": 0,
+          "tokens": [
+            {
+              "stage": "extract",
+              "input": 169,
+              "output": 30,
+              "cached": 0,
+              "ms": 401.774
+            },
+            {
+              "stage": "review",
+              "input": 483,
+              "output": 42,
+              "cached": 0,
+              "ms": 613.687
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "runtime_commit": "8c98345"
+}

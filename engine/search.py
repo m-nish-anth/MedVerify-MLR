@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
+from math import log1p
 from pathlib import Path
 
 import httpx
@@ -15,7 +16,8 @@ import sqlalchemy as sa
 from pgvector.sqlalchemy import Vector
 from rank_bm25 import BM25Okapi
 
-from engine.atoms import NDC, SECTION_CODES
+from engine.atoms import NDC, SECTION_CODES, inquiry_section
+from engine.bindings import packages
 from sources.manifest import PRODUCTS, load
 from sources.parse_spl import PACKAGING, Block, Label, digest
 
@@ -25,10 +27,10 @@ FILES = {
     "onnx/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
     "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
 }
-TOKEN = re.compile(r"\d{4,5}-\d{3,4}-\d{2}|\d+(?:\.\d+)?|[^\W\d_]+|[≤≥<>%]")
+TOKEN = re.compile(r"\d{4,5}-\d{3,4}-\d{2}|\d+(?:\.\d+)?|[^\W\d_]+|[â‰¤â‰¥<>%]")
 MODES = {"adaptive", "bm25", "dense", "fixture", "rrf"}
 MAX_WORDPIECES = 256
-_DOSE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:mg|mcg|µg|g|kg|ml)\s+tablets?\b", re.I)
+_DOSE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:mg|mcg|Âµg|g|kg|ml)\s+tablets?\b", re.I)
 _STRENGTH = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?) mg\b", re.I)
 
 
@@ -244,10 +246,11 @@ class Index:
         # indexed blocks and parse strengths from the body, never a prefixed header.
         self.by_ndc: dict[str, set[str]] = {}
         self.by_strength: dict[str, set[str]] = {}
+        bindings = packages(label)
         for c in self.chunks:
             if c.block.section not in {PACKAGING, "43678-2"}:
                 continue
-            for pack in label.packs:
+            for pack in bindings:
                 if c.block.id == pack.block_id:
                     self.by_ndc.setdefault(pack.ndc, set()).add(c.id)
             if c.block.kind in {"row", "list", "paragraph"}:
@@ -388,32 +391,55 @@ def _adaptive(
     return dict(sorted(scores.items(), key=lambda pair: (-pair[1], pair[0])))
 
 
-def _indications(index: Index, query: str) -> dict[str, float]:
-    """Rank the whole indications section for a staff reference packet.
+def _section_ranks(index: Index, query: str, section: str, lexical: dict[str, int]) -> dict[str, float]:
+    """Length-normalized body, subsection and title evidence for a staff packet.
 
-    Shared headings and repeated qualifiers can crowd specific wording out of
-    global top-k. Use body terms weighted by rarity within this section. For
-    unseen topics prefer complete entries in source order over list lead-ins.
+    Score distinct query terms against the entire intended section. An exact
+    header token shared by all rows carries little weight. On broad questions
+    prefer complete scope statements with a stated population over lead-ins.
+    Keep a global lexical fallback for short or missing sections.
     """
     terms = set(tokens(query)) - set(
         "a an the and or of in for to on is are can be does with without this under "
-        "indication indications usage section label use".split()
+        "indication indications usage section label use where what which how mentions "
+        "discusses listed part cover prevention treatment condition disorder syndrome".split()
     )
-    matches = {}
-    explicit = set()
+    records = {}
+    freq: Counter[str] = Counter()
     for c in index.chunks:
-        if c.block.section == SECTION_CODES["indications"] and c.block.kind != "header":
-            matches[c.id] = terms.intersection(tokens(c.block.text[c.start : c.end]))
-            if re.search(r"\b(?:is|are) indicated (?:for|to)\b", c.block.text, re.I):
-                explicit.add(c.id)
-    frequency = Counter(term for words in matches.values() for term in words)
-    scores = {
-        cid: sum(1 / frequency[word] for word in sorted(words))
-        + (1.0 if cid in explicit else 0.0)
-        + (0.0 if index.by_id[cid].block.text.rstrip().endswith(":") else 0.01)
-        for cid, words in matches.items()
-    }
-    return dict(sorted(scores.items(), key=lambda item: -item[1]))
+        b = c.block
+        if b.section != section or b.kind == "header":
+            continue
+        title, _, subtitle = b.heading.partition(" / ")
+        fields = tuple(Counter(tokens(v)) for v in (b.text[c.start : c.end], subtitle, title))
+        records[c.id] = fields
+        freq.update(terms.intersection(set().union(*fields)))
+    n = len(records)
+    if not n:
+        return {cid: 1 / (10 + rank) for cid, rank in lexical.items()}
+    means = [sum(fields[j].total() for fields in records.values()) / n or 1 for j in range(3)]
+    scores = {}
+    for cid, fields in records.items():
+        body = index.by_id[cid].block.text
+        score = 0.15
+        for term in sorted(terms):
+            tf = sum(
+                w * min(1, field[term]) / (0.35 + 0.65 * field.total() / avg)
+                for field, w, avg in zip(fields, (1.0, 0.6, 0.2), means, strict=True)
+            )
+            score += log1p((n - freq[term] + 0.5) / (freq[term] + 0.5)) * 2.2 * tf / (1.2 + tf)
+        if re.search(r"\b(?:is|are) indicated (?:for|to)\b", body, re.I):
+            score += 0.6
+        if section == SECTION_CODES["indications"] and re.search(
+            r"\b(?:adults?|patients?|children|pediatric)\b", body, re.I
+        ):
+            score += 0.15 / (1 + fields[0].total() / means[0])
+        if body.rstrip().endswith(":"):
+            score *= 0.25
+        scores[cid] = score
+    for cid, rank in lexical.items():
+        scores.setdefault(cid, 0.3 / (10 + rank))
+    return dict(sorted(scores.items(), key=lambda pair: -pair[1]))
 
 
 def search(
@@ -427,7 +453,9 @@ def search(
     if not dense and mode not in {"bm25", "adaptive"}:
         mode = "fixture"
     pins, section = _structure(index, query) if mode == "adaptive" else ({}, None)
-    scoped = inquiry and section == SECTION_CODES["indications"]
+    scoped = inquiry and mode == "adaptive"
+    if scoped:
+        section = inquiry_section(query)
     adaptive_dense = mode == "adaptive" and dense and not pins and not scoped
     if adaptive_dense and len(_tokenizer().encode(query).ids) > MAX_WORDPIECES:
         adaptive_dense = False
@@ -443,9 +471,9 @@ def search(
     lexical_ranks = {cid: r for r, cid in enumerate(lexical, 1)}
     dense_ranks = {cid: r for r, cid in enumerate(semantic, 1)}
     path = mode + "+" + _backend() if semantic else "bm25"
-    if scoped:
-        ranked = _indications(index, query)
-        path = "indications+body"
+    if scoped and section:
+        ranked = _section_ranks(index, query, section, lexical_ranks)
+        path = "section+fields"
     elif mode == "adaptive":
         ranked = _adaptive(index, pins, section, lexical_ranks, dense_ranks)
         if pins:

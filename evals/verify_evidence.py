@@ -30,6 +30,7 @@ PROTOCOLS = {
     "evidence-v2": "review-v2-27a3e2c8fa50",
     "evidence-v2.1": "review-v3-509be4ab752c",
     "evidence-v2.2": "review-v4-f96fd1b855e7",
+    "evidence-v2.3": "review-v4-f96fd1b855e7",
 }
 REPORTS = {
     "locked": ("locked", "evidence-v1"),
@@ -198,9 +199,19 @@ def verify_row(row: dict, case: dict, groups: list[set], mode: str, legacy: bool
                 fields(row, correct=eligible)
 
 
-def report(name: str, data: dict, reference: tuple[str, dict, dict]) -> None:
+def report(name: str, data: dict, reference: tuple[str, dict, dict], *, latest=False) -> None:
+    prompt = None
+    retrieval = "bm25" if name == "ablation" else "adaptive"
+    if latest and name in {"v3-bm25", "v3-adaptive", "v4-bm25", "v4-adaptive"}:
+        version, retrieval = name.split("-")
+        fields(data, runtime_commit="8c98345")
+        prompt = PROTOCOLS["evidence-v2.1" if version == "v3" else "evidence-v2.2"]
+        name = "ablation-locked"
     if name in {"rank-locked", "rank-challenge", "ablation-locked", "ablation-challenge"}:
-        cohort, policy = name.split("-")[1], "evidence-v2.2"
+        cohort, policy = (
+            name.split("-")[1],
+            "evidence-v2.3" if latest and not prompt else "evidence-v2.2",
+        )
     else:
         cohort, policy = REPORTS[name]
     digest, cases, gold = reference
@@ -211,7 +222,7 @@ def report(name: str, data: dict, reference: tuple[str, dict, dict]) -> None:
         sha256=digest,
         manifests=manifests,
         policy=policy,
-        prompt=PROTOCOLS[policy],
+        prompt=prompt or PROTOCOLS[policy],
         concurrency=1,
         cost_per_1000_inference_usd=0,
     )
@@ -221,7 +232,7 @@ def report(name: str, data: dict, reference: tuple[str, dict, dict]) -> None:
         modes = {"rule", "llm", "hybrid"}
         fields(
             data,
-            retrieval="bm25" if name == "ablation" else "adaptive",
+            retrieval=retrieval,
             k=5,
             repeats=1,
             model=local_llm.REPO,
@@ -237,7 +248,7 @@ def report(name: str, data: dict, reference: tuple[str, dict, dict]) -> None:
         if not legacy:
             retest = name == "challenge-retest"
             modes = {"adaptive"} if retest else modes | {"adaptive"}
-            if name.startswith("rank-"):
+            if name.startswith("rank-") and not latest:
                 modes = {"bm25", "adaptive"}
             fields(
                 data,
@@ -469,5 +480,97 @@ def verify_current(folder: Path = ROOT / "docs" / "evidence") -> dict:
     return summary
 
 
+def verify_checkpoint4(folder: Path = ROOT / "docs" / "check4") -> dict:
+    from evals import inquiries, latency, transfer_eval
+
+    def read(name):
+        return json.loads((folder / f"{name}.json").read_bytes(), object_pairs_hook=unique)
+
+    summary: dict = {}
+    for cohort in ("locked", "challenge"):
+        reference = dataset(cohort)
+        for name in ("rank-" + cohort, "ablation-" + cohort):
+            data = read(name)
+            report(name, data, reference, latest=True)
+            summary[name] = {mode: run["metrics"] for mode, run in data["runs"].items()}
+            if name.startswith("rank-"):
+                inquiries.check(data)
+                summary[cohort + "-inquiries"] = inquiries.metrics(data, "adaptive")
+    for prompt in ("v3", "v4"):
+        for mode in ("bm25", "adaptive"):
+            name = prompt + "-" + mode
+            data = read(name)
+            report(name, data, dataset("locked"), latest=True)
+            summary[name] = data["runs"]["hybrid"]["metrics"]
+    freeze = transfer_eval.verify_freeze()
+    labels = transfer_eval.load_labels()
+    inputs = transfer_eval.rows("cases.jsonl")
+    gold = transfer_eval.references(inputs, labels)
+    location = transfer_eval.DATA
+    raw = (location / "first-pass.json").read_bytes()
+    check(
+        sha256(raw).hexdigest() == (location / "first-pass.sha256").read_text().split()[0],
+        "transfer hash",
+    )
+    for name, data in (
+        ("first", json.loads(raw, object_pairs_hook=unique)),
+        ("retest", read("transfer-retest")),
+    ):
+        fields(
+            data,
+            freeze_sha256=freeze,
+            dataset="transfer",
+            policy="evidence-v2.2" if name == "first" else "evidence-v2.3",
+        )
+        summary[name] = {}
+        for mode in transfer_eval.MODES:
+            run = data["runs"][mode]
+            for row, case, key in zip(run["rows"], inputs, gold, strict=True):
+                label = labels[case["product"]]
+                top = row["top5"]
+                check(
+                    len(top) == len(set(top)) <= 5 and set(top) <= label.by_id.keys(),
+                    "transfer ranking",
+                )
+                targets = [ref["block_id"] for ref in key["evidence"]]
+                fields(
+                    row,
+                    case_id=case["case_id"],
+                    group=key["group"],
+                    reference_ranks=[top.index(t) + 1 if t in top else None for t in targets],
+                )
+                for bid, start, end, _ in row["citations"]:
+                    label.by_id[bid].slice(start, end)
+            fields(run, metrics=transfer_eval.metrics(run["rows"]))
+            summary[name][mode] = run["metrics"]
+    browser = read("latency")
+    fields(browser, failures=0, locked_sha256=dataset("locked")[0], prompt=PROTOCOLS["evidence-v2.3"])
+    for mode in ("rules", "hybrid"):
+        v = browser["variants"][mode]
+        warm = [r for r in v["rows"] if r["pass_index"]]
+        first = [r for r in v["rows"] if not r["pass_index"]]
+        check(
+            len(first) == 25
+            and len(warm) == 75
+            and len({(r["case_id"], r["pass_index"]) for r in v["rows"]}) == 100,
+            "browser sample",
+        )
+        check(all(not r["error"] and r["outcome"] == r["expected"] for r in v["rows"]), "browser error")
+        fields(
+            v,
+            first_use=latency.summarize(first),
+            steady_warm=latency.summarize(warm),
+            warm_promo=latency.summarize([r for r in warm if r["purpose"] == "PROMO"]),
+            warm_inquiry=latency.summarize([r for r in warm if r["purpose"] == "INQUIRY"]),
+        )
+        summary[mode] = v["warm_promo"]["client_ms"]
+    return summary
+
+
 if __name__ == "__main__":
-    print(json.dumps({"original": verify(), "evidence": verify_current()}, indent=2))
+    print(
+        json.dumps(
+            {"original": verify(), "evidence": verify_current(), "checkpoint4": verify_checkpoint4()},
+            indent=2,
+        )
+    )

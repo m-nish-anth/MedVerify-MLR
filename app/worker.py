@@ -7,7 +7,7 @@ from contextvars import copy_context
 from datetime import UTC, datetime
 from queue import Empty, Queue
 from threading import BoundedSemaphore, Lock, Thread
-from time import monotonic, sleep
+from time import perf_counter, sleep
 from typing import Any, TypedDict
 
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -199,7 +199,7 @@ def process(store, settings, tenant="demo", limit=16, run_id=None):
         job = store.lease(tenant=tenant, run_id=run_id)
         if not job:
             break
-        start = monotonic()
+        start = perf_counter()
         wait = (datetime.now(UTC) - datetime.fromisoformat(job["created_at"])).total_seconds()
         with span(
             "preflight",
@@ -211,8 +211,8 @@ def process(store, settings, tenant="demo", limit=16, run_id=None):
         ) as tags:
             result = bounded(job)
             result["queue_ms"] = round(max(0, wait * 1000), 2)
-            result["server_ms"] = round((monotonic() - start) * 1000, 2)
-            before = monotonic()
+            result["server_ms"] = round((perf_counter() - start) * 1000, 2)
+            before = perf_counter()
             with span("db.commit"):
                 saved = store.finish(job, result)
             usage = result.get("usage", {})
@@ -226,7 +226,7 @@ def process(store, settings, tenant="demo", limit=16, run_id=None):
         log.info(
             "run=%s commit_ms=%.2f outcome=%s",
             job["run_id"],
-            (monotonic() - before) * 1000,
+            (perf_counter() - before) * 1000,
             result["disposition"],
         )
         count += 1

@@ -40,6 +40,6 @@ def test_only_explicit_inquiry_uses_section_body_ranker(monkeypatch):
     query = "Indications and usage Where is vasospastic angina mentioned?"
     hits = search(label, query, "adaptive", inquiry=True)
     assert "vasospastic" in hits[0].block.text
-    assert all(h.path == "indications+body" for h in hits)
+    assert all(h.path == "section+fields" for h in hits)
     assert search(label, query, "adaptive")[0].path == "section+bm25"
     assert search(label, query, "bm25", inquiry=True) == search(label, query, "bm25")

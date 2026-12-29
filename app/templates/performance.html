@@ -1,43 +1,51 @@
 {% macro fraction(pair) %}{{ pair[0] }}/{{ pair[1] }}{% endmacro %}
 {% macro percent(value) %}{{ '%g'|format((value*100)|round(1)) }}%{% endmacro %}
-{% set data=report[cohort] %}{% set top=data.rows.adaptive %}{% set live=operations %}
+{% set data=report.current[cohort] %}{% set top=data.rows.adaptive %}{% set live=operations %}
 {% set names={'adaptive':'Adaptive','bm25':'BM25','rrf':'Rank fusion','dense':'Dense cosine'} %}
 <div class="heading between">
-<div><div class="kicker">{{icon('activity',15)}} {{data.date}} <i></i> Developer evaluation</div><h1>Evidence performance</h1></div>
+<div><div class="kicker">{{icon('activity',15)}} {{data.date}} <i></i> Checkpoint 4 · Developer retest</div><h1>Evidence performance</h1></div>
 <div class="cohorts" aria-label="Evaluation dataset">
-{% for k,title in [('locked','50 regressions'),('challenge','20 new cases')] %}<a href="/?view=performance&cohort={{k}}" {% if k==cohort %}aria-current="page"{% endif %}>{{title}}</a>{% endfor %}
+{% for k,title in [('locked','50 regressions'),('challenge','20 challenges')] %}<a href="/?view=performance&cohort={{k}}" {% if k==cohort %}aria-current="page"{% endif %}>{{title}}</a>{% endfor %}
 </div></div>
 <div class="statgrid">
 {% for title,value,note in [('Evidence Recall@5',percent(top.recall_at_5),'Adaptive retrieval'),('Required citations',fraction(top.supported),'Supported cases'),('Correct holds or referrals',fraction(top.caught),'Exact reason required'),('Unsafe passes',fraction(top.unsafe_ready),'Lower is better')] %}
 <article><span>{{title}}</span><strong>{{value}}</strong><span>{{note}}</span></article>{% endfor %}
 </div>
 <article class="measure">
-<div class="panelHead between"><h2>{{icon('layers')}}Retrieval comparison</h2><span class="blockno">First pass · {{data.sha[:8]}}</span></div>
+<div class="panelHead between"><h2>{{icon('layers')}}Retrieval comparison</h2><span class="blockno">Seen cases · {{data.sha[:8]}}</span></div>
 <div class="tableScroll"><table><thead><tr><th>Method</th><th>Recall@5</th><th>ID precision</th><th>Routed</th><th>Required citations</th><th>Unsafe</th><th>Graph p95</th></tr></thead>
 <tbody>{% for key,r in data.rows.items() %}<tr class="{{'best' if key=='adaptive'}}"><td>{{names[key]}}</td>
 <td><div class="meter"><span><i style="width:{{percent(r.recall_at_5)}}"></i></span>{{percent(r.recall_at_5)}}</div></td>
 <td>{{'%.3f'|format(r.id_precision)}}</td><td>{{fraction(r.supported_ready)}}</td><td>{{fraction(r.supported)}}</td><td>{{fraction(r.unsafe_ready)}}</td><td>{{'%.1f'|format(r.p95)}} ms</td></tr>{% endfor %}
 <tr class="baseline"><td>Hold everything</td><td>—</td><td>—</td><td>{{fraction(data.control.supported_ready)}}</td><td>{{fraction(data.control.supported_ready)}}</td><td>{{fraction(data.control.unsafe_ready)}}</td><td>—</td></tr>
 </tbody></table></div>
-<section class="explain"><p>{% if cohort=='challenge' %}All 8 supported cases reached review. Three cited a different section from the one specified by the reference. After adding corroborating passages, the same cases scored <b>{{fraction(report.retest.supported)}}</b> on retest. This set has now been seen.{% else %}All 20 supported cases reached review with both BM25 and adaptive retrieval. Adaptive retrieval supplied the required evidence on four additional cases. A generic hold would block all 20 supported cases.{% endif %}</p>
+<section class="explain">
+<p><b>Inquiry references</b> · {{fraction([data.inquiry.inquiries - data.inquiry.misses|length, data.inquiry.inquiries])}} complete at five · MRR@5 {{'%.3f'|format(data.inquiry.evidence_mrr_at_5)}}. All inquiries go to staff.</p>
+<p>{% if cohort=='challenge' %}On first use, <b>{{fraction(report.challenge.rows.adaptive.supported)}}</b> supported drafts had the requested citations. Three used another section. Adding corroborating passages raised the seen retest to <b>{{fraction(top.supported)}}</b>.{% else %}Before section ranking, adaptive retrieval found {{percent(report.locked.rows.adaptive.recall_at_5)}} of required evidence. Today's retest uses the same developer examples.{% endif %}</p>
 <details><summary>{{icon('search',15)}}Inspect missed evidence {{icon('chevron-down',15)}}</summary>
 {% for k in ['adaptive','bm25','rrf','dense'] %}<p><b>{{names[k]}}</b> · {{data.rows[k].missing|join(', ') or 'None'}}</p>{% endfor %}
 <p>Recall averages the share of required evidence groups in the first five results per case. ID precision counts the relevant block IDs among retrieved IDs. Routing and exact evidence coverage are scored separately. Reference cases are synthetic and have no independent clinical review.</p></details></section>
 </article>
-{% if cohort=='locked' %}
+{% set first=report.transfer.first %}{% set again=report.transfer.retest %}
 <article class="measure">
-<div class="panelHead between"><h2>{{icon('git-branch')}}Decision methods</h2><span class="muted">Local Qwen 1.5B · adaptive retrieval</span></div>
+<div class="panelHead between"><h2>{{icon('search',16)}}Three additional labels</h2><span class="blockno">24 developer cases · Separate study</span></div>
+<div class="tableScroll"><table><thead><tr><th>Evaluation</th><th>Recall@5</th><th>Required citations</th><th>Exact hold reason</th><th>Inquiry recall</th><th>Unsafe</th></tr></thead>
+<tbody>{% for label,r in [('First use',first),('Seen retest',again)] %}<tr><td>{{label}}</td><td>{{percent(r.recall_at_5)}}</td><td>{{fraction(r.supported_strict)}}</td><td>{{fraction(r.distortion_reason_catches)}}</td><td>{{percent(r.inquiry_recall_at_5)}}</td><td>{{fraction(r.unsafe_ready)}}</td></tr>{% endfor %}</tbody></table></div>
+<section class="explain"><p>We froze the inputs before scoring. The first run missed three package layouts and one tablet marking. Those examples informed the fix. The retest measures regression performance.</p></section>
+</article>
+<article class="measure">
+<div class="panelHead between"><h2>{{icon('git-branch')}}Decision methods</h2><span class="muted">Local Qwen 1.5B · v4 · adaptive retrieval</span></div>
 <div class="tableScroll"><table><thead><tr><th>Method</th><th>Exact spans</th><th>Required citations</th><th>Correct catches</th><th>Unsafe</th><th>Repairs</th><th>p95</th></tr></thead><tbody>
-{% for key,label in [('rule','Rules'),('llm','Model alone'),('hybrid','Rules + model')] %}{% set v=report.ablations.adaptive[key] %}<tr><td>{{label}}</td><td>{{fraction(v.metrics.extracted)}}</td><td>{{fraction(v.metrics.supported)}}</td><td>{{fraction(v.metrics.caught)}}</td><td class="{{'danger' if v.metrics.unsafe_ready[0]}}">{{fraction(v.metrics.unsafe_ready)}}</td><td>{{v.usage.repairs}}</td><td>{{'%.1f'|format(v.timing.p95_ms)}} ms</td></tr>{% endfor %}
+{% for key,label in [('rule','Rules'),('llm','Model alone'),('hybrid','Rules + model')] %}{% set v=data.model[key] %}<tr><td>{{label}}</td><td>{{fraction(v.metrics.extracted)}}</td><td>{{fraction(v.metrics.supported)}}</td><td>{{fraction(v.metrics.caught)}}</td><td class="{{'danger' if v.metrics.unsafe_ready[0]}}">{{fraction(v.metrics.unsafe_ready)}}</td><td>{{v.usage.repairs}}</td><td>{{'%.1f'|format(v.timing.p95_ms)}} ms</td></tr>{% endfor %}
 </tbody></table></div>
-<section class="explain"><p>The model alone accepted all 20 distorted drafts. Only the research harness runs this variant. The application always verifies claims against the source.</p>
-<details><summary>{{icon('braces')}}Generated summaries and judge scores {{icon('chevron-down')}}</summary>
+<section class="explain"><p>The model alone accepted {{data.model.llm.metrics.unsafe_ready[0]}} distorted drafts. Only the research harness runs this variant. The application always verifies claims against the source.</p>
+<details><summary>{{icon('braces')}}Historical summary study · checkpoint 2 {{icon('chevron-down')}}</summary>
 {% for k,v in report.judge.items() %}<p><b>{{names[k]}}</b> · Faithfulness {{'%.3f'|format(v.Faithfulness.mean)}} (n={{v.Faithfulness.n}}) · Context precision {{'%.3f'|format(v.ContextPrecision.mean)}} (n={{v.ContextPrecision.n}})</p>{% endfor %}
 <p>Ragas used a separate local 3B judge on 15 nonclinical packaging and appearance tasks. These exploratory judgments do not affect the evidence decision.</p></details>
-</section></article>{% endif %}
-<article class="measure"><div class="panelHead between"><h2>{{icon('clock-3')}}Click to finding</h2><span class="muted">Captured in Chromium · A20</span></div>
+</section></article>
+<article class="measure"><div class="panelHead between"><h2>{{icon('clock-3')}}Click to finding</h2><span class="muted">Chromium · 20 promotional drafts × 3 warm passes</span></div>
 <div class="tableScroll"><table><thead><tr><th>Configuration</th><th>Checks</th><th>Queue p95</th><th>Worker p95</th><th>Browser p50</th><th>Browser p95</th></tr></thead><tbody>
-{% for k,v in report.latency.items() %}<tr><td>{{'Local model' if k=='journey-model' else 'Offline rules'}}</td><td>{{v.attempts}}</td><td>{{v.queue_ms.p95}} ms</td><td>{{v.server_ms.p95}} ms</td><td>{{v.client_ms.p50}} ms</td><td>{{v.client_ms.p95}} ms</td></tr>{% endfor %}
+{% for k,v in report.latency.items() %}<tr><td>{{'Local model' if k=='hybrid' else 'Offline rules'}}</td><td>{{v.attempts}}</td><td>{{v.queue_ms.p95}} ms</td><td>{{v.server_ms.p95}} ms</td><td>{{v.client_ms.p50}} ms</td><td>{{v.client_ms.p95}} ms</td></tr>{% endfor %}
 </tbody></table></div></article>
 <article class="measure">
 <div class="panelHead between"><h2>{{icon('activity')}}Your workspace</h2><a href="/?view=performance&cohort={{cohort}}">{{icon('refresh-cw',14)}}Refresh counts</a></div>

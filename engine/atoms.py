@@ -72,7 +72,30 @@ _BOUNDARY = re.compile(
 
 
 def packaging_question(text: str) -> bool:
-    return bool(re.search(r"\b(packag\w*|bottles?|NDC|how supplied)\b", text, re.I))
+    return bool(re.search(r"\b(packag\w*|bottles?|NDC|how supplied|storage|handling)\b", text, re.I))
+
+
+# Section hints retrieve source context for staff. No inquiry can result in a ready claim.
+INQUIRY_SECTIONS = (
+    (r"boxed warning", "34066-1"),
+    (r"contraindicat\w*", "34070-3"),
+    (r"(?:drug )?interactions?", "34073-7"),
+    (r"warnings?|precautions?", "43685-7"),
+    (r"dosage forms?|tablet strengths?", "43678-2"),
+    (r"dosage|administration|dosing", "34068-7"),
+    (r"clinical studies|clinical trials?", "34092-7"),
+    (r"specific populations?", "43684-0"),
+    (r"patient counseling", "34076-0"),
+)
+
+
+def inquiry_section(text: str) -> str:
+    if packaging_question(text):
+        return "34069-5"
+    for pattern, code in INQUIRY_SECTIONS:
+        if re.search(rf"\b(?:{pattern})\b", text, re.I):
+            return code
+    return "34067-9"
 
 
 def screen(text: str) -> str:
@@ -110,7 +133,7 @@ class Atom(BaseModel):
 
 def _parse(text: str, product: str, inquiry: bool) -> dict:
     if inquiry:
-        section = "34069-5" if packaging_question(text) else "34067-9"
+        section = inquiry_section(text)
         return {"subject": product, "relation": "inquiry", "section": section}
     if m := _PACK.fullmatch(text):
         return {

@@ -2,15 +2,15 @@ name: Verify MedVerify
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+env:
+  MODEL_MODE: fixture
+  SEARCH_BACKEND: fixture
+  ALLOW_NETWORK: "false"
+  COMPOSE_PROJECT_NAME: medverify-ci
 jobs:
-  checks:
+  lint-offline-evidence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    env:
-      MODEL_MODE: fixture
-      SEARCH_BACKEND: fixture
-      ALLOW_NETWORK: "false"
-      COMPOSE_PROJECT_NAME: medverify-ci
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -21,11 +21,37 @@ jobs:
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run mypy app review sources engine tools evals
       - name: Run offline checks including Chromium and stdio MCP
-        run: uv run --offline pytest -q --disable-socket --allow-unix-socket --allow-hosts=127.0.0.1,::1,localhost -m 'not postgres and not dense'
+        run: uv run --offline pytest -q --cov=app --cov=review --cov=engine --cov=sources --cov=tools --cov-branch --cov-report=json:coverage.json --disable-socket --allow-unix-socket --allow-hosts=127.0.0.1,::1,localhost -m 'not postgres and not dense'
       - run: uv run --offline python -m evals.verify_evidence > evidence.json
       - run: uv run python -m app.cli seed && uv run python -m app.cli preflight
       - run: uv run python -m app.cli evaluate --set locked --modes bm25,adaptive --output report.json
       - run: uv run python -m evals.gate report.json
+      - name: Guard branch coverage separately
+        run: |
+          uv run python -c "import json; t=json.load(open('coverage.json'))['totals']; assert t['covered_branches']/t['num_branches'] >= 0.67, t"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: developer-evaluation
+          path: |
+            report.json
+            evidence.json
+            coverage.json
+          if-no-files-found: error
+  full-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.14"
+      - run: uv lock --check && uv sync --frozen && echo "UV_FROZEN=true" >> "$GITHUB_ENV"
+      - name: Verify pinned MiniLM and run dense comparisons
+        run: |
+          uv run python -m engine.search cache
+          uv run --offline pytest -q -m dense
+          SEARCH_BACKEND=onnx uv run --offline python -m evals.transfer_eval --output retest.json
+          uv run python -c "import json; load=lambda p:json.load(open(p))['runs']; assert load('retest.json') == load('docs/check4/transfer-retest.json')"
       - run: docker compose config --quiet && docker compose up -d --wait --wait-timeout 120 db
       - name: Exercise PostgreSQL migration and role
         env:
@@ -39,16 +65,25 @@ jobs:
           uv run python -m app.cli seed
           uv run python -m app.cli preflight
           uv run pytest -q -m 'postgres and not dense'
+      - if: always()
+        run: docker compose down -v
+  docker-trivy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
       - name: Build the image and rehearse a failed deployment with retained history
         run: |
           set -o pipefail
           docker compose build migrate
           sh deploy/rehearse.sh rehearsal 2>&1 | tee rollback.log
+          sh deploy/restore.sh rehearsal 2>&1 | tee restore.log
       - name: Scan the built image and block fixable high or critical findings
         run: |
           curl --proto '=https' --tlsv1.2 --retry 3 -fsSL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o "$RUNNER_TEMP/trivy.tgz"
           echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tgz" | sha256sum --check -
           tar xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP" trivy
+          "$RUNNER_TEMP/trivy" fs --disable-telemetry --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json -o lockfile.json uv.lock
           "$RUNNER_TEMP/trivy" image --disable-telemetry --image-src docker --scanners vuln --severity HIGH,CRITICAL --format json -o scan.json medverify:local
           python - <<'PY'
           import json, sys
@@ -64,11 +99,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: developer-evaluation
+          name: container-checks
           path: |
-            report.json
-            evidence.json
-            rehearsal/
+            rehearsal/*.json
+            rehearsal/*.txt
+            restore.log
+            lockfile.json
             rollback.log
             scan.json
           if-no-files-found: error

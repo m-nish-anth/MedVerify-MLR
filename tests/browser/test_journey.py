@@ -118,7 +118,12 @@ def test_author_to_audit(base, tmp_path):
         page.get_by_text("Save decision").click()
         expect(page.locator(".reviewStatus")).to_contain_text("Checked")
         checked_url = page.url
-        page.locator("#role").select_option("curator")
+        # Wait for the decision reload and its deferred role-change handler.
+        page.wait_for_load_state("load")
+        with page.expect_response("**/v1/session/role") as changed:
+            page.locator("#role").select_option("curator")
+        assert changed.value.ok
+        page.wait_for_url("**/?view=library")
         page.locator("summary").filter(has_text="NORVASC").click()
         page.locator(".refresh:visible input[name=reason]").fill("Simulated label update for training")
         capture(
@@ -141,7 +146,10 @@ def test_author_to_audit(base, tmp_path):
         page.get_by_role("link", name="Performance").click()
         expect(page.get_by_text("Evidence performance")).to_be_visible()
         capture("performance")
-        page.get_by_text("20 new cases").click()
+        expect(page.get_by_text("Three additional labels")).to_be_visible()
+        expect(page.locator(".statgrid")).to_contain_text("100%")
+        page.get_by_text("20 challenges").click()
+        expect(page.locator(".statgrid")).to_contain_text("8/8")
         expect(page.get_by_text("5/8").first).to_be_visible()
         page.set_viewport_size({"width": 390, "height": 844})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
