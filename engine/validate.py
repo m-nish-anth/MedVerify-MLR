@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
-from engine.atoms import Atom
+from engine.atoms import Atom, package_match
 from engine.bindings import imprint_column, packages
 from sources.parse_spl import PACKAGING, Block, Label, Pack, Span, digest
 
@@ -103,7 +103,11 @@ def _package(a: Atom, label: Label, blocks: list[Block]) -> Decision:
         same_prefix = p.ndc.rsplit("-", 1)[0]
         neighbor = min(neighbors, key=lambda n: (n.ndc.rsplit("-", 1)[0] != same_prefix, n.ndc))
         proof += _proof(neighbor, "neighbor")
-    corrected = re.sub(r"[0-9]+(?=(?:\s+tablets)?\.?$)", str(p.count), a.text, flags=re.I)
+    match = package_match(a.text)
+    if not match or match["ndc"] != a.subject or int(match["count"]) != a.value:
+        return Decision("VALUE_BINDING_MISMATCH", proof, "contradicted")
+    start, end = match.span("count")
+    corrected = a.text[:start] + str(p.count) + a.text[end:]
     return Decision("VALUE_BINDING_MISMATCH", proof, "contradicted", corrected)
 
 

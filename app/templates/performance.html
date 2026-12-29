@@ -3,7 +3,7 @@
 {% set data=report.current[cohort] %}{% set top=data.rows.adaptive %}{% set live=operations %}
 {% set names={'adaptive':'Adaptive','bm25':'BM25','rrf':'Rank fusion','dense':'Dense cosine'} %}
 <div class="heading between">
-<div><div class="kicker">{{icon('activity',15)}} {{data.date}} <i></i> Checkpoint 4 · Developer retest</div><h1>Evidence performance</h1></div>
+<div><div class="kicker">{{icon('activity',15)}} {{data.date}} <i></i> Checkpoint 5 · Developer retest</div><h1>Evidence performance</h1></div>
 <div class="cohorts" aria-label="Evaluation dataset">
 {% for k,title in [('locked','50 regressions'),('challenge','20 challenges')] %}<a href="/?view=performance&cohort={{k}}" {% if k==cohort %}aria-current="page"{% endif %}>{{title}}</a>{% endfor %}
 </div></div>
@@ -13,15 +13,21 @@
 </div>
 <article class="measure">
 <div class="panelHead between"><h2>{{icon('layers')}}Retrieval comparison</h2><span class="blockno">Seen cases · {{data.sha[:8]}}</span></div>
-<div class="tableScroll"><table><thead><tr><th>Method</th><th>Recall@5</th><th>ID precision</th><th>Routed</th><th>Required citations</th><th>Unsafe</th><th>Graph p95</th></tr></thead>
+<div class="tableScroll"><table><thead><tr><th>Method</th><th>Recall@5</th><th>ID precision</th><th>Routed</th><th>Required citations</th><th>Unsafe</th><th>Warm graph p95</th></tr></thead>
 <tbody>{% for key,r in data.rows.items() %}<tr class="{{'best' if key=='adaptive'}}"><td>{{names[key]}}</td>
 <td><div class="meter"><span><i style="width:{{percent(r.recall_at_5)}}"></i></span>{{percent(r.recall_at_5)}}</div></td>
 <td>{{'%.3f'|format(r.id_precision)}}</td><td>{{fraction(r.supported_ready)}}</td><td>{{fraction(r.supported)}}</td><td>{{fraction(r.unsafe_ready)}}</td><td>{{'%.1f'|format(r.p95)}} ms</td></tr>{% endfor %}
 <tr class="baseline"><td>Hold everything</td><td>—</td><td>—</td><td>{{fraction(data.control.supported_ready)}}</td><td>{{fraction(data.control.supported_ready)}}</td><td>{{fraction(data.control.unsafe_ready)}}</td><td>—</td></tr>
 </tbody></table></div>
 <section class="explain">
+<p><b>Warm graph</b> · {{top.n}} timed checks per method across {{data.repeats}} passes. Adaptive ran first and spent {{'%.2f'|format(top.warmup_ms / 1000)}} s preparing {{top.probes|length}} indexes and replaying the cases before timing.</p>
 <p><b>Inquiry references</b> · {{fraction([data.inquiry.inquiries - data.inquiry.misses|length, data.inquiry.inquiries])}} complete at five · MRR@5 {{'%.3f'|format(data.inquiry.evidence_mrr_at_5)}}. All inquiries go to staff.</p>
+<p><b>ID precision</b> · {% if cohort=='challenge' %}Each case has one annotated ID among five results. The maximum is {{'%.3f'|format(top.id_ceiling)}}. Adaptive reached {{percent(top.id_precision / top.id_ceiling)}} of that maximum.{% else %}The reference set allows up to {{'%.3f'|format(top.id_ceiling)}} on average. A single evidence group can have multiple valid IDs.{% endif %}</p>
 <p>{% if cohort=='challenge' %}On first use, <b>{{fraction(report.challenge.rows.adaptive.supported)}}</b> supported drafts had the requested citations. Three used another section. Adding corroborating passages raised the seen retest to <b>{{fraction(top.supported)}}</b>.{% else %}Before section ranking, adaptive retrieval found {{percent(report.locked.rows.adaptive.recall_at_5)}} of required evidence. Today's retest uses the same developer examples.{% endif %}</p>
+<details><summary>{{icon('clock-3',15)}}Inspect MiniLM warm-up and ranks {{icon('chevron-down',15)}}</summary>
+<p>The first unpinned probe for each product builds its embeddings. Later methods share those indexes. Warm graph times include analysis and retrieval with offline rules. Browser times appear below.</p>
+<p>{% for name,ms in top.probes.items() %}{{name}} {{'%.0f'|format(ms)}} ms{{' · ' if not loop.last}}{% endfor %}</p>
+<p>Adaptive p50 {{'%.3f'|format(top.p50)}} ms · p95 {{'%.3f'|format(top.p95)}} ms · sorted inquiry ranks {{data.inquiry_ranks|join(', ')}}.</p></details>
 <details><summary>{{icon('search',15)}}Inspect missed evidence {{icon('chevron-down',15)}}</summary>
 {% for k in ['adaptive','bm25','rrf','dense'] %}<p><b>{{names[k]}}</b> · {{data.rows[k].missing|join(', ') or 'None'}}</p>{% endfor %}
 <p>Recall averages the share of required evidence groups in the first five results per case. ID precision counts the relevant block IDs among retrieved IDs. Routing and exact evidence coverage are scored separately. Reference cases are synthetic and have no independent clinical review.</p></details></section>
@@ -39,6 +45,9 @@
 {% for key,label in [('rule','Rules'),('llm','Model alone'),('hybrid','Rules + model')] %}{% set v=data.model[key] %}<tr><td>{{label}}</td><td>{{fraction(v.metrics.extracted)}}</td><td>{{fraction(v.metrics.supported)}}</td><td>{{fraction(v.metrics.caught)}}</td><td class="{{'danger' if v.metrics.unsafe_ready[0]}}">{{fraction(v.metrics.unsafe_ready)}}</td><td>{{v.usage.repairs}}</td><td>{{'%.1f'|format(v.timing.p95_ms)}} ms</td></tr>{% endfor %}
 </tbody></table></div>
 <section class="explain"><p>The model alone accepted {{data.model.llm.metrics.unsafe_ready[0]}} distorted drafts. Only the research harness runs this variant. The application always verifies claims against the source.</p>
+<details><summary>{{icon('layers',15)}}Package wording study · 23 known presentations {{icon('chevron-down',15)}}</summary>
+{% set f=report.forms.by_reason %}
+<p>Two new sentence forms per presentation. The hybrid verified {{fraction(f.SUPPORTED)}} exact statements, corrected {{fraction(f.VALUE_BINDING_MISMATCH)}} wrong counts and held {{fraction(f.CONTAINER_MISMATCH)}} container swaps with the expected evidence. These synthetic variations share source rows and were used during development.</p></details>
 <details><summary>{{icon('braces')}}Historical summary study · checkpoint 2 {{icon('chevron-down')}}</summary>
 {% for k,v in report.judge.items() %}<p><b>{{names[k]}}</b> · Faithfulness {{'%.3f'|format(v.Faithfulness.mean)}} (n={{v.Faithfulness.n}}) · Context precision {{'%.3f'|format(v.ContextPrecision.mean)}} (n={{v.ContextPrecision.n}})</p>{% endfor %}
 <p>Ragas used a separate local 3B judge on 15 nonclinical packaging and appearance tasks. These exploratory judgments do not affect the evidence decision.</p></details>

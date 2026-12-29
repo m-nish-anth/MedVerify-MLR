@@ -6,7 +6,7 @@ from statistics import mean
 
 from app.insights import FILE
 from evals.inquiries import metrics
-from evals.verify_evidence import dataset, verify_checkpoint4
+from evals.verify_evidence import dataset, verify_checkpoint4, verify_checkpoint5
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
@@ -17,12 +17,14 @@ def load(name):
 
 def build():
     current = verify_checkpoint4()
+    cp5 = verify_checkpoint5()
     out: dict = {
         "ablations": {},
         "judge": {},
         "latency": {},
         "current": {},
-        "transfer": {name: current[name]["adaptive"] for name in ("first", "retest")},
+        "transfer": {"first": current["first"]["adaptive"], "retest": cp5["transfer"]},
+        "forms": cp5["forms-hybrid"],
     }
     for set_id in ("locked", "challenge"):
         data = load(set_id + "-v2")
@@ -40,8 +42,8 @@ def build():
             }
         board["control"] = data["always_hold"]
         out[set_id] = board
-        latest = load("check4/rank-" + set_id)
-        live_model = load("check4/ablation-" + set_id)
+        latest = load("check5/rank-" + set_id)
+        live_model = load("check5/ablation-" + set_id)
         gold = dataset(set_id)[2]
         cohort: dict = {
             "date": latest["utc"][:10],
@@ -49,6 +51,14 @@ def build():
             "control": latest["always_hold"],
             "rows": {},
             "inquiry": metrics(latest, "adaptive"),
+            "repeats": latest["repeats"],
+            "inquiry_ranks": sorted(
+                rank
+                for row in latest["runs"]["adaptive"]["rows"]
+                if row["group"] == "O"
+                for rank in row["group_ranks"]
+                if rank
+            ),
             "model": {
                 m: {k: r[k] for k in ("metrics", "timing", "usage")}
                 for m, r in live_model["runs"].items()
@@ -57,14 +67,23 @@ def build():
         for mode in ("adaptive", "bm25", "rrf", "dense"):
             run = latest["runs"][mode]
             precisions = []
+            ceilings = []
             for row in run["rows"]:
                 if row["top5"]:
                     relevant = set().union(*gold[row["case_id"]])
                     precisions.append(len(relevant.intersection(row["top5"])) / len(row["top5"]))
+                    ceilings.append(min(1, len(relevant) / len(row["top5"])))
+            timing = run["timing"]
+            warmup = timing["warmup"]
             cohort["rows"][mode] = {
                 **run["metrics"],
                 "p95": run["timing"]["p95_ms"],
                 "id_precision": round(mean(precisions), 5),
+                "id_ceiling": round(mean(ceilings), 5),
+                "n": timing["n"],
+                "p50": timing["p50_ms"],
+                "warmup_ms": warmup["elapsed_ms"],
+                "probes": {p["product"]: p["elapsed_ms"] for p in warmup["probes"]},
                 "missing": [r["case_id"] for r in run["rows"] if r["hits"] != r["required"]],
             }
         out["current"][set_id] = cohort
@@ -87,7 +106,7 @@ def build():
         out["ablations"][mode] = {
             k: {j: run[j] for j in ("metrics", "timing", "usage")} for k, run in data["runs"].items()
         }
-    for name, variant in load("check4/latency")["variants"].items():
+    for name, variant in load("check5/latency")["variants"].items():
         data = variant["warm_promo"]
         out["latency"][name] = {
             k: data[k] for k in ("attempts", "client_ms", "server_ms", "queue_ms", "failures")

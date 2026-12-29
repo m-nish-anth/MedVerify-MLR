@@ -1,6 +1,7 @@
 """A detached export must be replayable off the machine and fail closed on drift."""
 
 import json
+import shutil
 import sys
 from hashlib import sha256
 
@@ -56,6 +57,12 @@ def test_offline_bundle_independent_verification(invoke, tmp_path, monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "not-a-database")
     check = ("verify-audit", "--check-bundle", proof)
     assert invoke(*check, "--compare", head) == live
+    copy = shutil.copytree(proof, tmp_path / "modified")
+    audit = copy / "audit.json"
+    payload = bytearray(audit.read_bytes())
+    payload[payload.index(b"A20") + 2] ^= 1
+    audit.write_bytes(payload)
+    assert not invoke("verify-audit", "--check-bundle", copy, fail=True)["verified"]
     for name in ("manifest.sha256", "audit.csv", "audit.json"):
         file = proof / name
         original = file.read_bytes()

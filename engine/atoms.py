@@ -12,6 +12,7 @@ MAX_ATOMS = 10
 MAX_TEXT = 4000
 MAX_SLICE = 500
 
+_HIDDEN = re.compile(r"[\u200b-\u200f\u2060\ufeff\U000e0000-\U000e007f]")
 _PERSONAL = re.compile(
     r"@\w|(?:\b(?:ssn|mrn|dob|medical record|patient (?:id|name|number|#)|"
     r"date of birth|home address|phone|telephone|real patient|my name is)\b)"
@@ -39,6 +40,16 @@ _PACK = re.compile(
     r"(?:as|in)\s+|comes in\s+|has\s+)?(?:an?\s+)?"
     r"(?P<container>bottles?|unit[ -]dose packages?)\s+"
     r"(?:of|with|containing|contains?)\s+(?P<count>[1-9][0-9]{0,5})(?:\s+tablets)?\.?",
+    re.I | re.ASCII,
+)
+_COUNT_FIRST = re.compile(
+    rf"NDC\s+(?P<ndc>{NDC})\s*[:,]\s*(?P<count>[1-9][0-9]{{0,5}})\s+tablets\s+per\s+"
+    r"(?P<container>bottle|unit[ -]dose package)\.?",
+    re.I | re.ASCII,
+)
+_CONTAINER_FIRST = re.compile(
+    rf"Each\s+(?P<container>bottle|unit[ -]dose package)\s+of\s+NDC\s+(?P<ndc>{NDC})"
+    r"\s+contains\s+(?P<count>[1-9][0-9]{0,5})\s+tablets\.?",
     re.I | re.ASCII,
 )
 _DESCRIPTION = re.compile(
@@ -100,14 +111,20 @@ def inquiry_section(text: str) -> str:
 
 def screen(text: str) -> str:
     """Triage hints for a synthetic-only sandbox. Never a de-identification guarantee."""
-    probe = " ".join(unicodedata.normalize("NFKC", text).split())
-    # Strip only explicitly signposted NDCs. Phone-like numbers are refused.
-    probe = re.sub(rf"\bNDC\s*{NDC}\b", "package code", probe, flags=re.I)
-    if _PERSONAL.search(probe):
-        return "REJECT"
-    if _SENSITIVE.search(probe):
-        return "RESTRICTED"
-    return "OK"
+    # Hidden characters can interrupt a word or replace a space. Preserve the exact
+    # draft for assertion parsing, including unsupported fragments and their offsets.
+    folded = unicodedata.normalize("NFKC", text)
+    probes = [_HIDDEN.sub("", folded), _HIDDEN.sub(" ", folded)] if _HIDDEN.search(folded) else [folded]
+    status = "OK"
+    for candidate in probes:
+        probe = " ".join(candidate.split())
+        # Strip only explicitly signposted NDCs. Phone-like numbers are refused.
+        probe = re.sub(rf"\bNDC\s*{NDC}\b", "package code", probe, flags=re.I)
+        if _PERSONAL.search(probe):
+            return "REJECT"
+        if _SENSITIVE.search(probe):
+            status = "RESTRICTED"
+    return status
 
 
 class Atom(BaseModel):
@@ -131,11 +148,16 @@ class Atom(BaseModel):
     comparators: tuple[str, ...] = ()
 
 
+def package_match(text: str) -> re.Match[str] | None:
+    """Use the same full claim and count span for interpretation and suggested edits."""
+    return _PACK.fullmatch(text) or _COUNT_FIRST.fullmatch(text) or _CONTAINER_FIRST.fullmatch(text)
+
+
 def _parse(text: str, product: str, inquiry: bool) -> dict:
     if inquiry:
         section = inquiry_section(text)
         return {"subject": product, "relation": "inquiry", "section": section}
-    if m := _PACK.fullmatch(text):
+    if m := package_match(text):
         return {
             "subject": m["ndc"],
             "relation": "package_count",

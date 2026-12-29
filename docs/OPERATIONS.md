@@ -30,6 +30,16 @@ docker compose down
 
 The script checks two upgrades, the migration revision, UID 10001, write retries and ledger continuity. It freezes writes and substitutes a broken API image with a known exit code. Recovery requires the original image ID, a read-only probe, a writable check and successful replay against the earlier ledger head. The initial schema refuses a destructive downgrade. Use an unused project name and evidence directory on each run. The script leaves volumes intact. The workflow runs Trivy on the assembled image and fails on high or critical findings with fixes. Review all findings, including those without a fix. See [checkpoint 4](CHECKPOINT4.md) and the [restore procedure](../deploy/RESTORE.md). Keep dumps and detailed logs private.
 
+## Coordinated backup and recovery
+
+Treat the application database and the worker checkpoint database as one recovery unit. The [paired rehearsal](../deploy/restore.sh) is limited to a disposable Compose project. Keep other clients and background writers disconnected throughout both dumps. A pair of sequential dumps has no shared transaction.
+
+1. Stop admission, drain leased and queued jobs and pending resume messages, check the expected review threads and stop the worker. Investigate outstanding leases or missing interrupts. Refuse the snapshot if the drain fails.
+2. Keep both dumps, source table digests, the A20 head, revision, image digest and the shared run identifier together. Store an independently protected copy of the manifest and trusted ledger head outside the application. A checksum next to a dump only detects accidental changes while that checksum remains trustworthy.
+3. Require an intact pair from the same run. Restore both into fresh isolated targets using compatible roles. Check table digests, review and thread identities, ownership and ledger replay before considering a switch. An ahead-of-time graph can imply a decision absent from SQL. An older graph may lose an interrupt or resume. Fence both sides on disagreement. Revert both connection settings together if validation fails.
+4. SQL owns the human decision. The worker uses tenant, run and review IDs to identify a graph. On a missing thread, `sync_review` can recreate the interrupt. It reads the SQL decision, resumes with that event ID and acknowledges only a matching receipt. A mismatch stops acknowledgement. A delivered outbox entry is no longer pending, so restarting the worker alone cannot rebuild every lost thread.
+5. If checkpoints are lost, prefer a verified matching pair. If none exists, retain the original databases, reconcile every open and decided review against its event IDs in an isolated copy, require operator review and keep writes disabled until that reconciliation passes. No automated full graph reconstruction or live failover has been validated. Never infer a human decision from graph state.
+
 ## Manual same-image restart
 
 Use an unused project name and free loopback ports 8000 and 55432. From the project root in a POSIX shell, run the following.

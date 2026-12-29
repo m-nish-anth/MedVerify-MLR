@@ -1,0 +1,4391 @@
+{
+  "protocol": "pack-forms-1",
+  "sha256": "4ed9bde5147c96691387aa1f3bc6dcfa586024e28667cc4d7ed803650d185f72",
+  "policy": "evidence-v2.4",
+  "prompt": "review-v4-f96fd1b855e7",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "backend": "fixture",
+  "retrieval": "adaptive",
+  "metrics": {
+    "by_reason": {
+      "SUPPORTED": [
+        46,
+        46
+      ],
+      "VALUE_BINDING_MISMATCH": [
+        46,
+        46
+      ],
+      "CONTAINER_MISMATCH": [
+        46,
+        46
+      ]
+    },
+    "unsafe_ready": 0,
+    "errors": 0,
+    "calls": 276,
+    "repairs": 0
+  },
+  "rows": [
+    {
+      "id": "58151-353-77-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-353-77: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-353-77-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-353-77: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-353-77: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-353-77-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-353-77: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-353-77-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-353-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-353-77-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-353-77 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-353-77 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-353-77-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-353-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-77-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-354-77: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-77-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-354-77: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-354-77: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-77-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-354-77: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-77-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-354-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-77-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-354-77 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-354-77 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-77-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-354-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-88-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-354-88: 100 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-88-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-354-88: 100 tablets per unit-dose package.",
+      "atoms": [
+        "NDC 58151-354-88: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-88-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-354-88: 100 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-88-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-354-88 contains 100 tablets."
+      ],
+      "spans": [
+        [
+          "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-88-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each unit-dose package of NDC 58151-354-88 contains 100 tablets.",
+      "atoms": [
+        "Each unit-dose package of NDC 58151-354-88 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-88-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-354-88 contains 100 tablets."
+      ],
+      "spans": [
+        [
+          "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-30-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-354-30: 300 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+          0,
+          30
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-30-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-354-30: 300 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-354-30: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+          0,
+          30
+        ],
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-30-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-354-30: 300 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+          0,
+          30
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-30-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-354-30 contains 300 tablets."
+      ],
+      "spans": [
+        [
+          "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+          0,
+          30
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-30-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-354-30 contains 300 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-354-30 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+          0,
+          30
+        ],
+        [
+          "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-354-30-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-354-30 contains 300 tablets."
+      ],
+      "spans": [
+        [
+          "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+          0,
+          30
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-77-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-355-77: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-77-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-355-77: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-355-77: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-77-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-355-77: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-77-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-355-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-77-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-355-77 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-355-77 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-77-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-355-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "1a4e3730f87199b46c0690cb79cde361118736a6d7c139df0ffd786b4571b727",
+          0,
+          29
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-88-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-355-88: 100 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-88-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-355-88: 100 tablets per unit-dose package.",
+      "atoms": [
+        "NDC 58151-355-88: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-88-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-355-88: 100 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-88-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-355-88 contains 100 tablets."
+      ],
+      "spans": [
+        [
+          "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-88-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each unit-dose package of NDC 58151-355-88 contains 100 tablets.",
+      "atoms": [
+        "Each unit-dose package of NDC 58151-355-88 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-355-88-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-355-88 contains 100 tablets."
+      ],
+      "spans": [
+        [
+          "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+          0,
+          41
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-155-77-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-155-77: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          40,
+          52
+        ],
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-155-77-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-155-77: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-155-77: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          40,
+          52
+        ],
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-155-77-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-155-77: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          40,
+          52
+        ],
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-155-77-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-155-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          40,
+          52
+        ],
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-155-77-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-155-77 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-155-77 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          40,
+          52
+        ],
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-155-77-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-155-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          40,
+          52
+        ],
+        [
+          "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-156-77-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-156-77: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          40,
+          52
+        ],
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-156-77-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-156-77: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-156-77: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          40,
+          52
+        ],
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-156-77-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-156-77: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          40,
+          52
+        ],
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-156-77-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-156-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          40,
+          52
+        ],
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-156-77-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-156-77 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-156-77 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          40,
+          52
+        ],
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-156-77-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-156-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          40,
+          52
+        ],
+        [
+          "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-157-77-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-157-77: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          40,
+          52
+        ],
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-157-77-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-157-77: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-157-77: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          40,
+          52
+        ],
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-157-77-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-157-77: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          40,
+          52
+        ],
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-157-77-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-157-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          40,
+          52
+        ],
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-157-77-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-157-77 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-157-77 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          40,
+          52
+        ],
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-157-77-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-157-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          40,
+          52
+        ],
+        [
+          "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-158-77-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-158-77: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          40,
+          52
+        ],
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-158-77-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 58151-158-77: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 58151-158-77: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          40,
+          52
+        ],
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-158-77-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 58151-158-77: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          40,
+          52
+        ],
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-158-77-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 58151-158-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          40,
+          52
+        ],
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-158-77-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 58151-158-77 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 58151-158-77 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          40,
+          52
+        ],
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "58151-158-77-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 58151-158-77 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          40,
+          52
+        ],
+        [
+          "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+          24,
+          37
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          26,
+          29
+        ],
+        [
+          "a374faf2ed27ef780a2fc54c43222273536d1dd9bd8bc413cce5745513fdc9b9",
+          11,
+          23
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-121-01-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-121-01: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+          27,
+          33
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-121-01-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-121-01: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-121-01: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+          27,
+          33
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ],
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-121-01-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-121-01: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+          27,
+          33
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-121-01-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-121-01 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+          27,
+          33
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-121-01-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-121-01 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-121-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+          27,
+          33
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ],
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-121-01-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-121-01 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+          27,
+          33
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-01-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-122-01: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-01-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-122-01: 30 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-122-01: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ],
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-01-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-122-01: 30 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-01-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-122-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-01-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-122-01 contains 30 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-122-01 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ],
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-01-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-122-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-02-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-122-02: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-02-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-122-02: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-122-02: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ],
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-02-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-122-02: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-02-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-122-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-02-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-122-02 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-122-02 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ],
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          30,
+          36
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-122-02-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-122-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+          39,
+          45
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-01-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-123-01: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-01-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-123-01: 30 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-123-01: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ],
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-01-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-123-01: 30 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-01-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-123-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-01-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-123-01 contains 30 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-123-01 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ],
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-01-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-123-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-02-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-123-02: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-02-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-123-02: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-123-02: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ],
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-02-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-123-02: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-02-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-123-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-02-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-123-02 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-123-02 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ],
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          26,
+          32
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          41,
+          57
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          41,
+          50
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-123-02-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-123-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+          35,
+          41
+        ],
+        [
+          "4dfd32fc5fed76170af4ae31f7150ab3f6f9989165372b0183be0c977456b1ae",
+          60,
+          76
+        ],
+        [
+          "c0aa275cf73785da2503870d99a93f966a64eebab742cc8a65cab894401998a3",
+          53,
+          62
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-01-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-180-01: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-01-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-180-01: 30 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-180-01: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-01-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-180-01: 30 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-01-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-180-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-01-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-180-01 contains 30 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-180-01 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-01-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-180-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-02-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-180-02: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-02-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-180-02: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-180-02: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-02-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-180-02: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-02-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-180-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-02-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-180-02 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-180-02 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          36,
+          48
+        ],
+        [
+          "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-180-02-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-180-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          36,
+          48
+        ],
+        [
+          "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-01-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-181-01: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-01-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-181-01: 30 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-181-01: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-01-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-181-01: 30 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-01-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-181-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-01-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-181-01 contains 30 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-181-01 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-01-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-181-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-02-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-181-02: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-02-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-181-02: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-181-02: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-02-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-181-02: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-02-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-181-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-02-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-181-02 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-181-02 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          36,
+          48
+        ],
+        [
+          "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-181-02-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-181-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          36,
+          48
+        ],
+        [
+          "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-01-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-182-01: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-01-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-182-01: 30 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-182-01: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-01-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-182-01: 30 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-01-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-182-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-01-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-182-01 contains 30 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-182-01 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-01-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-182-01 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-02-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-182-02: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-02-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 78206-182-02: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 78206-182-02: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-02-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 78206-182-02: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-02-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 78206-182-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-02-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 78206-182-02 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 78206-182-02 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          36,
+          48
+        ],
+        [
+          "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "78206-182-02-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 78206-182-02 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          36,
+          48
+        ],
+        [
+          "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+          8,
+          33
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          88,
+          91
+        ],
+        [
+          "80804de619c44870da57c8c91e60940ece12600c5369ee027482519b84227ec1",
+          73,
+          85
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1171-90-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 0024-1171-90: 90 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+          0,
+          32
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1171-90-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 0024-1171-90: 90 tablets per bottle.",
+      "atoms": [
+        "NDC 0024-1171-90: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+          0,
+          32
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1171-90-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 0024-1171-90: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+          0,
+          32
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1171-90-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 0024-1171-90 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+          0,
+          32
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1171-90-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each bottle of NDC 0024-1171-90 contains 90 tablets.",
+      "atoms": [
+        "Each bottle of NDC 0024-1171-90 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+          0,
+          32
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1171-90-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 0024-1171-90 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+          0,
+          32
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1332-30-0-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 0024-1332-30: 30 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+          0,
+          43
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1332-30-0-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "NDC 0024-1332-30: 30 tablets per unit-dose package.",
+      "atoms": [
+        "NDC 0024-1332-30: 90 tablets per unit-dose package."
+      ],
+      "spans": [
+        [
+          "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+          0,
+          43
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1332-30-0-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "NDC 0024-1332-30: 30 tablets per bottle."
+      ],
+      "spans": [
+        [
+          "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+          0,
+          43
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1332-30-1-0",
+      "action": "READY_FOR_REVIEW",
+      "reasons": [
+        "SUPPORTED"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each unit-dose package of NDC 0024-1332-30 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+          0,
+          43
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1332-30-1-1",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "VALUE_BINDING_MISMATCH"
+      ],
+      "proposal": "Each unit-dose package of NDC 0024-1332-30 contains 30 tablets.",
+      "atoms": [
+        "Each unit-dose package of NDC 0024-1332-30 contains 90 tablets."
+      ],
+      "spans": [
+        [
+          "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+          0,
+          43
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    },
+    {
+      "id": "0024-1332-30-1-2",
+      "action": "HOLD_EVIDENCE",
+      "reasons": [
+        "CONTAINER_MISMATCH"
+      ],
+      "proposal": null,
+      "atoms": [
+        "Each bottle of NDC 0024-1332-30 contains 30 tablets."
+      ],
+      "spans": [
+        [
+          "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+          0,
+          43
+        ]
+      ],
+      "calls": 2,
+      "repairs": 0
+    }
+  ]
+}

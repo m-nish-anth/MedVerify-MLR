@@ -12,6 +12,7 @@ from pathlib import Path
 from statistics import mean
 from time import perf_counter
 
+from engine import search
 from engine.model import PROMPT_ID
 from engine.pipeline import POLICY, analyze
 from engine.search import MODEL_ID, MODEL_REV, dense_available
@@ -21,6 +22,7 @@ ROOT = Path(__file__).parent
 READY = "READY_FOR_REVIEW"
 DATASETS = ("dev", "locked", "challenge")
 MODES = ("dense", "bm25", "rrf", "fixture", "adaptive")
+PROBE_QUERY = "indications dosage contraindications warnings"
 
 
 def read_cases(dataset: str) -> tuple[str, list[dict]]:
@@ -120,6 +122,57 @@ def counts(rows: list[dict]) -> dict:
     )
 
 
+def _warmup(cases: list[dict], mode: str, dense: bool) -> dict:
+    """Prime each product index, then exercise every graph path in the workload."""
+    start = perf_counter()
+    products = sorted({c["product"] for c in cases})
+    probes = []
+    for product in products:
+        # NDC/strength pins and inquiries bypass adaptive semantic search. A short
+        # unpinned search also exercises the actual vector store (ONNX or pgvector).
+        before = perf_counter()
+        hits = search.search(load(product), PROBE_QUERY, mode=mode, inquiry=False)
+        elapsed = round(1000 * (perf_counter() - before), 3)
+        if not hits or hits[0].mode != mode:
+            raise RuntimeError(f"Search warmup failed for {product} in {mode}")
+        hit = hits[0]
+        if (
+            dense
+            and mode in {"adaptive", "dense", "rrf"}
+            and not hit.path.endswith(("+onnx", "+pgvector"))
+        ):
+            raise RuntimeError(f"Semantic warmup failed for {product} in {mode}")
+        probes.append(dict(product=product, index=hit.index_id, path=hit.path, elapsed_ms=elapsed))
+
+    observations = []
+    paths = {probe["path"] for probe in probes}
+    for case in cases:
+        row = _observe(case, mode)
+        if row["mode"] != mode:
+            raise RuntimeError("Requested retrieval backend unavailable")
+        paths.update(row["path"])
+        observations.append(
+            dict(
+                case_id=row["case_id"],
+                product=case["product"],
+                path=row["path"],
+                disposition=row["disposition"],
+                elapsed_ms=row["elapsed_ms"],
+            )
+        )
+    return dict(
+        elapsed_ms=round(1000 * (perf_counter() - start), 3),
+        n=len(probes) + len(observations),
+        probe_n=len(probes),
+        case_n=len(observations),
+        products=products,
+        paths=sorted(paths),
+        probe_query=PROBE_QUERY,
+        probes=probes,
+        cases=observations,
+    )
+
+
 def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | None = None) -> dict:
     if os.getenv("MODEL_MODE", "fixture") != "fixture":
         raise ValueError("This benchmark uses only the no-spend fixture model.")
@@ -159,8 +212,8 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
         if mode in {"dense", "rrf"} and not dense_available():
             report["unavailable"].append(mode)
             continue
-        warm = [_observe(c, mode)["elapsed_ms"] for c in cases[:: max(1, len(cases) // 5)]][:5]
-        timings = []
+        warmup = _warmup(cases, mode, report["embedding"] is not None)
+        samples = []
         rows: list[dict] = []
         rng = random.Random(17)
         for i in range(repeats):
@@ -168,7 +221,7 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
                 row = _observe(c, mode)
                 if row["mode"] != mode:
                     raise RuntimeError("Requested retrieval backend unavailable")
-                timings.append(row["elapsed_ms"])
+                samples.append(dict(case_id=row["case_id"], repeat=i + 1, elapsed_ms=row["elapsed_ms"]))
                 if i == 0:
                     rows.append(row)
                 else:
@@ -177,7 +230,7 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
                         base[k] != row[k] for k in ("disposition", "reasons", "top5", "group_ranks")
                     ):
                         raise ValueError("Non-reproducible fixture results")
-        timings.sort()
+        timings = sorted(sample["elapsed_ms"] for sample in samples)
 
         def percentile(p: float, values: list[float] = timings):
             return values[math.ceil(len(values) * p) - 1]
@@ -186,7 +239,12 @@ def evaluate(dataset: str, modes: list[str], *, repeats: int = 1, output: str | 
             metrics=counts(rows),
             rows=rows,
             timing=dict(
-                warmup_ms=warm, n=len(timings), p50_ms=percentile(0.5), p95_ms=percentile(0.95)
+                warmup_ms=[row["elapsed_ms"] for row in warmup["cases"]],
+                warmup=warmup,
+                samples=samples,
+                n=len(timings),
+                p50_ms=percentile(0.5),
+                p95_ms=percentile(0.95),
             ),
         )
     if output:

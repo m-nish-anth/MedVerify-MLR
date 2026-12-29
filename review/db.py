@@ -118,15 +118,15 @@ class Database:
                    AND NOT has_schema_privilege('public', 'CREATE')
                    AND (SELECT count(*) FROM pg_class
                         WHERE relnamespace = 'public'::regnamespace
-                          AND relname = ANY(:tables) AND relowner <> r.oid
+                          AND relname = ANY(:tables) AND NOT pg_has_role(relowner, 'MEMBER')
                           AND relforcerowsecurity AND row_security_active(oid)
                           AND NOT has_table_privilege(oid, 'DELETE, TRUNCATE')) = :expected
                    AND NOT EXISTS (
                        SELECT FROM unnest(ARRAY['source_version','source_block','chunk',
                                                 'source_quarantine']) AS t
                        WHERE has_table_privilege(t, 'INSERT, UPDATE, DELETE, TRUNCATE'))
-                   AND NOT has_table_privilege('event', 'UPDATE')
-                   AND NOT has_table_privilege('revision', 'UPDATE')
+                   AND NOT has_any_column_privilege('public.event', 'UPDATE')
+                   AND NOT has_any_column_privilege('public.revision', 'UPDATE')
                 FROM pg_roles r WHERE rolname = current_user
             """),
                     {"tables": private, "expected": len(private)},

@@ -1,0 +1,87 @@
+{
+  "files": {
+    "app/static/inter.woff2": [
+      "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    ],
+    "deploy/init.sql": [
+      "1ecdb07a88f822a03beb5884099ab13cd027d6c4129105730b6708ea7231bd6a"
+    ],
+    "docs/corrected.png": [
+      "b3446101bd513072ddac037863fb53f9d150ab8f6f6ac04d2568850c9704028b",
+      "c2fad848db6e325f165064ef0d40c577d5053271cfadfa0178c6175534d23a9b"
+    ],
+    "docs/demo.mp4": [
+      "90041195765813a2aae9bf1ad44f5281ac7ebe568ae865b567bd2c0338c67e8e",
+      "c92151f3cf98c36513f2edd5946772e7f96ada08b3bde2be059912acf9efe5d0",
+      "d63964a92945b56e29b6a6b63705a8f32dfc46d90e6e5faabdfc9e502675febc",
+      "17c3b80529d2796555ea799a62d2b9961eb672e721a5371b75a2c38f9003effe"
+    ],
+    "docs/performance.png": [
+      "5a87ba979fca2605c30c2c1e1dac05eadd1eee5ff4a54c5258e111787e53c778",
+      "fda88424ff7f635cf36f392307159bace9ea8d7a43b03e53088ed8a3d44572a4",
+      "0f53d80d4952cab88cf466b7811243c8858772105308fb7709c521f19273f011"
+    ],
+    "docs/workbench.png": [
+      "0315564283976cc3fd3e24a9073702b3daa961d6622d171b0e7e9eeda5d894a1",
+      "a8284f42dc58e530fd773f44656c60820eba630449369bcf5d88b3255c628e06"
+    ],
+    "evals/transfer/JANUVIA-v72.xml.gz": [
+      "144c4d29bb9215ca022243c9b0c6823a2d3ef6d96822c0b96afd8b299506ed19"
+    ],
+    "evals/transfer/VIAGRA-v6.xml.gz": [
+      "dc82c9aef5562bec80208190dabca191ea7dabc3c296aeb51a4665076093cfe1"
+    ],
+    "evals/transfer/ZETIA-v9.xml.gz": [
+      "447483731db4b2f350abbccefc26952531d898e500300a4db4439d5ca7141098"
+    ],
+    "output/pdf/MedVerify_release_record.pdf": [
+      "23bcbf7c3e805b730e9bf57de1b809da9a0d27943687c5a2fe776d68d1e6ff74",
+      "744ce3a0a9099a672aa5ebc780c6aea5558e45561fdb60efe8396c9a3bf5ee01",
+      "f723db73446aa1c9b7a6334235638e312470f8bb6279c68e58d9da4a06b21729"
+    ],
+    "sources/data/COZAAR-v9.xml.gz": [
+      "f4ea2ff1b10e337a9022d1b213db33ee310b0985154fa7b12a2db2264763b8ff"
+    ],
+    "sources/data/LIPITOR-v8.xml.gz": [
+      "6b70937c7e630ac832de6b1e64bf7fc230af9933ac0028e67d92e05b8ba16a2d"
+    ],
+    "sources/data/NORVASC-v10.xml.gz": [
+      "8db7e92968200ecd7c4f4d492ac295b741038721249f923bbb45d650d978662b"
+    ],
+    "sources/data/PLAVIX-v5.xml.gz": [
+      "ff2b7eb1e146730a69325ffc5d6a234911897f8e03c126c33fd8060c22ad559e"
+    ],
+    "sources/data/ZOCOR-v11.xml.gz": [
+      "5e67c14aef33db7c9ceb2cd92d21d75cbee085d9271d44bfa1da91bdcc42bee5"
+    ]
+  },
+  "lines": {
+    ".env.example": [
+      "85e90124986858413eed6cd0c3ac066c4e975cd5138cc4eefb3b453b35dcf500",
+      "cff0556832cfe29b5fcab7cf0fb09caaf018642bd347807343f7c1bcdac67e13",
+      "f14e913b06163d8c7a1551432eb9f28cd48ce5d4994342d4bb9c30c80cb67878"
+    ],
+    ".github/workflows/verify.yml": [
+      "01b51c482fff996b03e3d83e27d52cf29a7216f48cd318c9c36676cc74fc4b79",
+      "79714b4afb0bd0d327a5bd936d6bc49d7f6acc25f74df5eb23a81a829bfcd53d",
+      "c187e07876e5ab01d9d2cc1ae35c12b4d90bbe8869160daf158912c14e0144da",
+      "d98d8790d84103cc3f3e929fa2cc87642ec52bc4becdcd14e5ab6c925dcf70ef"
+    ],
+    "compose.yaml": [
+      "8753b35a7b341e8e228a13ea4f698dfa3ce5297d1a1a10b078a285914ba336c3",
+      "d9230c22303a55da467992691825f72ef666e9ba47b98455818f43f248416927",
+      "ea19bb960766fbc55df06a05fcdb89f4e85e02c805f14d3fe277d69e87d4d294",
+      "fad5e29914c809a2f81ea4604440e41c2edacaa37dbc3221516df0d9a9bf5d4b"
+    ],
+    "deploy/restore.sh": [
+      "4841639dcbbd812a05fb3cecfe00b5cba53665abe15202c4893ecdc92e329e2f",
+      "7b695f2ce4877798dd54e1646d339c37fcc6ad9e1972f1f4c448086e980d6d3e"
+    ],
+    "engine/search.py": [
+      "9f93830ff0bf6a37053deda356acd81bec7ea04be08c0c381bd29a7967845f7b"
+    ],
+    "tests/integration/test_cloud.py": [
+      "2e16965e2ade17c65f29d98f7d6d741cee272923db8224c2e425644d2f4689dd"
+    ]
+  }
+}

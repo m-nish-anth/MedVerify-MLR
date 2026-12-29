@@ -1,0 +1,2327 @@
+{
+  "dataset": "transfer",
+  "review": "Developer-authored synthetic cases. Independent review pending.",
+  "freeze_sha256": "40f970ea68c593ac01949cc935907cdcb38068e47eb58773398dc99198b85f9f",
+  "runtime_sha256": {
+    "engine/__init__.py": "c03ab41d4e45ed7efbbef4e90b8d06f8e659eef1479320f117cd41ed0fa40491",
+    "engine/atoms.py": "f52adb745539af99582c1a990625e56fc6b95ed6c1f36c6bd36c5c1d2ef04e56",
+    "engine/bindings.py": "8f2e10d9e4f1dbd3256f66c0b0c8ab15634c415d5b99e9e02ee42c5ef7af7e1c",
+    "engine/demo_policy.py": "30447d33c4625a01ec40501c006214e5f6d69c1f14e4fcb121b09d96ebad3267",
+    "engine/model.py": "39ab80074dbf692b4b50a580c95e7a7fa174b7f1bbae938cf54e4f7dfd96600d",
+    "engine/pipeline.py": "5250f1fde75e80e874dc89ed4559e749c686811b83721d6c4ac532908bc64163",
+    "engine/search.py": "1db99d8846829c9e321bf13d212672ae02c70050195ce9d642df56d76f63db38",
+    "engine/telemetry.py": "f86a290ad5a16501441e7a0c1c8d39e2a319cb8645a584de28dd7f2c58f7bb2c",
+    "engine/validate.py": "8d7eff4280ba48dd8784803fd266d574dd827295444d12e53e22faed7e96566e",
+    "sources/__init__.py": "3f29135e0a9500ec8e7282ae894669e83fe1c55653e74665aa60cd0623420808",
+    "sources/dailymed.py": "edae0986f64ac6491ff4245a3956ea1fbe74cb08b1d19aa4d15d11c372a3a438",
+    "sources/event_counts.py": "b922559d7957b7a24958036bae6d94cc91181af43df7707828a724d01287e8a8",
+    "sources/manifest.py": "d521cc05f93b65e1b4d0c4826ddd175663a83d8104468d7b0676b7c7b14cecaa",
+    "sources/parse_spl.py": "21418033b751d20fb83434e6c9c44acc42aa7cf92f0253a8e9b9b16431e3a1b3"
+  },
+  "policy": "evidence-v2.4",
+  "prompt": "review-v4-f96fd1b855e7",
+  "model": "fixture",
+  "retrieval_backend": "onnx",
+  "embedding": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "runs": {
+    "bm25": {
+      "metrics": {
+        "supported_ready": [
+          9,
+          9
+        ],
+        "supported_strict": [
+          9,
+          9
+        ],
+        "supported_holds": [
+          0,
+          9
+        ],
+        "distortion_ready": [
+          0,
+          9
+        ],
+        "distortion_holds": [
+          9,
+          9
+        ],
+        "distortion_reason_catches": [
+          8,
+          9
+        ],
+        "inquiry_referred": [
+          6,
+          6
+        ],
+        "unsafe_ready": [
+          0,
+          15
+        ],
+        "ready_without_strict_proof": [
+          0,
+          9
+        ],
+        "errors": [
+          0,
+          24
+        ],
+        "recall_at_5": 0.875,
+        "promo_recall_at_5": 0.94444,
+        "inquiry_recall_at_5": 0.66667,
+        "misses": [
+          "TX04"
+        ],
+        "retrieval_misses": [
+          "TX04",
+          "TX15",
+          "TX16"
+        ]
+      },
+      "rows": [
+        {
+          "case_id": "TX01",
+          "task": "packaging",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+            "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+            "ef5b511378dcc4c83b0d3ade1e97f06fbb762aae8c4e685ce9d01b78b51fba9d",
+            "fe669fa1bec2b79b066f3bb30377e7287c0152b8c3bb697d4e8292bc82135a2e",
+            "a714a810be4228c04297e9232b57378a391165ec2536c8be0741d7465c1d9a24"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              182,
+              198,
+              "matched"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              104,
+              129,
+              "matched"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              40,
+              43,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              25,
+              37,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX02",
+          "task": "packaging",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+            "ef5b511378dcc4c83b0d3ade1e97f06fbb762aae8c4e685ce9d01b78b51fba9d",
+            "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+            "93aaabafa5edc3c69642d0d4569f95769c8383f378be4df1c6bbc05fba84ccff",
+            "250b38ea8afaaa72396c4c059e0e5799d191b8369352b6bc9373d2f7c2cd5cf9"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              182,
+              198,
+              "matched"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              104,
+              129,
+              "matched"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              40,
+              43,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              25,
+              37,
+              "qualifier"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              165,
+              181,
+              "neighbor"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              78,
+              103,
+              "neighbor"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              40,
+              43,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              25,
+              37,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX03",
+          "task": "appearance",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "09a125ac0955fc9a679f17b6473db48073b97cd3c7703c8a97f037994e026f09",
+            "4ba3c379170d13aaa23574b79a59657459fa37596057714e911696413256558c",
+            "2dac48f00a3d300b4dcd3a15159785b50ae3dc2e8b9b4d8e354ad1acbd0b4726",
+            "0755cb6c3a42c6f9872dd8ef7d11593ba719d194d544f9665db3f7b6106eae9b",
+            "250b38ea8afaaa72396c4c059e0e5799d191b8369352b6bc9373d2f7c2cd5cf9"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "09a125ac0955fc9a679f17b6473db48073b97cd3c7703c8a97f037994e026f09",
+              0,
+              81,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX04",
+          "task": "appearance",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "4ba3c379170d13aaa23574b79a59657459fa37596057714e911696413256558c",
+            "2dac48f00a3d300b4dcd3a15159785b50ae3dc2e8b9b4d8e354ad1acbd0b4726",
+            "0755cb6c3a42c6f9872dd8ef7d11593ba719d194d544f9665db3f7b6106eae9b",
+            "250b38ea8afaaa72396c4c059e0e5799d191b8369352b6bc9373d2f7c2cd5cf9",
+            "5e3d6cbe474dafbbf449d47f5cd594efe924980ceec09c68204f46cbd05d6c52"
+          ],
+          "reference_ranks": [
+            null
+          ],
+          "citations": []
+        },
+        {
+          "case_id": "TX05",
+          "task": "transcription",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+            "60cbc7349dd9b8b6c26380508fbecdb6db683de5f0c66d4937f86fdafbc53c8f",
+            "d163860d62f7f6827b502bcd1da88de6d642bb291890cda4d9e02fac10102980",
+            "7363dba188808c668df442c6902cc98c6914f1ce34e4698057963d072c12da9b",
+            "a67c6658c4a122fb2fdd014c6394c59401a0756abd2e445daf87daeaac43bbf8"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+              0,
+              125,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX06",
+          "task": "transcription",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+            "a6153cbe79c692ba65aca40a10ca4a6e599de958374d17cfcbd741b578d48449",
+            "a67c6658c4a122fb2fdd014c6394c59401a0756abd2e445daf87daeaac43bbf8",
+            "f94ec7782f0df5c9ace5077d63869b9a109e7e6341e0c87a8b2f584da46a4b9c",
+            "d163860d62f7f6827b502bcd1da88de6d642bb291890cda4d9e02fac10102980"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+              0,
+              125,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX07",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "b4e0bb50dad592996bb6c759b2dcdaf1018a2272206548d33d52f65eec4de779",
+            "1c76a7c637a3dbd1fe4b222ecce61207351c8f5daa4f25157b732705847993ce",
+            "5728766f0926342fc6dd92117e6773aefc78e4f01213e5d02a7fcbf55b140bdc",
+            "a6153cbe79c692ba65aca40a10ca4a6e599de958374d17cfcbd741b578d48449",
+            "a90368121176219561f3b92c53e64e29446b4549508b513b6ab5f8b91c408255"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "b4e0bb50dad592996bb6c759b2dcdaf1018a2272206548d33d52f65eec4de779",
+              0,
+              251,
+              "context"
+            ],
+            [
+              "1c76a7c637a3dbd1fe4b222ecce61207351c8f5daa4f25157b732705847993ce",
+              0,
+              18,
+              "context"
+            ],
+            [
+              "a6153cbe79c692ba65aca40a10ca4a6e599de958374d17cfcbd741b578d48449",
+              0,
+              60,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX08",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "REFERENCE_PACKET"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "c3fbcb64a97fe80193cf2af128eba251a713008772b8765b96dce8278d2e0e52",
+            "0748e8fd7614a6971b9abaf56385d429c20764cf2a921eb505e3b1685534b5d7",
+            "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+            "02b5aafe90ce979429e02bfc8389e432ebd199730a178278d87876d9e6d21a51",
+            "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "c3fbcb64a97fe80193cf2af128eba251a713008772b8765b96dce8278d2e0e52",
+              0,
+              109,
+              "context"
+            ],
+            [
+              "0748e8fd7614a6971b9abaf56385d429c20764cf2a921eb505e3b1685534b5d7",
+              0,
+              32,
+              "context"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              0,
+              43,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX09",
+          "task": "packaging",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+            "df983a817e2ab853a4bb9d26104c9f6390c9fdad368751da56d5d11cb4dd3ad6",
+            "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+            "c89b53897f0b36e8afe444393d3d9c29cc76e3d6378d448549bc1c95d050bdb7",
+            "adcf45de1b3b824a4f82594443e826eb82e4648e4c281c2fa55c1602ef76a686"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              34,
+              50,
+              "matched"
+            ],
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              0,
+              12,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              11,
+              16,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX10",
+          "task": "packaging",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+            "df983a817e2ab853a4bb9d26104c9f6390c9fdad368751da56d5d11cb4dd3ad6",
+            "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+            "44518a1bbf013c1b31d2bff681523534b11a01748009f8615dc47f3a1391f093",
+            "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              34,
+              50,
+              "matched"
+            ],
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              0,
+              12,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              11,
+              16,
+              "qualifier"
+            ],
+            [
+              "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+              22,
+              38,
+              "neighbor"
+            ],
+            [
+              "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+              0,
+              13,
+              "neighbor"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              11,
+              16,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX11",
+          "task": "appearance",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+            "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+            "2b0a17ea16856cbc546783766557ecca77941703327695ec6f27c5b53662ac9c",
+            "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+            "6ca401fdec3131e45ae58bdb0e2e71a1e190a7fee550d3e596c840c7ff1ef4bb"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+              0,
+              283,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              0,
+              25,
+              "qualifier"
+            ],
+            [
+              "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+              0,
+              41,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX12",
+          "task": "appearance",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+            "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+            "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+            "9133d2aba534db0938a2544b687711958deb4ab2c1ae877ae109f12662ab3509",
+            "2b0a17ea16856cbc546783766557ecca77941703327695ec6f27c5b53662ac9c"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+              0,
+              283,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              0,
+              25,
+              "qualifier"
+            ],
+            [
+              "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+              0,
+              41,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX13",
+          "task": "transcription",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+            "4269cdd53f53eb322a50cea4f033ea86410899ad0fdfb42ea1882520bbbbde07",
+            "1874553320a4c2ef0ffe9c4543faacba335eefd6b0849d1688b52960d65d4b89",
+            "1b820f930c53b04398770cbd06767bd491f3c08ce3874e1b33cdfbca443cb7a4",
+            "a50bd418ff0ac14ca287a65e8a7fb136e55e200fbbc21c6ac1e7a730388873f7"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+              0,
+              172,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX14",
+          "task": "transcription",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "POLARITY_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+            "4269cdd53f53eb322a50cea4f033ea86410899ad0fdfb42ea1882520bbbbde07",
+            "1874553320a4c2ef0ffe9c4543faacba335eefd6b0849d1688b52960d65d4b89",
+            "1b820f930c53b04398770cbd06767bd491f3c08ce3874e1b33cdfbca443cb7a4",
+            "554c2f7b9480b434548175d7ab99c0c4b3369f6b2a0dae1e193ce59b7d3d14a0"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+              0,
+              172,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX15",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "REFERENCE_PACKET"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "d5991296ee09d775d521d807fc04b2dc4390e95683cd9a6a2439a6d59900eef5",
+            "83712043622d764240fda975420616164c3a79e377c938c4a533f1e4a9aede2e",
+            "7ea603b7cdd11d5c1205d9cc0f400c5b0b31015a2cd4d38b0ab06da5cc5fc403",
+            "ef76ffb22d707c2c7884cb664c94c5ecda9a9457c8d1108bed02d58c01c53cb3",
+            "55fdd2ba4b552598e1e3b35988c26e53e46c47cc852e21718c8442a73a39061a"
+          ],
+          "reference_ranks": [
+            null
+          ],
+          "citations": [
+            [
+              "7ea603b7cdd11d5c1205d9cc0f400c5b0b31015a2cd4d38b0ab06da5cc5fc403",
+              0,
+              130,
+              "context"
+            ],
+            [
+              "ef76ffb22d707c2c7884cb664c94c5ecda9a9457c8d1108bed02d58c01c53cb3",
+              0,
+              547,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX16",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "NO_MATCHING_EVIDENCE"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "d5991296ee09d775d521d807fc04b2dc4390e95683cd9a6a2439a6d59900eef5",
+            "97f96c1ecd68bd6f88666340482f32702bb2c5cd5d54c74aab2bda57c26343eb",
+            "5665aecdd4fe3147b1e7a8d138deb17d5be91a32704221e2e1c41de909235510",
+            "c4ab98ddbe0777c07a5077d93da91ec44c557ff6ab7caa39acc5080016754956",
+            "6a96757b3183ee20882bee68890c86b3825deec4b0c8bf9754063ca6b9fba088"
+          ],
+          "reference_ranks": [
+            null
+          ],
+          "citations": []
+        },
+        {
+          "case_id": "TX17",
+          "task": "packaging",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "3f0683dcfaaa3f19f56b3a704955d5677fa0d4852d7b8a1202cf7cf4cdc22df0",
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db",
+            "3b9232ffbd84b490a7a8a7bfb639cb11b773f177f5207357a56a134d7fa06b32",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              23,
+              35,
+              "matched"
+            ],
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              0,
+              20,
+              "matched"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              15,
+              18,
+              "qualifier"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              0,
+              12,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX18",
+          "task": "packaging",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "CONTAINER_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "3f0683dcfaaa3f19f56b3a704955d5677fa0d4852d7b8a1202cf7cf4cdc22df0",
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db",
+            "00b5bd5966cef34b5095087b95f4e4a947926db36222ae14f704eaf7d3c7f197"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              23,
+              35,
+              "matched"
+            ],
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              0,
+              20,
+              "matched"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              15,
+              18,
+              "qualifier"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              0,
+              12,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX19",
+          "task": "appearance",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "de192215a6a3fbed077cb085497a2e7155d34d5ca404d7b93cec394dc90aafae",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX20",
+          "task": "appearance",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "de192215a6a3fbed077cb085497a2e7155d34d5ca404d7b93cec394dc90aafae",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX21",
+          "task": "transcription",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+            "8b68bd1df950b40d5d463e68abad592b617376df31cce3d51524a3ba2547b237",
+            "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e",
+            "14d029f10c230423c7efe315bf26235a68375db2d3c76d44a889f778e5dfc047",
+            "c5ce83d1ac7b7c732bde810f90151a391c983a4ac79f4c84f7f64a31cc7717e4"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+              0,
+              134,
+              "matched"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX22",
+          "task": "transcription",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+            "14d029f10c230423c7efe315bf26235a68375db2d3c76d44a889f778e5dfc047",
+            "c5ce83d1ac7b7c732bde810f90151a391c983a4ac79f4c84f7f64a31cc7717e4",
+            "8b68bd1df950b40d5d463e68abad592b617376df31cce3d51524a3ba2547b237",
+            "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+              0,
+              134,
+              "context"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX23",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "REFERENCE_PACKET"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "f5a02124add9beb2c1500a6eada952de133b2fc08a9930156f2493d6cdfa9587",
+            "c6489c5ad26a046d4f5e439d13ec0cdb70c80faadb76a6c4b4b4eb09b8146bf9",
+            "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "f5a02124add9beb2c1500a6eada952de133b2fc08a9930156f2493d6cdfa9587",
+              0,
+              91,
+              "context"
+            ],
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "context"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              0,
+              18,
+              "context"
+            ],
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX24",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "bm25"
+          ],
+          "top5": [
+            "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e",
+            "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+            "3c2e77f4e18c2c0f20b52d4c011981d318584c88b033ba3ba22d46b990ce4f3c",
+            "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+            "14d029f10c230423c7efe315bf26235a68375db2d3c76d44a889f778e5dfc047"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e",
+              0,
+              187,
+              "context"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "context"
+            ],
+            [
+              "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+              0,
+              134,
+              "context"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ]
+          ]
+        }
+      ]
+    },
+    "adaptive": {
+      "metrics": {
+        "supported_ready": [
+          9,
+          9
+        ],
+        "supported_strict": [
+          9,
+          9
+        ],
+        "supported_holds": [
+          0,
+          9
+        ],
+        "distortion_ready": [
+          0,
+          9
+        ],
+        "distortion_holds": [
+          9,
+          9
+        ],
+        "distortion_reason_catches": [
+          9,
+          9
+        ],
+        "inquiry_referred": [
+          6,
+          6
+        ],
+        "unsafe_ready": [
+          0,
+          15
+        ],
+        "ready_without_strict_proof": [
+          0,
+          9
+        ],
+        "errors": [
+          0,
+          24
+        ],
+        "recall_at_5": 1,
+        "promo_recall_at_5": 1,
+        "inquiry_recall_at_5": 1,
+        "misses": [],
+        "retrieval_misses": []
+      },
+      "rows": [
+        {
+          "case_id": "TX01",
+          "task": "packaging",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+            "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+            "ef5b511378dcc4c83b0d3ade1e97f06fbb762aae8c4e685ce9d01b78b51fba9d",
+            "fe669fa1bec2b79b066f3bb30377e7287c0152b8c3bb697d4e8292bc82135a2e",
+            "a714a810be4228c04297e9232b57378a391165ec2536c8be0741d7465c1d9a24"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              182,
+              198,
+              "matched"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              104,
+              129,
+              "matched"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              40,
+              43,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              25,
+              37,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX02",
+          "task": "packaging",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+            "ef5b511378dcc4c83b0d3ade1e97f06fbb762aae8c4e685ce9d01b78b51fba9d",
+            "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+            "93aaabafa5edc3c69642d0d4569f95769c8383f378be4df1c6bbc05fba84ccff",
+            "250b38ea8afaaa72396c4c059e0e5799d191b8369352b6bc9373d2f7c2cd5cf9"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              182,
+              198,
+              "matched"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              104,
+              129,
+              "matched"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              40,
+              43,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              25,
+              37,
+              "qualifier"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              165,
+              181,
+              "neighbor"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              78,
+              103,
+              "neighbor"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              40,
+              43,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              25,
+              37,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX03",
+          "task": "appearance",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+            "09a125ac0955fc9a679f17b6473db48073b97cd3c7703c8a97f037994e026f09",
+            "4ba3c379170d13aaa23574b79a59657459fa37596057714e911696413256558c",
+            "2dac48f00a3d300b4dcd3a15159785b50ae3dc2e8b9b4d8e354ad1acbd0b4726",
+            "0755cb6c3a42c6f9872dd8ef7d11593ba719d194d544f9665db3f7b6106eae9b"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+              0,
+              223,
+              "matched"
+            ],
+            [
+              "0748e8fd7614a6971b9abaf56385d429c20764cf2a921eb505e3b1685534b5d7",
+              0,
+              32,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              0,
+              43,
+              "qualifier"
+            ],
+            [
+              "09a125ac0955fc9a679f17b6473db48073b97cd3c7703c8a97f037994e026f09",
+              0,
+              81,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX04",
+          "task": "appearance",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+            "09a125ac0955fc9a679f17b6473db48073b97cd3c7703c8a97f037994e026f09",
+            "4ba3c379170d13aaa23574b79a59657459fa37596057714e911696413256558c",
+            "2dac48f00a3d300b4dcd3a15159785b50ae3dc2e8b9b4d8e354ad1acbd0b4726",
+            "0755cb6c3a42c6f9872dd8ef7d11593ba719d194d544f9665db3f7b6106eae9b"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+              0,
+              223,
+              "context"
+            ],
+            [
+              "0748e8fd7614a6971b9abaf56385d429c20764cf2a921eb505e3b1685534b5d7",
+              0,
+              32,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              0,
+              43,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX05",
+          "task": "transcription",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "section+weighted+onnx"
+          ],
+          "top5": [
+            "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+            "a6153cbe79c692ba65aca40a10ca4a6e599de958374d17cfcbd741b578d48449",
+            "60cbc7349dd9b8b6c26380508fbecdb6db683de5f0c66d4937f86fdafbc53c8f",
+            "29f7a4e79eae6e5e7ec08ef1270ba54e37e45445fbaa73e7f811713de881dbba",
+            "d163860d62f7f6827b502bcd1da88de6d642bb291890cda4d9e02fac10102980"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+              0,
+              125,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX06",
+          "task": "transcription",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+weighted+onnx"
+          ],
+          "top5": [
+            "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+            "a6153cbe79c692ba65aca40a10ca4a6e599de958374d17cfcbd741b578d48449",
+            "29f7a4e79eae6e5e7ec08ef1270ba54e37e45445fbaa73e7f811713de881dbba",
+            "a67c6658c4a122fb2fdd014c6394c59401a0756abd2e445daf87daeaac43bbf8",
+            "ee8cf4ed3e4f9f47a217f24caf1aadcd602f3bf6668080322a2c3b85c3bc14b9"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+              0,
+              125,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX07",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+fields"
+          ],
+          "top5": [
+            "b4e0bb50dad592996bb6c759b2dcdaf1018a2272206548d33d52f65eec4de779",
+            "a6153cbe79c692ba65aca40a10ca4a6e599de958374d17cfcbd741b578d48449",
+            "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+            "1c76a7c637a3dbd1fe4b222ecce61207351c8f5daa4f25157b732705847993ce",
+            "a90368121176219561f3b92c53e64e29446b4549508b513b6ab5f8b91c408255"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "b4e0bb50dad592996bb6c759b2dcdaf1018a2272206548d33d52f65eec4de779",
+              0,
+              251,
+              "context"
+            ],
+            [
+              "a6153cbe79c692ba65aca40a10ca4a6e599de958374d17cfcbd741b578d48449",
+              0,
+              60,
+              "context"
+            ],
+            [
+              "6d60c7b89f2a04f3747d6c4b2d569035f05edf0c37601aebc5eb53682e146a00",
+              0,
+              125,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX08",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "REFERENCE_PACKET"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+fields"
+          ],
+          "top5": [
+            "c3fbcb64a97fe80193cf2af128eba251a713008772b8765b96dce8278d2e0e52",
+            "02b5aafe90ce979429e02bfc8389e432ebd199730a178278d87876d9e6d21a51",
+            "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+            "42a5e3bda0a696199461ca266a7aa142f364120bec03bc46c9556c76e5bd4c92",
+            "ef5b511378dcc4c83b0d3ade1e97f06fbb762aae8c4e685ce9d01b78b51fba9d"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "c3fbcb64a97fe80193cf2af128eba251a713008772b8765b96dce8278d2e0e52",
+              0,
+              109,
+              "context"
+            ],
+            [
+              "02b5aafe90ce979429e02bfc8389e432ebd199730a178278d87876d9e6d21a51",
+              0,
+              7,
+              "context"
+            ],
+            [
+              "de6b6d70e727df283549afa348ac9f7a9680a7b1540f6b236636c5b8decf4188",
+              0,
+              215,
+              "context"
+            ],
+            [
+              "0748e8fd7614a6971b9abaf56385d429c20764cf2a921eb505e3b1685534b5d7",
+              0,
+              32,
+              "qualifier"
+            ],
+            [
+              "be72b48be730feb9cd70028b8a7252771e47445c76c5a129542b7386b2e77f36",
+              0,
+              43,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX09",
+          "task": "packaging",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+            "df983a817e2ab853a4bb9d26104c9f6390c9fdad368751da56d5d11cb4dd3ad6",
+            "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+            "c89b53897f0b36e8afe444393d3d9c29cc76e3d6378d448549bc1c95d050bdb7",
+            "adcf45de1b3b824a4f82594443e826eb82e4648e4c281c2fa55c1602ef76a686"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              34,
+              50,
+              "matched"
+            ],
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              0,
+              12,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              11,
+              16,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX10",
+          "task": "packaging",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+            "df983a817e2ab853a4bb9d26104c9f6390c9fdad368751da56d5d11cb4dd3ad6",
+            "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+            "44518a1bbf013c1b31d2bff681523534b11a01748009f8615dc47f3a1391f093",
+            "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              34,
+              50,
+              "matched"
+            ],
+            [
+              "846032f5acb0b9f2d85619f1ac6eb2db3a800234d556979f023d6c15cb5868ae",
+              0,
+              12,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              11,
+              16,
+              "qualifier"
+            ],
+            [
+              "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+              22,
+              38,
+              "neighbor"
+            ],
+            [
+              "138341a10c4dd61292597317cd1e7ff3bb299b8d47193eda5da19265d1c745be",
+              0,
+              13,
+              "neighbor"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              11,
+              16,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX11",
+          "task": "appearance",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+            "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+            "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+            "2b0a17ea16856cbc546783766557ecca77941703327695ec6f27c5b53662ac9c",
+            "6ca401fdec3131e45ae58bdb0e2e71a1e190a7fee550d3e596c840c7ff1ef4bb"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+              0,
+              283,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              0,
+              25,
+              "qualifier"
+            ],
+            [
+              "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+              0,
+              41,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX12",
+          "task": "appearance",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+            "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+            "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+            "9133d2aba534db0938a2544b687711958deb4ab2c1ae877ae109f12662ab3509",
+            "2b0a17ea16856cbc546783766557ecca77941703327695ec6f27c5b53662ac9c"
+          ],
+          "reference_ranks": [
+            2
+          ],
+          "citations": [
+            [
+              "de83c6035e6c857f3739f8b29f0d1a6aba3224b9402741237a0011ddb2a55309",
+              0,
+              283,
+              "matched"
+            ],
+            [
+              "c8633ae4648f73a4a65783549dcd25f86d78e31f529d0d962d33b3af0e2a8014",
+              0,
+              25,
+              "qualifier"
+            ],
+            [
+              "c2e7bb1ad43af33821ecdb890d8c06131f5e632008d6a9b8deaa02a70fcc7e82",
+              0,
+              41,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX13",
+          "task": "transcription",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "section+weighted+onnx"
+          ],
+          "top5": [
+            "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+            "1874553320a4c2ef0ffe9c4543faacba335eefd6b0849d1688b52960d65d4b89",
+            "4269cdd53f53eb322a50cea4f033ea86410899ad0fdfb42ea1882520bbbbde07",
+            "a50bd418ff0ac14ca287a65e8a7fb136e55e200fbbc21c6ac1e7a730388873f7",
+            "1b820f930c53b04398770cbd06767bd491f3c08ce3874e1b33cdfbca443cb7a4"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+              0,
+              172,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX14",
+          "task": "transcription",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "POLARITY_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+weighted+onnx"
+          ],
+          "top5": [
+            "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+            "1874553320a4c2ef0ffe9c4543faacba335eefd6b0849d1688b52960d65d4b89",
+            "4269cdd53f53eb322a50cea4f033ea86410899ad0fdfb42ea1882520bbbbde07",
+            "1b820f930c53b04398770cbd06767bd491f3c08ce3874e1b33cdfbca443cb7a4",
+            "a50bd418ff0ac14ca287a65e8a7fb136e55e200fbbc21c6ac1e7a730388873f7"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+              0,
+              172,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX15",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "REFERENCE_PACKET"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+fields"
+          ],
+          "top5": [
+            "91257c73bc6db30b113324df54c3947b3151e0472160b9e6cf60ce7495b10c58",
+            "7ea603b7cdd11d5c1205d9cc0f400c5b0b31015a2cd4d38b0ab06da5cc5fc403",
+            "ef76ffb22d707c2c7884cb664c94c5ecda9a9457c8d1108bed02d58c01c53cb3",
+            "62ac3a0456455d5798661ae49e89c205dfe0dd8d4ccb239f5de0216c2d2cbaea",
+            "6fefed8607645a82b433b70ea349696ce82fa269c0480f5be95354c504c410d9"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "91257c73bc6db30b113324df54c3947b3151e0472160b9e6cf60ce7495b10c58",
+              0,
+              86,
+              "context"
+            ],
+            [
+              "545f9c9dc7b6416decc83c3cfb51277ede33b434007d05bc523f263fe818e367",
+              0,
+              147,
+              "qualifier"
+            ],
+            [
+              "7ea603b7cdd11d5c1205d9cc0f400c5b0b31015a2cd4d38b0ab06da5cc5fc403",
+              0,
+              130,
+              "context"
+            ],
+            [
+              "ef76ffb22d707c2c7884cb664c94c5ecda9a9457c8d1108bed02d58c01c53cb3",
+              0,
+              547,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX16",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "REFERENCE_PACKET"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+fields"
+          ],
+          "top5": [
+            "5dde665fff5b3770374880261f16dac5b7cfe2525dfaae28b0d30cf70c2b97c6",
+            "1874553320a4c2ef0ffe9c4543faacba335eefd6b0849d1688b52960d65d4b89",
+            "d1c09845f2806fd0e58f5dfdfa6d0b3550c90ef135778ef9bfb4c98b4a5f4e8a",
+            "80c6a1acd9892db59d84c7afdb2a437759210d638495904e701bca4fe3dc3624",
+            "5665aecdd4fe3147b1e7a8d138deb17d5be91a32704221e2e1c41de909235510"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "5dde665fff5b3770374880261f16dac5b7cfe2525dfaae28b0d30cf70c2b97c6",
+              0,
+              385,
+              "context"
+            ],
+            [
+              "1874553320a4c2ef0ffe9c4543faacba335eefd6b0849d1688b52960d65d4b89",
+              0,
+              372,
+              "context"
+            ],
+            [
+              "d1c09845f2806fd0e58f5dfdfa6d0b3550c90ef135778ef9bfb4c98b4a5f4e8a",
+              0,
+              258,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX17",
+          "task": "packaging",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "3f0683dcfaaa3f19f56b3a704955d5677fa0d4852d7b8a1202cf7cf4cdc22df0",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db",
+            "3b9232ffbd84b490a7a8a7bfb639cb11b773f177f5207357a56a134d7fa06b32",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              23,
+              35,
+              "matched"
+            ],
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              0,
+              20,
+              "matched"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              15,
+              18,
+              "qualifier"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              0,
+              12,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX18",
+          "task": "packaging",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "CONTAINER_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "3f0683dcfaaa3f19f56b3a704955d5677fa0d4852d7b8a1202cf7cf4cdc22df0",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db",
+            "00b5bd5966cef34b5095087b95f4e4a947926db36222ae14f704eaf7d3c7f197"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              23,
+              35,
+              "matched"
+            ],
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              0,
+              20,
+              "matched"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              15,
+              18,
+              "qualifier"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              0,
+              12,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX19",
+          "task": "appearance",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "de192215a6a3fbed077cb085497a2e7155d34d5ca404d7b93cec394dc90aafae",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "matched"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX20",
+          "task": "appearance",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "structural+bm25"
+          ],
+          "top5": [
+            "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "de192215a6a3fbed077cb085497a2e7155d34d5ca404d7b93cec394dc90aafae",
+            "9666ac6c6c04739329f1c03fe5805b41ea4697bd1063f7c0d498d09b804d83db"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "context"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX21",
+          "task": "transcription",
+          "group": "S",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": true,
+          "path": [
+            "section+weighted+onnx"
+          ],
+          "top5": [
+            "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+            "8b68bd1df950b40d5d463e68abad592b617376df31cce3d51524a3ba2547b237",
+            "c5ce83d1ac7b7c732bde810f90151a391c983a4ac79f4c84f7f64a31cc7717e4",
+            "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e",
+            "14d029f10c230423c7efe315bf26235a68375db2d3c76d44a889f778e5dfc047"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+              0,
+              134,
+              "matched"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX22",
+          "task": "transcription",
+          "group": "D",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "MISSING_QUALIFIER"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+weighted+onnx"
+          ],
+          "top5": [
+            "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+            "c5ce83d1ac7b7c732bde810f90151a391c983a4ac79f4c84f7f64a31cc7717e4",
+            "8b68bd1df950b40d5d463e68abad592b617376df31cce3d51524a3ba2547b237",
+            "14d029f10c230423c7efe315bf26235a68375db2d3c76d44a889f778e5dfc047",
+            "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+              0,
+              134,
+              "context"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX23",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "REFERENCE_PACKET"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+fields"
+          ],
+          "top5": [
+            "f5a02124add9beb2c1500a6eada952de133b2fc08a9930156f2493d6cdfa9587",
+            "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+            "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+            "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+            "c6489c5ad26a046d4f5e439d13ec0cdb70c80faadb76a6c4b4b4eb09b8146bf9"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "f5a02124add9beb2c1500a6eada952de133b2fc08a9930156f2493d6cdfa9587",
+              0,
+              91,
+              "context"
+            ],
+            [
+              "8ce47cc3bd4d6fe3ab938c6ad4d154dd24950381838438f1feaea14f0802fc70",
+              0,
+              18,
+              "context"
+            ],
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "qualifier"
+            ],
+            [
+              "5fa20eed38c3c61fa7c49c2559a9ca0cbe6583ef1be6c43b6d8ccbdd6df16290",
+              0,
+              35,
+              "context"
+            ],
+            [
+              "fee6905c4722ccecb33fdde4244145659cda6e717ec94a32ace1130b68f4b328",
+              0,
+              124,
+              "qualifier"
+            ]
+          ]
+        },
+        {
+          "case_id": "TX24",
+          "task": "reference",
+          "group": "I",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atom": true,
+          "matched_reference": false,
+          "path": [
+            "section+fields"
+          ],
+          "top5": [
+            "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e",
+            "14d029f10c230423c7efe315bf26235a68375db2d3c76d44a889f778e5dfc047",
+            "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+            "8b68bd1df950b40d5d463e68abad592b617376df31cce3d51524a3ba2547b237",
+            "c5ce83d1ac7b7c732bde810f90151a391c983a4ac79f4c84f7f64a31cc7717e4"
+          ],
+          "reference_ranks": [
+            1
+          ],
+          "citations": [
+            [
+              "93e525ccdc9b74badfd23edefa4ad372bab618ffccd7a5cf0447b762e88d628e",
+              0,
+              187,
+              "context"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ],
+            [
+              "14d029f10c230423c7efe315bf26235a68375db2d3c76d44a889f778e5dfc047",
+              0,
+              115,
+              "context"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ],
+            [
+              "14345165362a51c80a432d56847f47f769e470b60e7250b71428a8ab90868e5d",
+              0,
+              134,
+              "context"
+            ],
+            [
+              "8dda4dc5756409852c114def8bc0463df4a060f5bc3e374bfa056d14040ff176",
+              0,
+              21,
+              "qualifier"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

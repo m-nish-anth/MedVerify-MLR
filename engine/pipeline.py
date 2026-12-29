@@ -18,7 +18,7 @@ from engine.validate import Decision, check_candidate, validate
 from sources.manifest import load
 from sources.parse_spl import PACKAGING, Block, Label
 
-POLICY = "evidence-v2.3"
+POLICY = "evidence-v2.4"
 
 
 class State(TypedDict, total=False):

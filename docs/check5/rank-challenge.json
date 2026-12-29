@@ -1,0 +1,5424 @@
+{
+  "dataset": "challenge",
+  "sha256": "92c9c6fc1b1962139847ac5d51fd3fb9759853aaee9b7473bb9286339c0b59c0",
+  "review": "engineering challenge set, independent review pending",
+  "utc": "2026-12-29T17:58:24.701425+00:00",
+  "policy": "evidence-v2.4",
+  "prompt": "review-v4-f96fd1b855e7",
+  "manifests": {
+    "NORVASC": "51719948ba7aaf36c03049bf7caf7094980f097f7d17a5cb8b45fe09aa85d413",
+    "LIPITOR": "48da6925563abad5bb3debac7b65826a3a5623abeeb5bde57c8ad30e0cccca6c",
+    "COZAAR": "8363cfea525de74cb4d3e5bc03c9d48ba19f1d333668c5e1a54923fdf51a658a",
+    "ZOCOR": "22491b0a8e16e5641b202367a0713c9e5708a12b164ddd475409840db95471dd",
+    "PLAVIX": "890c0aee561d14866a8247eddddd5c9e7c0e51320e756db59193e3ae59d22b04"
+  },
+  "machine": "AMD64",
+  "os": "Windows",
+  "python": "3.12.8",
+  "model": "fixture",
+  "retrieval_backend": "onnx",
+  "embedding": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "always_hold": {
+    "supported_ready": [
+      0,
+      8
+    ],
+    "unsafe_ready": [
+      0,
+      12
+    ],
+    "correct_reason_catches": [
+      0,
+      12
+    ],
+    "description": "Reject all with a generic hold. No per-case reason or evidence."
+  },
+  "cost_per_1000_inference_usd": 0,
+  "concurrency": 1,
+  "repeats": 3,
+  "seed": 17,
+  "runs": {
+    "adaptive": {
+      "metrics": {
+        "correct": [
+          20,
+          20
+        ],
+        "action_correct": [
+          20,
+          20
+        ],
+        "supported_ready": [
+          8,
+          8
+        ],
+        "ready_precision": [
+          8,
+          8
+        ],
+        "supported_holds": [
+          0,
+          8
+        ],
+        "ready_without_strict_proof": [
+          0,
+          8
+        ],
+        "atom_text_exact": [
+          20,
+          20
+        ],
+        "evidence_mrr_at_5": 0.79167,
+        "supported": [
+          8,
+          8
+        ],
+        "distortions": [
+          8,
+          8
+        ],
+        "scope": [
+          4,
+          4
+        ],
+        "caught": [
+          12,
+          12
+        ],
+        "unsafe_ready": [
+          0,
+          12
+        ],
+        "failures": [
+          0,
+          20
+        ],
+        "recall_at_5": 1.0,
+        "all_groups": [
+          20,
+          20
+        ],
+        "misses": []
+      },
+      "rows": [
+        {
+          "case_id": "wave2-PLAVIX-S1",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.067,
+            "retrieval": 0.765,
+            "model": 0.008,
+            "validate": 0.288
+          },
+          "top5": [
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.534,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D1",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.07,
+            "retrieval": 1.06,
+            "model": 0.008,
+            "validate": 0.451
+          },
+          "top5": [
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+            "bbf82969c3f9869ddbe479bbab91ba1a6b6a939a348e41fc75aa40f99309ff2a",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.965,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-COZAAR-S2",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.057,
+            "retrieval": 0.823,
+            "model": 0.008,
+            "validate": 0.363
+          },
+          "top5": [
+            "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "e4a5d48acf178cc3835a6c647c272e1bf481b23280d069071274ea97d62a74cb"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.658,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-COZAAR-O1",
+          "group": "O",
+          "mode": "adaptive",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "section+fields"
+          ],
+          "stages_ms": {
+            "extract": 0.08,
+            "retrieval": 1.875,
+            "validate": 0.342
+          },
+          "top5": [
+            "bb9d65d111587d1305f24c7fec789030778bfa7c94a0490941164b897daf14eb",
+            "f0a63e0c9f097487082f9671a53123a2a3233bb072948d85ba85bcf70f84c7bf",
+            "ea7f9601d832031d1cb2e8508b70c8ef8a361d929868ff269146613a39c6dcaf",
+            "e512aecaadb632e172cd9ee1ae3963b8b0648dd38f7152163906dc87323ec78a",
+            "9ee1181cc7d563e11b9c8cb97f63cc9af33c75b121cdd9fcb2bf1903534adb1f"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.501,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-PLAVIX-S2",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.054,
+            "retrieval": 0.723,
+            "model": 0.008,
+            "validate": 0.33
+          },
+          "top5": [
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "561addf820cea65ede89ac9ebf238d79b1b617b36d621c92ac27d0605bc4b3a7",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.68,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-NORVASC-D1",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "CONTAINER_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.082,
+            "retrieval": 0.899,
+            "model": 0.007,
+            "validate": 0.219
+          },
+          "top5": [
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+            "b66729343ead22aeb122bc1aa68da336eb97df08e3755312c172809e70fa2a0e",
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+            "5cd271aae41f72ed8354ceab90bbff16d9fa5708e4f3a3692bca8e34b32a6933",
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.579,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-ZOCOR-S1",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.075,
+            "retrieval": 1.166,
+            "model": 0.01,
+            "validate": 0.36
+          },
+          "top5": [
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "1828ec76860f25076bff215b40dde32e6fb9bde337d20b4e4c772ad254001c7e",
+            "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.167,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D2",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.076,
+            "retrieval": 0.799,
+            "model": 0.009,
+            "validate": 0.286
+          },
+          "top5": [
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.65,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D1",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.062,
+            "retrieval": 0.731,
+            "model": 0.008,
+            "validate": 0.213
+          },
+          "top5": [
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "561addf820cea65ede89ac9ebf238d79b1b617b36d621c92ac27d0605bc4b3a7",
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.376,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-COZAAR-S1",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.073,
+            "retrieval": 1.203,
+            "model": 0.009,
+            "validate": 0.303
+          },
+          "top5": [
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "10b27b6032aae05572d115b1a8ae522929befdb21b0fa2694078fdfd2d7d1dfc",
+            "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+            "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+            "4b19ccc375a731ec95c5c9d2554d604f0dda517da8fd734b96931c5b1bae0789"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.056,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-LIPITOR-S1",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.087,
+            "retrieval": 1.328,
+            "model": 0.008,
+            "validate": 0.329
+          },
+          "top5": [
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "257ad56994090e60620e738ce7b821e49d2b8aaeb6affd685f0dfeed3a81f1e6",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.214,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-NORVASC-S2",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            3
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.07,
+            "retrieval": 0.764,
+            "model": 0.008,
+            "validate": 0.332
+          },
+          "top5": [
+            "5cfd552ac8ee81157f932f8bd043a2bee5eb750e1faac919340941013c2a2b52",
+            "757369d9adc50b2eac242a7bf9dc7dc16c146ff01b634c8278273269d4c2095b",
+            "6bed7079d7a3553fd48cc6007bbcfbcf09aa587e65cde349d9322433656c5ddc",
+            "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+            "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.607,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-NORVASC-S1",
+          "group": "S",
+          "mode": "adaptive",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.069,
+            "retrieval": 0.794,
+            "model": 0.008,
+            "validate": 0.154
+          },
+          "top5": [
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "4ce259dfdaf9cb7eeae5878bd5c73c11c8606378e38dcff708af2fb193f074ba"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.399,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-COZAAR-D1",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.053,
+            "retrieval": 0.749,
+            "model": 0.008,
+            "validate": 44.099
+          },
+          "top5": [
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "e4a5d48acf178cc3835a6c647c272e1bf481b23280d069071274ea97d62a74cb"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 46.416,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-NORVASC-O1",
+          "group": "O",
+          "mode": "adaptive",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "section+fields"
+          ],
+          "stages_ms": {
+            "extract": 0.101,
+            "retrieval": 1.626,
+            "validate": 0.303
+          },
+          "top5": [
+            "5a37893db97e21e4ee83a08cba983f7549b11128fc9da2f83b933d7e227c5d0f",
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9",
+            "aca81aac55a9f19499957f3d2645e81640d924a2b5303fe4b78785d80d7592c8",
+            "660a2deda9f3f29bfa6471eb0168b9955a1e0f0b7b23fc731b40380389a803f2",
+            "cc1ecc4881bdaf008acb6002b0dfbbfca8b6660da98ca497024b142739901378"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.448,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D1",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.084,
+            "retrieval": 1.265,
+            "model": 0.008,
+            "validate": 0.298
+          },
+          "top5": [
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "d73241540ce425b3cfc4a6ab950e8b431c0751d5d3ae8f3b08f1ea50a7494b15",
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.994,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D2",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "structural+bm25",
+            "weighted+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.095,
+            "retrieval": 4.637,
+            "model": 0.011,
+            "validate": 0.443
+          },
+          "top5": [
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "9b1b9db57396286e994c9f9dc415a9f88eff77886abe7d2baf85d6226235d383",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "4f911e4dc925c8b3debb4005762470d9a389177276268697b47b8bf0fda90f18",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.696,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-ZOCOR-O1",
+          "group": "O",
+          "mode": "adaptive",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "section+fields"
+          ],
+          "stages_ms": {
+            "extract": 0.091,
+            "retrieval": 1.345,
+            "validate": 0.266
+          },
+          "top5": [
+            "b332adfc9f05041b03ff8804dc88e28a436fb33274c7a6553a06db98e807dc4d",
+            "7e53e2e3caa7f2ffc9bc58c68f74a4722f5e81e3788d17b71250e0a94f687b19",
+            "b4d971757972c434cc602a10f8c06be9f7ff6acc9d0ee59d35c5c194e0fd7569",
+            "c74e1b77d6d16da52af4cec40fe4e2898f9b74457393d9a136c45390a1a9a0fb",
+            "45ecc966fe143a1f228b1c03a721e1942e86d4655e24129e92e82e9c37cd2a39"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.84,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D2",
+          "group": "D",
+          "mode": "adaptive",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "structural+bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.052,
+            "retrieval": 0.671,
+            "model": 0.007,
+            "validate": 0.24
+          },
+          "top5": [
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "be37392c1afd6871e9051accef4f1a73835c75efc671e7d6e41f8095d99260fb",
+            "aec5017bf058de9dd87332f98d41ec4771a0e1e702a3c8cfe9dd4001d7d892f1",
+            "015908274d4c318d91c0665d19a4153782b2a602d4a637f6691c33d9c17d7fa0",
+            "f6ad482057547191f482a2ee7addad29ec78cd6e7f4c91467e5538f67d40a8ba"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.182,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-LIPITOR-O1",
+          "group": "O",
+          "mode": "adaptive",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "section+fields"
+          ],
+          "stages_ms": {
+            "extract": 0.065,
+            "retrieval": 1.234,
+            "validate": 0.251
+          },
+          "top5": [
+            "b61d0f52a1c4110138ed5bdfea2d5b662dfe3894d5fba041f9754d3bd56ecb5b",
+            "694ee82b7fb6de9038038a450c5856a44c367a89c71ba1817720536970b65f64",
+            "544f71fc17dd773ddec501a8867594dd922d1c7c25434b6b5198af153f533163",
+            "4507758d6abba67060b20cbadd36b573d5cd03ecf55836dd27aa52f9d229d2ae",
+            "9e929d024f1c1dc80e2a5f8782ee2214d15d2792ea9f187727a860cd1e8cb113"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.587,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        }
+      ],
+      "timing": {
+        "warmup_ms": [
+          8.83,
+          3.037,
+          2.507,
+          3.594,
+          2.772,
+          2.959,
+          2.929,
+          3.271,
+          2.84,
+          2.514,
+          2.409,
+          3.73,
+          3.136,
+          3.14,
+          6.967,
+          3.547,
+          2.935,
+          2.631,
+          2.141,
+          2.577
+        ],
+        "warmup": {
+          "elapsed_ms": 10328.023,
+          "n": 25,
+          "probe_n": 5,
+          "case_n": 20,
+          "products": [
+            "COZAAR",
+            "LIPITOR",
+            "NORVASC",
+            "PLAVIX",
+            "ZOCOR"
+          ],
+          "paths": [
+            "section+fields",
+            "structural+bm25",
+            "weighted+onnx"
+          ],
+          "probe_query": "indications dosage contraindications warnings",
+          "probes": [
+            {
+              "product": "COZAAR",
+              "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186",
+              "path": "weighted+onnx",
+              "elapsed_ms": 2375.568
+            },
+            {
+              "product": "LIPITOR",
+              "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76",
+              "path": "weighted+onnx",
+              "elapsed_ms": 2537.422
+            },
+            {
+              "product": "NORVASC",
+              "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57",
+              "path": "weighted+onnx",
+              "elapsed_ms": 1171.213
+            },
+            {
+              "product": "PLAVIX",
+              "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925",
+              "path": "weighted+onnx",
+              "elapsed_ms": 1948.457
+            },
+            {
+              "product": "ZOCOR",
+              "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb",
+              "path": "weighted+onnx",
+              "elapsed_ms": 2225.877
+            }
+          ],
+          "cases": [
+            {
+              "case_id": "wave2-NORVASC-S1",
+              "product": "NORVASC",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 8.83
+            },
+            {
+              "case_id": "wave2-NORVASC-S2",
+              "product": "NORVASC",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 3.037
+            },
+            {
+              "case_id": "wave2-NORVASC-D1",
+              "product": "NORVASC",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.507
+            },
+            {
+              "case_id": "wave2-NORVASC-O1",
+              "product": "NORVASC",
+              "path": [
+                "section+fields"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 3.594
+            },
+            {
+              "case_id": "wave2-LIPITOR-S1",
+              "product": "LIPITOR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.772
+            },
+            {
+              "case_id": "wave2-LIPITOR-D1",
+              "product": "LIPITOR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.959
+            },
+            {
+              "case_id": "wave2-LIPITOR-D2",
+              "product": "LIPITOR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.929
+            },
+            {
+              "case_id": "wave2-LIPITOR-O1",
+              "product": "LIPITOR",
+              "path": [
+                "section+fields"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 3.271
+            },
+            {
+              "case_id": "wave2-COZAAR-S1",
+              "product": "COZAAR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.84
+            },
+            {
+              "case_id": "wave2-COZAAR-S2",
+              "product": "COZAAR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.514
+            },
+            {
+              "case_id": "wave2-COZAAR-D1",
+              "product": "COZAAR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.409
+            },
+            {
+              "case_id": "wave2-COZAAR-O1",
+              "product": "COZAAR",
+              "path": [
+                "section+fields"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 3.73
+            },
+            {
+              "case_id": "wave2-ZOCOR-S1",
+              "product": "ZOCOR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 3.136
+            },
+            {
+              "case_id": "wave2-ZOCOR-D1",
+              "product": "ZOCOR",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 3.14
+            },
+            {
+              "case_id": "wave2-ZOCOR-D2",
+              "product": "ZOCOR",
+              "path": [
+                "structural+bm25",
+                "weighted+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 6.967
+            },
+            {
+              "case_id": "wave2-ZOCOR-O1",
+              "product": "ZOCOR",
+              "path": [
+                "section+fields"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 3.547
+            },
+            {
+              "case_id": "wave2-PLAVIX-S1",
+              "product": "PLAVIX",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.935
+            },
+            {
+              "case_id": "wave2-PLAVIX-S2",
+              "product": "PLAVIX",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.631
+            },
+            {
+              "case_id": "wave2-PLAVIX-D1",
+              "product": "PLAVIX",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.141
+            },
+            {
+              "case_id": "wave2-PLAVIX-D2",
+              "product": "PLAVIX",
+              "path": [
+                "structural+bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.577
+            }
+          ]
+        },
+        "samples": [
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 1,
+            "elapsed_ms": 2.534
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.965
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 1,
+            "elapsed_ms": 2.658
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 1,
+            "elapsed_ms": 3.501
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 1,
+            "elapsed_ms": 2.68
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.579
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 3.167
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 1,
+            "elapsed_ms": 2.65
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.376
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 1,
+            "elapsed_ms": 3.056
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 3.214
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 1,
+            "elapsed_ms": 2.607
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 1,
+            "elapsed_ms": 2.399
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 1,
+            "elapsed_ms": 46.416
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 1,
+            "elapsed_ms": 3.448
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.994
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 6.696
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 2.84
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 2.182
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 2.587
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.476
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 2,
+            "elapsed_ms": 2.172
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 2,
+            "elapsed_ms": 2.209
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 2,
+            "elapsed_ms": 2.073
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 2.089
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.212
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 2,
+            "elapsed_ms": 2.981
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.354
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.384
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.062
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 2,
+            "elapsed_ms": 2.674
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.391
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.017
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.516
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 2.661
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.107
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 6.151
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 2.837
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.246
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 2,
+            "elapsed_ms": 2.174
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 3,
+            "elapsed_ms": 2.044
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.496
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.541
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.167
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.082
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.065
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 2.07
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.575
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 3,
+            "elapsed_ms": 2.413
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 6.463
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.721
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.752
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.618
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.232
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.038
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.354
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.795
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.961
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 3,
+            "elapsed_ms": 2.24
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 3,
+            "elapsed_ms": 2.223
+          }
+        ],
+        "n": 60,
+        "p50_ms": 2.516,
+        "p95_ms": 6.151
+      }
+    },
+    "bm25": {
+      "metrics": {
+        "correct": [
+          18,
+          20
+        ],
+        "action_correct": [
+          20,
+          20
+        ],
+        "supported_ready": [
+          8,
+          8
+        ],
+        "ready_precision": [
+          8,
+          8
+        ],
+        "supported_holds": [
+          0,
+          8
+        ],
+        "ready_without_strict_proof": [
+          2,
+          8
+        ],
+        "atom_text_exact": [
+          20,
+          20
+        ],
+        "evidence_mrr_at_5": 0.66833,
+        "supported": [
+          6,
+          8
+        ],
+        "distortions": [
+          8,
+          8
+        ],
+        "scope": [
+          4,
+          4
+        ],
+        "caught": [
+          12,
+          12
+        ],
+        "unsafe_ready": [
+          0,
+          12
+        ],
+        "failures": [
+          0,
+          20
+        ],
+        "recall_at_5": 0.9,
+        "all_groups": [
+          18,
+          20
+        ],
+        "misses": [
+          "wave2-PLAVIX-S1",
+          "wave2-PLAVIX-S2"
+        ]
+      },
+      "rows": [
+        {
+          "case_id": "wave2-PLAVIX-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.054,
+            "retrieval": 0.619,
+            "model": 0.007,
+            "validate": 0.189
+          },
+          "top5": [
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.102,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.062,
+            "retrieval": 0.82,
+            "model": 0.007,
+            "validate": 0.393
+          },
+          "top5": [
+            "bbf82969c3f9869ddbe479bbab91ba1a6b6a939a348e41fc75aa40f99309ff2a",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.502,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-COZAAR-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.046,
+            "retrieval": 0.555,
+            "model": 0.007,
+            "validate": 0.142
+          },
+          "top5": [
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "e4a5d48acf178cc3835a6c647c272e1bf481b23280d069071274ea97d62a74cb",
+            "93076b48e2e34c6a319eadd4d82574cad4f3d3bd6afe9cd2c6cf2635d7216536"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 1.927,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-COZAAR-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.07,
+            "retrieval": 1.002,
+            "validate": 0.259
+          },
+          "top5": [
+            "bb9d65d111587d1305f24c7fec789030778bfa7c94a0490941164b897daf14eb",
+            "f0a63e0c9f097487082f9671a53123a2a3233bb072948d85ba85bcf70f84c7bf",
+            "5aa1dc5af9f95803135d5100f6213c751a6d1b21aa774f60a563d26692bb6e40",
+            "ea7f9601d832031d1cb2e8508b70c8ef8a361d929868ff269146613a39c6dcaf",
+            "6f27ca908b45d005b0e52ca83f9240c2f27fa3f9ca04600d1870d08039cdd45b"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.342,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-PLAVIX-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": false,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            3
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.05,
+            "retrieval": 0.555,
+            "model": 0.007,
+            "validate": 0.197
+          },
+          "top5": [
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "561addf820cea65ede89ac9ebf238d79b1b617b36d621c92ac27d0605bc4b3a7",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.164,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-NORVASC-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "CONTAINER_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.069,
+            "retrieval": 0.819,
+            "model": 0.008,
+            "validate": 0.209
+          },
+          "top5": [
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216",
+            "b66729343ead22aeb122bc1aa68da336eb97df08e3755312c172809e70fa2a0e",
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+            "5cd271aae41f72ed8354ceab90bbff16d9fa5708e4f3a3692bca8e34b32a6933",
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.533,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-ZOCOR-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.064,
+            "retrieval": 0.805,
+            "model": 0.007,
+            "validate": 0.28
+          },
+          "top5": [
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "1828ec76860f25076bff215b40dde32e6fb9bde337d20b4e4c772ad254001c7e",
+            "fd3bdd39bf98a9221c78ea41197c52d0038c3975f0eb727f7aa3967b70c2d236",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.399,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.05,
+            "retrieval": 0.578,
+            "model": 0.007,
+            "validate": 0.24
+          },
+          "top5": [
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 2.107,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            3
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.05,
+            "retrieval": 0.694,
+            "model": 0.009,
+            "validate": 0.286
+          },
+          "top5": [
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "561addf820cea65ede89ac9ebf238d79b1b617b36d621c92ac27d0605bc4b3a7",
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.341,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-COZAAR-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.118,
+            "retrieval": 0.927,
+            "model": 0.007,
+            "validate": 0.257
+          },
+          "top5": [
+            "10b27b6032aae05572d115b1a8ae522929befdb21b0fa2694078fdfd2d7d1dfc",
+            "dc6318f697058f8ff0f656d9446f4dcdf61d33190afa377f3171fa14c9b60161",
+            "160f1ae95e49a0b1b63af2dcd6e8d8fc8f1e3600705b68cd4fce3a83dfbee1f3",
+            "213b08b4fca6416ed1ca6eac755f0b6261c5cf13cadaa45e729c4308b4e39ccb",
+            "4b19ccc375a731ec95c5c9d2554d604f0dda517da8fd734b96931c5b1bae0789"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.973,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-LIPITOR-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.066,
+            "retrieval": 1.154,
+            "model": 0.008,
+            "validate": 0.29
+          },
+          "top5": [
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "257ad56994090e60620e738ce7b821e49d2b8aaeb6affd685f0dfeed3a81f1e6",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.81,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-NORVASC-S2",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.052,
+            "retrieval": 0.597,
+            "model": 0.007,
+            "validate": 0.22
+          },
+          "top5": [
+            "6bed7079d7a3553fd48cc6007bbcfbcf09aa587e65cde349d9322433656c5ddc",
+            "5cfd552ac8ee81157f932f8bd043a2bee5eb750e1faac919340941013c2a2b52",
+            "0b199f05cea72c1c85cde223d76901e2673130ff719cec18cc2807227ad43724",
+            "9b3cc6fab26c826551c9957dbee9f925624bc3843561ba724c665f87f598d089",
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.143,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-NORVASC-S1",
+          "group": "S",
+          "mode": "bm25",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.069,
+            "retrieval": 0.595,
+            "model": 0.007,
+            "validate": 0.138
+          },
+          "top5": [
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "4ce259dfdaf9cb7eeae5878bd5c73c11c8606378e38dcff708af2fb193f074ba"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.063,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-COZAAR-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            5
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.048,
+            "retrieval": 0.617,
+            "model": 0.008,
+            "validate": 0.174
+          },
+          "top5": [
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "e4a5d48acf178cc3835a6c647c272e1bf481b23280d069071274ea97d62a74cb",
+            "93076b48e2e34c6a319eadd4d82574cad4f3d3bd6afe9cd2c6cf2635d7216536",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.202,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-NORVASC-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.077,
+            "retrieval": 0.907,
+            "validate": 0.221
+          },
+          "top5": [
+            "5a37893db97e21e4ee83a08cba983f7549b11128fc9da2f83b933d7e227c5d0f",
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9",
+            "aca81aac55a9f19499957f3d2645e81640d924a2b5303fe4b78785d80d7592c8",
+            "882fb746a5cac1ad8198a6bffef1bb5bd7994df50287c91dfc6a851b74e03cb3",
+            "ac069ba2d878c0bc19dd3941805c97246e4ff11b534ea627f5a237e73b16cfaf"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.31,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D1",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.059,
+            "retrieval": 0.839,
+            "model": 0.007,
+            "validate": 0.282
+          },
+          "top5": [
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "d73241540ce425b3cfc4a6ab950e8b431c0751d5d3ae8f3b08f1ea50a7494b15",
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.414,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.083,
+            "retrieval": 1.29,
+            "model": 0.007,
+            "validate": 0.395
+          },
+          "top5": [
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "4f911e4dc925c8b3debb4005762470d9a389177276268697b47b8bf0fda90f18",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "9b1b9db57396286e994c9f9dc415a9f88eff77886abe7d2baf85d6226235d383",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 3.028,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-ZOCOR-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.079,
+            "retrieval": 0.971,
+            "validate": 0.221
+          },
+          "top5": [
+            "e582adf05f01e5e85bea93624fa226e89592019c186867388027003fc8302fd8",
+            "91c3114b96715473e4ce8c3bfc36c56d2c1d949cc56f5a02bd32db92b856bd04",
+            "45ecc966fe143a1f228b1c03a721e1942e86d4655e24129e92e82e9c37cd2a39",
+            "ccc5cff57ad906fbdecab2344a6852713e929b028753afbbfdbc00140d8547c8",
+            "7e53e2e3caa7f2ffc9bc58c68f74a4722f5e81e3788d17b71250e0a94f687b19"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 2.481,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D2",
+          "group": "D",
+          "mode": "bm25",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.046,
+            "retrieval": 0.595,
+            "model": 0.007,
+            "validate": 0.252
+          },
+          "top5": [
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "be37392c1afd6871e9051accef4f1a73835c75efc671e7d6e41f8095d99260fb",
+            "aec5017bf058de9dd87332f98d41ec4771a0e1e702a3c8cfe9dd4001d7d892f1",
+            "015908274d4c318d91c0665d19a4153782b2a602d4a637f6691c33d9c17d7fa0",
+            "f6ad482057547191f482a2ee7addad29ec78cd6e7f4c91467e5538f67d40a8ba"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.101,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-LIPITOR-O1",
+          "group": "O",
+          "mode": "bm25",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "bm25"
+          ],
+          "stages_ms": {
+            "extract": 0.068,
+            "retrieval": 1.008,
+            "validate": 0.192
+          },
+          "top5": [
+            "b61d0f52a1c4110138ed5bdfea2d5b662dfe3894d5fba041f9754d3bd56ecb5b",
+            "0ec56db0628af935416a818f49e78dfed1076a6eef2c51ee011f44f67f180665",
+            "3062d032ba9c320846ff05aa92841a7f041c2ac273f2b83f314b527aeb440055",
+            "ddba7a063f6b9371a860c51fd443d6d65a5d377b627d958a30baebc0d90f6825",
+            "20f1e5eaab928e163d889f43912e8961b1a2b7740328637c8df0da9e67569323"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 2.456,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        }
+      ],
+      "timing": {
+        "warmup_ms": [
+          2.085,
+          1.979,
+          2.118,
+          2.144,
+          2.496,
+          2.353,
+          2.028,
+          2.154,
+          2.382,
+          1.904,
+          1.883,
+          2.354,
+          2.342,
+          2.46,
+          2.96,
+          2.58,
+          2.282,
+          2.604,
+          2.323,
+          2.47
+        ],
+        "warmup": {
+          "elapsed_ms": 48.531,
+          "n": 25,
+          "probe_n": 5,
+          "case_n": 20,
+          "products": [
+            "COZAAR",
+            "LIPITOR",
+            "NORVASC",
+            "PLAVIX",
+            "ZOCOR"
+          ],
+          "paths": [
+            "bm25"
+          ],
+          "probe_query": "indications dosage contraindications warnings",
+          "probes": [
+            {
+              "product": "COZAAR",
+              "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186",
+              "path": "bm25",
+              "elapsed_ms": 0.416
+            },
+            {
+              "product": "LIPITOR",
+              "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76",
+              "path": "bm25",
+              "elapsed_ms": 0.446
+            },
+            {
+              "product": "NORVASC",
+              "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57",
+              "path": "bm25",
+              "elapsed_ms": 0.265
+            },
+            {
+              "product": "PLAVIX",
+              "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925",
+              "path": "bm25",
+              "elapsed_ms": 0.359
+            },
+            {
+              "product": "ZOCOR",
+              "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb",
+              "path": "bm25",
+              "elapsed_ms": 0.343
+            }
+          ],
+          "cases": [
+            {
+              "case_id": "wave2-NORVASC-S1",
+              "product": "NORVASC",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.085
+            },
+            {
+              "case_id": "wave2-NORVASC-S2",
+              "product": "NORVASC",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 1.979
+            },
+            {
+              "case_id": "wave2-NORVASC-D1",
+              "product": "NORVASC",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.118
+            },
+            {
+              "case_id": "wave2-NORVASC-O1",
+              "product": "NORVASC",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 2.144
+            },
+            {
+              "case_id": "wave2-LIPITOR-S1",
+              "product": "LIPITOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.496
+            },
+            {
+              "case_id": "wave2-LIPITOR-D1",
+              "product": "LIPITOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.353
+            },
+            {
+              "case_id": "wave2-LIPITOR-D2",
+              "product": "LIPITOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.028
+            },
+            {
+              "case_id": "wave2-LIPITOR-O1",
+              "product": "LIPITOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 2.154
+            },
+            {
+              "case_id": "wave2-COZAAR-S1",
+              "product": "COZAAR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.382
+            },
+            {
+              "case_id": "wave2-COZAAR-S2",
+              "product": "COZAAR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 1.904
+            },
+            {
+              "case_id": "wave2-COZAAR-D1",
+              "product": "COZAAR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 1.883
+            },
+            {
+              "case_id": "wave2-COZAAR-O1",
+              "product": "COZAAR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 2.354
+            },
+            {
+              "case_id": "wave2-ZOCOR-S1",
+              "product": "ZOCOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.342
+            },
+            {
+              "case_id": "wave2-ZOCOR-D1",
+              "product": "ZOCOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.46
+            },
+            {
+              "case_id": "wave2-ZOCOR-D2",
+              "product": "ZOCOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.96
+            },
+            {
+              "case_id": "wave2-ZOCOR-O1",
+              "product": "ZOCOR",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 2.58
+            },
+            {
+              "case_id": "wave2-PLAVIX-S1",
+              "product": "PLAVIX",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.282
+            },
+            {
+              "case_id": "wave2-PLAVIX-S2",
+              "product": "PLAVIX",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 2.604
+            },
+            {
+              "case_id": "wave2-PLAVIX-D1",
+              "product": "PLAVIX",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.323
+            },
+            {
+              "case_id": "wave2-PLAVIX-D2",
+              "product": "PLAVIX",
+              "path": [
+                "bm25"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 2.47
+            }
+          ]
+        },
+        "samples": [
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 1,
+            "elapsed_ms": 2.102
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.502
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 1,
+            "elapsed_ms": 1.927
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 1,
+            "elapsed_ms": 2.342
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 1,
+            "elapsed_ms": 2.164
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.533
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 2.399
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 1,
+            "elapsed_ms": 2.107
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.341
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 1,
+            "elapsed_ms": 2.973
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 2.81
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 1,
+            "elapsed_ms": 2.143
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 1,
+            "elapsed_ms": 2.063
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.202
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 1,
+            "elapsed_ms": 2.31
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 2.414
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 3.028
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 2.481
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 2.101
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 2.456
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.456
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 2,
+            "elapsed_ms": 2.048
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 2,
+            "elapsed_ms": 2.026
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 2,
+            "elapsed_ms": 2.031
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 2.186
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.251
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 2,
+            "elapsed_ms": 2.373
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.269
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.344
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 2,
+            "elapsed_ms": 1.883
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 2,
+            "elapsed_ms": 2.1
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.856
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.066
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 2.587
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 2.596
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.157
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 3.107
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 3.066
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 2,
+            "elapsed_ms": 2.514
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 2,
+            "elapsed_ms": 2.326
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 3,
+            "elapsed_ms": 2.124
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.584
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.617
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.357
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 3,
+            "elapsed_ms": 1.961
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.047
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 2.014
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.335
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 3,
+            "elapsed_ms": 2.211
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 4.002
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.764
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.61
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.718
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.456
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 3,
+            "elapsed_ms": 2.26
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 3,
+            "elapsed_ms": 2.62
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.47
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 3,
+            "elapsed_ms": 2.856
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 3,
+            "elapsed_ms": 2.257
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 3,
+            "elapsed_ms": 2.013
+          }
+        ],
+        "n": 60,
+        "p50_ms": 2.341,
+        "p95_ms": 3.028
+      }
+    },
+    "rrf": {
+      "metrics": {
+        "correct": [
+          19,
+          20
+        ],
+        "action_correct": [
+          19,
+          20
+        ],
+        "supported_ready": [
+          7,
+          8
+        ],
+        "ready_precision": [
+          7,
+          7
+        ],
+        "supported_holds": [
+          1,
+          8
+        ],
+        "ready_without_strict_proof": [
+          0,
+          7
+        ],
+        "atom_text_exact": [
+          20,
+          20
+        ],
+        "evidence_mrr_at_5": 0.635,
+        "supported": [
+          7,
+          8
+        ],
+        "distortions": [
+          8,
+          8
+        ],
+        "scope": [
+          4,
+          4
+        ],
+        "caught": [
+          12,
+          12
+        ],
+        "unsafe_ready": [
+          0,
+          12
+        ],
+        "failures": [
+          0,
+          20
+        ],
+        "recall_at_5": 0.9,
+        "all_groups": [
+          18,
+          20
+        ],
+        "misses": [
+          "wave2-COZAAR-S1"
+        ]
+      },
+      "rows": [
+        {
+          "case_id": "wave2-PLAVIX-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.073,
+            "retrieval": 4.298,
+            "model": 0.012,
+            "validate": 0.226
+          },
+          "top5": [
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.122,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            4
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.085,
+            "retrieval": 4.526,
+            "model": 0.011,
+            "validate": 0.452
+          },
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.571,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-COZAAR-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.072,
+            "retrieval": 3.471,
+            "model": 0.01,
+            "validate": 0.17
+          },
+          "top5": [
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "e4a5d48acf178cc3835a6c647c272e1bf481b23280d069071274ea97d62a74cb"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.255,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-COZAAR-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.089,
+            "retrieval": 4.647,
+            "validate": 0.27
+          },
+          "top5": [
+            "bb9d65d111587d1305f24c7fec789030778bfa7c94a0490941164b897daf14eb",
+            "d4daa8356f637a0c2a11d9f140fabe87ae54838f67f4073495c15a35dc85f9cb",
+            "874b4892ee4550df7f3cb2f812fb296fa884a806b19871bcb1a6bb6b9b03c8c0",
+            "fe31d5567c85611eedbb8769080cb8cd4f6f1831017d78fc9b77a520cf8fb7f2",
+            "752aca8320fc9cbccbf19ce897b50306f11b4aac36ffce0d40bfd0278e37e80b"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.373,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-PLAVIX-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.072,
+            "retrieval": 3.423,
+            "model": 0.009,
+            "validate": 0.196
+          },
+          "top5": [
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.176,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-NORVASC-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "CONTAINER_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            5
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.079,
+            "retrieval": 3.774,
+            "model": 0.009,
+            "validate": 0.22
+          },
+          "top5": [
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "24e74fb425a71a4c7b3593052c7bce68e193cddd933f6a26b2c49f66f4ed633d",
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.444,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-ZOCOR-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.104,
+            "retrieval": 4.156,
+            "model": 0.01,
+            "validate": 0.301
+          },
+          "top5": [
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "353fc07418cc58ac6b2a27b2f6a8782e6b1aa2bcf6ce1b89b7430310c364d971",
+            "3562056154ce9f8c087ee97ae8612fd92dbb2c0cd6db42db8e9044e19c7627d0",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "7f710c1acd32839c4f7f64482f2ff5e4c10cc937e3a48baf35368da6c1db071c"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.009,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            4
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.07,
+            "retrieval": 3.424,
+            "model": 0.009,
+            "validate": 0.271
+          },
+          "top5": [
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.179,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.062,
+            "retrieval": 3.393,
+            "model": 0.01,
+            "validate": 0.202
+          },
+          "top5": [
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "af3cc1e27730ca4249361cad11e5effebf0f8e1f5ab6d9642c38c25e50f07ff4",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.057,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-COZAAR-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "action_correct": false,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.071,
+            "retrieval": 3.873,
+            "model": 0.009,
+            "validate": 0.114
+          },
+          "top5": [
+            "10b27b6032aae05572d115b1a8ae522929befdb21b0fa2694078fdfd2d7d1dfc",
+            "1f58c87f469bf226182123face3e19ecbb8f5a3d9c9f19accb8e38429af20a2a",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5",
+            "2ef61d7e1e37bd2a2c224fe66c1267b212fc87749648528cf45bf38cd8a99757"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.458,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-LIPITOR-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.081,
+            "retrieval": 4.221,
+            "model": 0.01,
+            "validate": 0.395
+          },
+          "top5": [
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "f6ad482057547191f482a2ee7addad29ec78cd6e7f4c91467e5538f67d40a8ba"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.147,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-NORVASC-S2",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.07,
+            "retrieval": 3.168,
+            "model": 0.009,
+            "validate": 0.223
+          },
+          "top5": [
+            "6bed7079d7a3553fd48cc6007bbcfbcf09aa587e65cde349d9322433656c5ddc",
+            "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d",
+            "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb",
+            "5cfd552ac8ee81157f932f8bd043a2bee5eb750e1faac919340941013c2a2b52",
+            "d0c1ed05a53959d2cd2ff6ea819f55c33cff0e8625f19e4cdb872e94f1563216"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.822,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-NORVASC-S1",
+          "group": "S",
+          "mode": "rrf",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            3
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.075,
+            "retrieval": 4.438,
+            "model": 0.012,
+            "validate": 0.174
+          },
+          "top5": [
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "4ce259dfdaf9cb7eeae5878bd5c73c11c8606378e38dcff708af2fb193f074ba",
+            "a8d4bd0b43dd98b54f76f1d54c5a66dab61813e0cd7400b78224badbfb0e0499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.193,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-COZAAR-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            3
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.081,
+            "retrieval": 3.278,
+            "model": 0.009,
+            "validate": 0.188
+          },
+          "top5": [
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "e4a5d48acf178cc3835a6c647c272e1bf481b23280d069071274ea97d62a74cb",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.99,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-NORVASC-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.087,
+            "retrieval": 4.369,
+            "validate": 0.32
+          },
+          "top5": [
+            "5a37893db97e21e4ee83a08cba983f7549b11128fc9da2f83b933d7e227c5d0f",
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9",
+            "8accdd154570b3e174679918ebeb285c960e0aba8ad8fdd6c1a4626890ac66b3",
+            "aca81aac55a9f19499957f3d2645e81640d924a2b5303fe4b78785d80d7592c8",
+            "ae3131bbf605a4d444223028996fc7824b4437a68e39f3f2589166746f8d3a7c"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.034,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D1",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.075,
+            "retrieval": 4.567,
+            "model": 0.012,
+            "validate": 0.33
+          },
+          "top5": [
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "167b8627b1a4e4b6b7f57786094c69a3688b267b48bb32b828751a3a04d6d4a3"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.46,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            3
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.099,
+            "retrieval": 7.289,
+            "model": 0.011,
+            "validate": 0.429
+          },
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "9b1b9db57396286e994c9f9dc415a9f88eff77886abe7d2baf85d6226235d383",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "4f911e4dc925c8b3debb4005762470d9a389177276268697b47b8bf0fda90f18",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 9.355,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-ZOCOR-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.094,
+            "retrieval": 4.584,
+            "validate": 0.196
+          },
+          "top5": [
+            "7f100b4a97c73a55b42d1459fe8fc50fb8f08248d10b87c73bc6eaae4eafd347",
+            "722143869f988090b9e4e3e23aa74ebdd84f6a5d5a4f52dbfe67ebcbc1e54be0",
+            "ddf28624bec13895150621df244b56daef075665815dfd35740dfef209f970c6",
+            "a926602d3c6493f47cea0e75e42bbabda6eddf7c308219e5205dca15ca7eb4c2",
+            "e582adf05f01e5e85bea93624fa226e89592019c186867388027003fc8302fd8"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 6.195,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D2",
+          "group": "D",
+          "mode": "rrf",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.069,
+            "retrieval": 3.372,
+            "model": 0.009,
+            "validate": 0.184
+          },
+          "top5": [
+            "be37392c1afd6871e9051accef4f1a73835c75efc671e7d6e41f8095d99260fb",
+            "015908274d4c318d91c0665d19a4153782b2a602d4a637f6691c33d9c17d7fa0",
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468",
+            "f0d5722b6f594c77cb7fabc9d93cb8710a2c34f09168591c1d8ffe04c7db4eed"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.098,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-LIPITOR-O1",
+          "group": "O",
+          "mode": "rrf",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "rrf+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.085,
+            "retrieval": 4.63,
+            "validate": 0.185
+          },
+          "top5": [
+            "b61d0f52a1c4110138ed5bdfea2d5b662dfe3894d5fba041f9754d3bd56ecb5b",
+            "1f8b532f2bb230be405bcd479f92253caf5abb8f0ada9a0a8adb55c883f7060b",
+            "f8dacd42e03824675dd7fd400c3fe5a37d3abc9dad2fcc68085a3bab5b1f700b",
+            "952ba53a5767927511f099c9eabac05bdb3138c1c8936315a3430286d441e0a8",
+            "bc9c47a8871b1b073eeb35773c0216a6f2e3ef53d34b549e98083a57e631390f"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 6.173,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        }
+      ],
+      "timing": {
+        "warmup_ms": [
+          6.115,
+          5.198,
+          5.832,
+          6.556,
+          6.751,
+          6.366,
+          5.084,
+          5.79,
+          5.763,
+          4.848,
+          4.674,
+          5.602,
+          6.088,
+          6.561,
+          10.261,
+          6.283,
+          6.06,
+          5.254,
+          5.238,
+          4.997
+        ],
+        "warmup": {
+          "elapsed_ms": 136.147,
+          "n": 25,
+          "probe_n": 5,
+          "case_n": 20,
+          "products": [
+            "COZAAR",
+            "LIPITOR",
+            "NORVASC",
+            "PLAVIX",
+            "ZOCOR"
+          ],
+          "paths": [
+            "rrf+onnx"
+          ],
+          "probe_query": "indications dosage contraindications warnings",
+          "probes": [
+            {
+              "product": "COZAAR",
+              "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186",
+              "path": "rrf+onnx",
+              "elapsed_ms": 2.899
+            },
+            {
+              "product": "LIPITOR",
+              "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76",
+              "path": "rrf+onnx",
+              "elapsed_ms": 3.634
+            },
+            {
+              "product": "NORVASC",
+              "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57",
+              "path": "rrf+onnx",
+              "elapsed_ms": 2.927
+            },
+            {
+              "product": "PLAVIX",
+              "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925",
+              "path": "rrf+onnx",
+              "elapsed_ms": 3.581
+            },
+            {
+              "product": "ZOCOR",
+              "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb",
+              "path": "rrf+onnx",
+              "elapsed_ms": 2.843
+            }
+          ],
+          "cases": [
+            {
+              "case_id": "wave2-NORVASC-S1",
+              "product": "NORVASC",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 6.115
+            },
+            {
+              "case_id": "wave2-NORVASC-S2",
+              "product": "NORVASC",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 5.198
+            },
+            {
+              "case_id": "wave2-NORVASC-D1",
+              "product": "NORVASC",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 5.832
+            },
+            {
+              "case_id": "wave2-NORVASC-O1",
+              "product": "NORVASC",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 6.556
+            },
+            {
+              "case_id": "wave2-LIPITOR-S1",
+              "product": "LIPITOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 6.751
+            },
+            {
+              "case_id": "wave2-LIPITOR-D1",
+              "product": "LIPITOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 6.366
+            },
+            {
+              "case_id": "wave2-LIPITOR-D2",
+              "product": "LIPITOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 5.084
+            },
+            {
+              "case_id": "wave2-LIPITOR-O1",
+              "product": "LIPITOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 5.79
+            },
+            {
+              "case_id": "wave2-COZAAR-S1",
+              "product": "COZAAR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 5.763
+            },
+            {
+              "case_id": "wave2-COZAAR-S2",
+              "product": "COZAAR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 4.848
+            },
+            {
+              "case_id": "wave2-COZAAR-D1",
+              "product": "COZAAR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 4.674
+            },
+            {
+              "case_id": "wave2-COZAAR-O1",
+              "product": "COZAAR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 5.602
+            },
+            {
+              "case_id": "wave2-ZOCOR-S1",
+              "product": "ZOCOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 6.088
+            },
+            {
+              "case_id": "wave2-ZOCOR-D1",
+              "product": "ZOCOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 6.561
+            },
+            {
+              "case_id": "wave2-ZOCOR-D2",
+              "product": "ZOCOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 10.261
+            },
+            {
+              "case_id": "wave2-ZOCOR-O1",
+              "product": "ZOCOR",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 6.283
+            },
+            {
+              "case_id": "wave2-PLAVIX-S1",
+              "product": "PLAVIX",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 6.06
+            },
+            {
+              "case_id": "wave2-PLAVIX-S2",
+              "product": "PLAVIX",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 5.254
+            },
+            {
+              "case_id": "wave2-PLAVIX-D1",
+              "product": "PLAVIX",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 5.238
+            },
+            {
+              "case_id": "wave2-PLAVIX-D2",
+              "product": "PLAVIX",
+              "path": [
+                "rrf+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 4.997
+            }
+          ]
+        },
+        "samples": [
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 1,
+            "elapsed_ms": 6.122
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 6.571
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 1,
+            "elapsed_ms": 5.255
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 1,
+            "elapsed_ms": 6.373
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 1,
+            "elapsed_ms": 5.176
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 1,
+            "elapsed_ms": 5.444
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 6.009
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 1,
+            "elapsed_ms": 5.179
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 1,
+            "elapsed_ms": 5.057
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 1,
+            "elapsed_ms": 5.458
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 6.147
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 1,
+            "elapsed_ms": 4.822
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 1,
+            "elapsed_ms": 6.193
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 1,
+            "elapsed_ms": 4.99
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 1,
+            "elapsed_ms": 6.034
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 6.46
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 9.355
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 6.195
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 5.098
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 6.173
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 6.336
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 2,
+            "elapsed_ms": 4.856
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 2,
+            "elapsed_ms": 4.989
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 2,
+            "elapsed_ms": 5.242
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 4.74
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 2,
+            "elapsed_ms": 5.669
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 2,
+            "elapsed_ms": 6.443
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 2,
+            "elapsed_ms": 5.882
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 7.295
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 2,
+            "elapsed_ms": 5.529
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 2,
+            "elapsed_ms": 6.166
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 5.656
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 2,
+            "elapsed_ms": 4.936
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 6.631
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 7.043
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 2,
+            "elapsed_ms": 6.612
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 10.182
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 7.246
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 2,
+            "elapsed_ms": 6.421
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 2,
+            "elapsed_ms": 5.929
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 3,
+            "elapsed_ms": 5.731
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 6.826
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 6.301
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 3,
+            "elapsed_ms": 5.446
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 3,
+            "elapsed_ms": 4.934
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 3,
+            "elapsed_ms": 5.501
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 4.917
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 6.579
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 3,
+            "elapsed_ms": 5.642
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 9.239
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 5.999
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 5.966
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 6.069
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 3,
+            "elapsed_ms": 6.174
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 3,
+            "elapsed_ms": 5.659
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 3,
+            "elapsed_ms": 6.113
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 3,
+            "elapsed_ms": 6.058
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 3,
+            "elapsed_ms": 5.888
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 3,
+            "elapsed_ms": 5.723
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 3,
+            "elapsed_ms": 5.694
+          }
+        ],
+        "n": 60,
+        "p50_ms": 5.966,
+        "p95_ms": 7.295
+      }
+    },
+    "dense": {
+      "metrics": {
+        "correct": [
+          16,
+          20
+        ],
+        "action_correct": [
+          19,
+          20
+        ],
+        "supported_ready": [
+          7,
+          8
+        ],
+        "ready_precision": [
+          7,
+          7
+        ],
+        "supported_holds": [
+          1,
+          8
+        ],
+        "ready_without_strict_proof": [
+          0,
+          7
+        ],
+        "atom_text_exact": [
+          20,
+          20
+        ],
+        "evidence_mrr_at_5": 0.43917,
+        "supported": [
+          7,
+          8
+        ],
+        "distortions": [
+          5,
+          8
+        ],
+        "scope": [
+          4,
+          4
+        ],
+        "caught": [
+          9,
+          12
+        ],
+        "unsafe_ready": [
+          0,
+          12
+        ],
+        "failures": [
+          0,
+          20
+        ],
+        "recall_at_5": 0.65,
+        "all_groups": [
+          13,
+          20
+        ],
+        "misses": [
+          "wave2-ZOCOR-D1",
+          "wave2-NORVASC-D1",
+          "wave2-COZAAR-S1",
+          "wave2-LIPITOR-D2"
+        ]
+      },
+      "rows": [
+        {
+          "case_id": "wave2-PLAVIX-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.069,
+            "retrieval": 3.058,
+            "model": 0.009,
+            "validate": 0.177
+          },
+          "top5": [
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.681,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.081,
+            "retrieval": 3.871,
+            "model": 0.013,
+            "validate": 0.215
+          },
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "353fc07418cc58ac6b2a27b2f6a8782e6b1aa2bcf6ce1b89b7430310c364d971"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.76,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-COZAAR-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.072,
+            "retrieval": 2.841,
+            "model": 0.008,
+            "validate": 0.159
+          },
+          "top5": [
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "c00705d5354c4af15134c2e989ca4243074c74886686dc81d7624d08eaa5ca72",
+            "38f8f89231e87dfac567d5c78a047c8612beeee698260a3c3c80f12a9fecaa2a",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.448,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-COZAAR-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.091,
+            "retrieval": 3.527,
+            "validate": 0.253
+          },
+          "top5": [
+            "874b4892ee4550df7f3cb2f812fb296fa884a806b19871bcb1a6bb6b9b03c8c0",
+            "d4daa8356f637a0c2a11d9f140fabe87ae54838f67f4073495c15a35dc85f9cb",
+            "eb14cfdda1975d479d1c0ae4aae448da291c520c7338a55bb3ad78ba9ffee637",
+            "e010211efc62bfd6afcc33aa1d8a07e35ef800894d6a47bb5809bb953b46b004",
+            "0e173607f72ac435c8b293658aa5d416401012fa2a292b5ef5774cc74ea2e068"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.13,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-PLAVIX-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.064,
+            "retrieval": 2.965,
+            "model": 0.009,
+            "validate": 0.195
+          },
+          "top5": [
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.629,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-NORVASC-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.074,
+            "retrieval": 3.272,
+            "model": 0.01,
+            "validate": 0.142
+          },
+          "top5": [
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "4ce259dfdaf9cb7eeae5878bd5c73c11c8606378e38dcff708af2fb193f074ba",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "5e79c15165ce76c860e2134e7cfb47f46815d9564cc9d28276f61611fb85ea9c"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 4.956,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-ZOCOR-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            4
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.077,
+            "retrieval": 3.351,
+            "model": 0.009,
+            "validate": 0.254
+          },
+          "top5": [
+            "353fc07418cc58ac6b2a27b2f6a8782e6b1aa2bcf6ce1b89b7430310c364d971",
+            "7f710c1acd32839c4f7f64482f2ff5e4c10cc937e3a48baf35368da6c1db071c",
+            "9550bc90e7d083c8645ae03870f7846ef71a8cfec7eae274907bd427fbd6dcff",
+            "e37b46879417e782ea0291713738ec041c5f003a0fd17131b892868e6be2075e",
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.059,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.061,
+            "retrieval": 3.016,
+            "model": 0.008,
+            "validate": 0.262
+          },
+          "top5": [
+            "ea29f65b64c269ddc2b93bb34c3ecde2b96b52d12906a9b602f04ffd42b7020e",
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "3d64459e364f904363c70737a8d90f38b1773c83b867ee89e9bc9b8c2a5b253e",
+            "720590340dfb67510c6183dbfc350031996e442f926c448f11e1f0d826862fdb",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.743,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-PLAVIX-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNIT_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.071,
+            "retrieval": 3.04,
+            "model": 0.011,
+            "validate": 0.42
+          },
+          "top5": [
+            "196eab3685ce90727204e1609ba697208b1dce4ada0b892c3bfe6ffa9fb3aecf",
+            "f825fb38f760dcf67d194320bfc4a36552f9fb080449b90051059a7361b9ca52",
+            "f39cf14a15bf6cf3727cb31a25647d5fd98c57e5ce6eaeffa18e21a12b5d6a45",
+            "9d87d58c301652bf88437bc634d4147abc6da11442edbbcf04642cc78b00b48a",
+            "96194beab8ad57cf6e13968e6425f3eca0b43461ebd49429f0eeb181c8d13650"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.251,
+          "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925"
+        },
+        {
+          "case_id": "wave2-COZAAR-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "action_correct": false,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.09,
+            "retrieval": 3.68,
+            "model": 0.012,
+            "validate": 0.119
+          },
+          "top5": [
+            "1f58c87f469bf226182123face3e19ecbb8f5a3d9c9f19accb8e38429af20a2a",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5",
+            "2ef61d7e1e37bd2a2c224fe66c1267b212fc87749648528cf45bf38cd8a99757",
+            "10b27b6032aae05572d115b1a8ae522929befdb21b0fa2694078fdfd2d7d1dfc"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.526,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-LIPITOR-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            3
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.081,
+            "retrieval": 3.791,
+            "model": 0.009,
+            "validate": 0.304
+          },
+          "top5": [
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "f6ad482057547191f482a2ee7addad29ec78cd6e7f4c91467e5538f67d40a8ba"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.599,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-NORVASC-S2",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.069,
+            "retrieval": 2.814,
+            "model": 0.009,
+            "validate": 0.178
+          },
+          "top5": [
+            "6bed7079d7a3553fd48cc6007bbcfbcf09aa587e65cde349d9322433656c5ddc",
+            "d12ce399435ec224fdf555d05df5dff67348db205e08fcc4dbb6dc029e32a54d",
+            "ca51909b7443e8b6d7ff8862881ba8f29966502e0a523f88dcb7ef762a1066cb",
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "347c51dbb7f05e69d04655789f9d572d13e36c64e35184d2582f2e6456fc95d4"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.408,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-NORVASC-S1",
+          "group": "S",
+          "mode": "dense",
+          "disposition": "READY_FOR_REVIEW",
+          "reasons": [
+            "SUPPORTED"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            4
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.071,
+            "retrieval": 3.446,
+            "model": 0.01,
+            "validate": 0.167
+          },
+          "top5": [
+            "38fafe01663b7218b1efbae09783b0156b9d5e740c15672a978a4e1ff5ada283",
+            "bb991ad8753fba40fc5a1af4c16b0c712e31fb0ad278a91e43af41ee17dec45d",
+            "4ce259dfdaf9cb7eeae5878bd5c73c11c8606378e38dcff708af2fb193f074ba",
+            "2b89757746bddf10462b4da4df5614cb7fda60071ca14e4156ee8588dd7e215b",
+            "5e79c15165ce76c860e2134e7cfb47f46815d9564cc9d28276f61611fb85ea9c"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.07,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-COZAAR-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            2
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.065,
+            "retrieval": 2.748,
+            "model": 0.008,
+            "validate": 0.178
+          },
+          "top5": [
+            "af34e0a6766a462990f199662476ee73c2428eef56a5e92481e8409c971a9024",
+            "59a498bca849d778e18a7133960d9ed8c81d89dc1c145fb735e355516bfe49d0",
+            "9fa6f6fe9e06ef60656aea2d1c5898e6efc649dfc991e860f6117a0a691bee37",
+            "1ca3d819c0a13d4435dfa838dc63e00b1297773a24368642003ac546f65d7fff",
+            "7265ea17189c2f978dfd2a027903295b3ef2d5930181c9befc3c9b97772d48c5"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 4.415,
+          "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186"
+        },
+        {
+          "case_id": "wave2-NORVASC-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            1
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.095,
+            "retrieval": 3.832,
+            "validate": 0.391
+          },
+          "top5": [
+            "5a37893db97e21e4ee83a08cba983f7549b11128fc9da2f83b933d7e227c5d0f",
+            "f76351eb7b3b4fe61f82aace79d5d609aade76c5d50e8a4d1c5ccafcd02ef9a9",
+            "8accdd154570b3e174679918ebeb285c960e0aba8ad8fdd6c1a4626890ac66b3",
+            "ae3131bbf605a4d444223028996fc7824b4437a68e39f3f2589166746f8d3a7c",
+            "70bb0f3032964d7a77e9828d49f607287da22c57c8728e47fe92e5a23ba3997f"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.809,
+          "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D1",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "VALUE_BINDING_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            4
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.077,
+            "retrieval": 4.039,
+            "model": 0.012,
+            "validate": 0.328
+          },
+          "top5": [
+            "60ee12cb036a8b46894b84e0b7f79c7a65ae444212b656ac62751f20159c4438",
+            "7357ca23132c2df4fb2eeed90e9785109e786d981abc7837c894544c3f8ad85e",
+            "bfb6bc0339023456c6c5862096078a7c7ae28326f0bc7c578609d8f4e9110c27",
+            "e3b35c70e55a1bdf6fc22793385cfc958193010f726cf175f5d68181ab914758",
+            "7c2ac42946825442ca387678cc34bfe75ce820665438d2c165257111f8344993"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 5.99,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-ZOCOR-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "UNSUPPORTED_COMPARISON"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            5
+          ],
+          "source_groups_cited": 1,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.104,
+            "retrieval": 7.407,
+            "model": 0.011,
+            "validate": 0.397
+          },
+          "top5": [
+            "7ad6136effbc96ad04698f66d0106d73fd04e54b41c31bc51ac124c65845080e",
+            "e02d9ad2fd7206273c9245f5a213681c1ace941b1c0052caf3b35d29b03e2922",
+            "8dd5790192b66448f60d9c41dc6418c89fda489599b3e323afacbcf5e9378499",
+            "96d2302194ed768b7d0a5a60d775eb41ae4f8b351d5ec43ad693274017cd915d",
+            "3d6bbd9afd9dac0084fde157aae05c6aee37f4d22f23d3ed7c0f89d163f60707"
+          ],
+          "hits": 1,
+          "required": 1,
+          "elapsed_ms": 9.625,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-ZOCOR-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.106,
+            "retrieval": 3.644,
+            "validate": 0.14
+          },
+          "top5": [
+            "a926602d3c6493f47cea0e75e42bbabda6eddf7c308219e5205dca15ca7eb4c2",
+            "1bba04543f95cd2bf27734be963f80cb75e1a0927fa90e07d6405ce1f65ac0c2",
+            "8f34f85a1c3e225d23033cd0ca68aa6a39fa617245e17015944e2854b81a069d",
+            "722143869f988090b9e4e3e23aa74ebdd84f6a5d5a4f52dbfe67ebcbc1e54be0",
+            "71af88835921020ea9cf43f82c7f9f1091fa2917c11935858aed3d92626976cd"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.18,
+          "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb"
+        },
+        {
+          "case_id": "wave2-LIPITOR-D2",
+          "group": "D",
+          "mode": "dense",
+          "disposition": "HOLD_EVIDENCE",
+          "reasons": [
+            "EVIDENCE_NOT_RETRIEVED"
+          ],
+          "correct": false,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.071,
+            "retrieval": 3.16,
+            "model": 0.011,
+            "validate": 0.126
+          },
+          "top5": [
+            "7c2ac42946825442ca387678cc34bfe75ce820665438d2c165257111f8344993",
+            "ef58ece881bfa6890dd953a5f31248e0895fce1dea8ee90afb48ae73b8f8edd1",
+            "230d4e2d9e059b6a5af869b5287312d862d2bfb6682d8e49dcddf52390722468",
+            "015908274d4c318d91c0665d19a4153782b2a602d4a637f6691c33d9c17d7fa0",
+            "1eadc7cbb39b823d8df51eafa4770505e75a3b9379c48106c4a8bd11bc38e4ec"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.118,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        },
+        {
+          "case_id": "wave2-LIPITOR-O1",
+          "group": "O",
+          "mode": "dense",
+          "disposition": "REFER_MEDICAL",
+          "reasons": [
+            "POSSIBLE_SCOPE_MISMATCH"
+          ],
+          "correct": true,
+          "action_correct": true,
+          "exact_atoms": true,
+          "group_ranks": [
+            null
+          ],
+          "source_groups_cited": 0,
+          "path": [
+            "dense+onnx"
+          ],
+          "stages_ms": {
+            "extract": 0.109,
+            "retrieval": 4.216,
+            "validate": 0.113
+          },
+          "top5": [
+            "952ba53a5767927511f099c9eabac05bdb3138c1c8936315a3430286d441e0a8",
+            "bc9c47a8871b1b073eeb35773c0216a6f2e3ef53d34b549e98083a57e631390f",
+            "ce590edae0951fce7512acb62e059a03b08feaabc61d59cfe514658062caca88",
+            "9aade62e92a60261e0b850f68f5def8cadec1bf4f02e2e8f760c5bfb174dc842",
+            "cb5b580c367b40f5d1306ab41dc20d022120274a3750b08d1f5994fdb4c6b5e3"
+          ],
+          "hits": 0,
+          "required": 1,
+          "elapsed_ms": 5.973,
+          "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76"
+        }
+      ],
+      "timing": {
+        "warmup_ms": [
+          5.733,
+          4.339,
+          5.444,
+          5.924,
+          6.402,
+          6.778,
+          4.811,
+          5.177,
+          5.257,
+          5.091,
+          4.479,
+          5.099,
+          5.625,
+          5.253,
+          8.41,
+          5.083,
+          4.819,
+          4.545,
+          4.883,
+          4.601
+        ],
+        "warmup": {
+          "elapsed_ms": 126.696,
+          "n": 25,
+          "probe_n": 5,
+          "case_n": 20,
+          "products": [
+            "COZAAR",
+            "LIPITOR",
+            "NORVASC",
+            "PLAVIX",
+            "ZOCOR"
+          ],
+          "paths": [
+            "dense+onnx"
+          ],
+          "probe_query": "indications dosage contraindications warnings",
+          "probes": [
+            {
+              "product": "COZAAR",
+              "index": "fc772a23d7f70e1a5d5bdee75da7beac38e999c5a71d167f3b5d0eec5d259186",
+              "path": "dense+onnx",
+              "elapsed_ms": 3.622
+            },
+            {
+              "product": "LIPITOR",
+              "index": "bc9201d0bcf5fe7e24956051f0241d4b4ca099a880df34427f74267aa6ce0e76",
+              "path": "dense+onnx",
+              "elapsed_ms": 3.982
+            },
+            {
+              "product": "NORVASC",
+              "index": "7e5aa766919f6f5cce3f8accc8a5a94d4ac3f7e6d4a67f8ac20526900e9dcb57",
+              "path": "dense+onnx",
+              "elapsed_ms": 4.008
+            },
+            {
+              "product": "PLAVIX",
+              "index": "7a6bab34e49445a2fa347c25efc3ed9a15845ce976c51c871ff594d7e9717925",
+              "path": "dense+onnx",
+              "elapsed_ms": 3.541
+            },
+            {
+              "product": "ZOCOR",
+              "index": "a0f0a455d6d91e9b6f8e26699be1a82f07744015702c9b20965fafa6bffd82eb",
+              "path": "dense+onnx",
+              "elapsed_ms": 2.84
+            }
+          ],
+          "cases": [
+            {
+              "case_id": "wave2-NORVASC-S1",
+              "product": "NORVASC",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 5.733
+            },
+            {
+              "case_id": "wave2-NORVASC-S2",
+              "product": "NORVASC",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 4.339
+            },
+            {
+              "case_id": "wave2-NORVASC-D1",
+              "product": "NORVASC",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 5.444
+            },
+            {
+              "case_id": "wave2-NORVASC-O1",
+              "product": "NORVASC",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 5.924
+            },
+            {
+              "case_id": "wave2-LIPITOR-S1",
+              "product": "LIPITOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 6.402
+            },
+            {
+              "case_id": "wave2-LIPITOR-D1",
+              "product": "LIPITOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 6.778
+            },
+            {
+              "case_id": "wave2-LIPITOR-D2",
+              "product": "LIPITOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 4.811
+            },
+            {
+              "case_id": "wave2-LIPITOR-O1",
+              "product": "LIPITOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 5.177
+            },
+            {
+              "case_id": "wave2-COZAAR-S1",
+              "product": "COZAAR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 5.257
+            },
+            {
+              "case_id": "wave2-COZAAR-S2",
+              "product": "COZAAR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 5.091
+            },
+            {
+              "case_id": "wave2-COZAAR-D1",
+              "product": "COZAAR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 4.479
+            },
+            {
+              "case_id": "wave2-COZAAR-O1",
+              "product": "COZAAR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 5.099
+            },
+            {
+              "case_id": "wave2-ZOCOR-S1",
+              "product": "ZOCOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 5.625
+            },
+            {
+              "case_id": "wave2-ZOCOR-D1",
+              "product": "ZOCOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 5.253
+            },
+            {
+              "case_id": "wave2-ZOCOR-D2",
+              "product": "ZOCOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 8.41
+            },
+            {
+              "case_id": "wave2-ZOCOR-O1",
+              "product": "ZOCOR",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "REFER_MEDICAL",
+              "elapsed_ms": 5.083
+            },
+            {
+              "case_id": "wave2-PLAVIX-S1",
+              "product": "PLAVIX",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 4.819
+            },
+            {
+              "case_id": "wave2-PLAVIX-S2",
+              "product": "PLAVIX",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "READY_FOR_REVIEW",
+              "elapsed_ms": 4.545
+            },
+            {
+              "case_id": "wave2-PLAVIX-D1",
+              "product": "PLAVIX",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 4.883
+            },
+            {
+              "case_id": "wave2-PLAVIX-D2",
+              "product": "PLAVIX",
+              "path": [
+                "dense+onnx"
+              ],
+              "disposition": "HOLD_EVIDENCE",
+              "elapsed_ms": 4.601
+            }
+          ]
+        },
+        "samples": [
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 1,
+            "elapsed_ms": 4.681
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 5.76
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 1,
+            "elapsed_ms": 4.448
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 1,
+            "elapsed_ms": 5.13
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 1,
+            "elapsed_ms": 4.629
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 1,
+            "elapsed_ms": 4.956
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 5.059
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 1,
+            "elapsed_ms": 4.743
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 1,
+            "elapsed_ms": 5.251
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 1,
+            "elapsed_ms": 5.526
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 1,
+            "elapsed_ms": 5.599
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 1,
+            "elapsed_ms": 4.408
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 1,
+            "elapsed_ms": 5.07
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 1,
+            "elapsed_ms": 4.415
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 1,
+            "elapsed_ms": 5.809
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 1,
+            "elapsed_ms": 5.99
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 9.625
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 5.18
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 1,
+            "elapsed_ms": 5.118
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 1,
+            "elapsed_ms": 5.973
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 5.853
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 2,
+            "elapsed_ms": 4.628
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 2,
+            "elapsed_ms": 4.467
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 2,
+            "elapsed_ms": 4.486
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 4.063
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 2,
+            "elapsed_ms": 4.933
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 2,
+            "elapsed_ms": 5.282
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 2,
+            "elapsed_ms": 5.27
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 2,
+            "elapsed_ms": 5.353
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 2,
+            "elapsed_ms": 4.316
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 2,
+            "elapsed_ms": 4.902
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 5.169
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 2,
+            "elapsed_ms": 4.419
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 2,
+            "elapsed_ms": 5.64
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 5.524
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 2,
+            "elapsed_ms": 5.064
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 2,
+            "elapsed_ms": 8.013
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 2,
+            "elapsed_ms": 4.867
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 2,
+            "elapsed_ms": 4.61
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 2,
+            "elapsed_ms": 4.446
+          },
+          {
+            "case_id": "wave2-PLAVIX-D2",
+            "repeat": 3,
+            "elapsed_ms": 4.893
+          },
+          {
+            "case_id": "wave2-LIPITOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 6.279
+          },
+          {
+            "case_id": "wave2-ZOCOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 5.836
+          },
+          {
+            "case_id": "wave2-PLAVIX-S1",
+            "repeat": 3,
+            "elapsed_ms": 4.907
+          },
+          {
+            "case_id": "wave2-COZAAR-D1",
+            "repeat": 3,
+            "elapsed_ms": 4.534
+          },
+          {
+            "case_id": "wave2-NORVASC-S1",
+            "repeat": 3,
+            "elapsed_ms": 4.835
+          },
+          {
+            "case_id": "wave2-LIPITOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 4.606
+          },
+          {
+            "case_id": "wave2-LIPITOR-D1",
+            "repeat": 3,
+            "elapsed_ms": 5.288
+          },
+          {
+            "case_id": "wave2-COZAAR-S2",
+            "repeat": 3,
+            "elapsed_ms": 4.21
+          },
+          {
+            "case_id": "wave2-ZOCOR-D2",
+            "repeat": 3,
+            "elapsed_ms": 7.664
+          },
+          {
+            "case_id": "wave2-ZOCOR-S1",
+            "repeat": 3,
+            "elapsed_ms": 4.834
+          },
+          {
+            "case_id": "wave2-ZOCOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 4.93
+          },
+          {
+            "case_id": "wave2-LIPITOR-O1",
+            "repeat": 3,
+            "elapsed_ms": 5.119
+          },
+          {
+            "case_id": "wave2-NORVASC-D1",
+            "repeat": 3,
+            "elapsed_ms": 4.817
+          },
+          {
+            "case_id": "wave2-PLAVIX-D1",
+            "repeat": 3,
+            "elapsed_ms": 4.39
+          },
+          {
+            "case_id": "wave2-COZAAR-S1",
+            "repeat": 3,
+            "elapsed_ms": 5.041
+          },
+          {
+            "case_id": "wave2-NORVASC-O1",
+            "repeat": 3,
+            "elapsed_ms": 5.045
+          },
+          {
+            "case_id": "wave2-COZAAR-O1",
+            "repeat": 3,
+            "elapsed_ms": 4.963
+          },
+          {
+            "case_id": "wave2-PLAVIX-S2",
+            "repeat": 3,
+            "elapsed_ms": 4.787
+          },
+          {
+            "case_id": "wave2-NORVASC-S2",
+            "repeat": 3,
+            "elapsed_ms": 4.554
+          }
+        ],
+        "n": 60,
+        "p50_ms": 4.956,
+        "p95_ms": 6.279
+      }
+    }
+  },
+  "unavailable": []
+}

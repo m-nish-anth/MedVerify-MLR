@@ -350,18 +350,18 @@
       "attempts": 60,
       "client_ms": {
         "n": 60,
-        "p50": 347.1,
-        "p95": 379.2
+        "p50": 346,
+        "p95": 379.4
       },
       "server_ms": {
         "n": 60,
-        "p50": 3.97,
-        "p95": 5.3
+        "p50": 4.41,
+        "p95": 5.67
       },
       "queue_ms": {
         "n": 60,
-        "p50": 9.0,
-        "p95": 28.51
+        "p50": 10.0,
+        "p95": 33.92
       },
       "failures": 0
     },
@@ -369,18 +369,18 @@
       "attempts": 60,
       "client_ms": {
         "n": 60,
-        "p50": 1195.8,
-        "p95": 1262.7
+        "p50": 947.4,
+        "p95": 1264
       },
       "server_ms": {
         "n": 60,
-        "p50": 871.3,
-        "p95": 1019.09
+        "p50": 856.57,
+        "p95": 997.93
       },
       "queue_ms": {
         "n": 60,
-        "p50": 9.12,
-        "p95": 28.53
+        "p50": 10.0,
+        "p95": 31.54
       },
       "failures": 0
     }
@@ -465,8 +465,19 @@
             50
           ],
           "misses": [],
-          "p95": 2414.513,
+          "p95": 7.876,
           "id_precision": 0.248,
+          "id_ceiling": 0.252,
+          "n": 150,
+          "p50": 2.862,
+          "warmup_ms": 10487.982,
+          "probes": {
+            "COZAAR": 2407.522,
+            "LIPITOR": 2525.127,
+            "NORVASC": 1185.733,
+            "PLAVIX": 1904.911,
+            "ZOCOR": 2195.749
+          },
           "missing": []
         },
         "bm25": {
@@ -537,8 +548,19 @@
             "COZAAR-S2",
             "PLAVIX-D1"
           ],
-          "p95": 3.488,
+          "p95": 3.177,
           "id_precision": 0.208,
+          "id_ceiling": 0.252,
+          "n": 150,
+          "p50": 2.399,
+          "warmup_ms": 127.512,
+          "probes": {
+            "COZAAR": 0.436,
+            "LIPITOR": 0.416,
+            "NORVASC": 0.286,
+            "PLAVIX": 0.322,
+            "ZOCOR": 0.359
+          },
           "missing": [
             "LIPITOR-O1",
             "COZAAR-D1",
@@ -625,8 +647,19 @@
             "ZOCOR-D2",
             "LIPITOR-S4"
           ],
-          "p95": 11.835,
+          "p95": 9.366,
           "id_precision": 0.116,
+          "id_ceiling": 0.252,
+          "n": 150,
+          "p50": 6.008,
+          "warmup_ms": 349.872,
+          "probes": {
+            "COZAAR": 3.019,
+            "LIPITOR": 3.39,
+            "NORVASC": 2.736,
+            "PLAVIX": 3.119,
+            "ZOCOR": 2.913
+          },
           "missing": [
             "ZOCOR-S4",
             "COZAAR-S4",
@@ -733,8 +766,19 @@
             "ZOCOR-D2",
             "LIPITOR-S4"
           ],
-          "p95": 9.544,
+          "p95": 8.193,
           "id_precision": 0.084,
+          "id_ceiling": 0.252,
+          "n": 150,
+          "p50": 5.32,
+          "warmup_ms": 296.109,
+          "probes": {
+            "COZAAR": 2.953,
+            "LIPITOR": 2.857,
+            "NORVASC": 2.756,
+            "PLAVIX": 2.421,
+            "ZOCOR": 2.288
+          },
           "missing": [
             "ZOCOR-S4",
             "COZAAR-D3",
@@ -778,6 +822,19 @@
         "evidence_mrr_at_5": 0.88333,
         "misses": []
       },
+      "repeats": 3,
+      "inquiry_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3
+      ],
       "model": {
         "rule": {
           "metrics": {
@@ -820,8 +877,8 @@
           },
           "timing": {
             "n": 50,
-            "p50_ms": 2.385,
-            "p95_ms": 3.249
+            "p50_ms": 2.718,
+            "p95_ms": 3.561
           },
           "usage": {
             "calls": 0,
@@ -873,8 +930,8 @@
           },
           "timing": {
             "n": 50,
-            "p50_ms": 840.194,
-            "p95_ms": 1204.993
+            "p50_ms": 818.973,
+            "p95_ms": 1163.177
           },
           "usage": {
             "calls": 80,
@@ -926,8 +983,8 @@
           },
           "timing": {
             "n": 50,
-            "p50_ms": 846.66,
-            "p95_ms": 1187.611
+            "p50_ms": 824.408,
+            "p95_ms": 1140.137
           },
           "usage": {
             "calls": 80,
@@ -1019,8 +1076,19 @@
             20
           ],
           "misses": [],
-          "p95": 4.621,
+          "p95": 6.151,
           "id_precision": 0.2,
+          "id_ceiling": 0.2,
+          "n": 60,
+          "p50": 2.516,
+          "warmup_ms": 10328.023,
+          "probes": {
+            "COZAAR": 2375.568,
+            "LIPITOR": 2537.422,
+            "NORVASC": 1171.213,
+            "PLAVIX": 1948.457,
+            "ZOCOR": 2225.877
+          },
           "missing": []
         },
         "bm25": {
@@ -1086,8 +1154,19 @@
             "wave2-PLAVIX-S1",
             "wave2-PLAVIX-S2"
           ],
-          "p95": 3.989,
+          "p95": 3.028,
           "id_precision": 0.18,
+          "id_ceiling": 0.2,
+          "n": 60,
+          "p50": 2.341,
+          "warmup_ms": 48.531,
+          "probes": {
+            "COZAAR": 0.416,
+            "LIPITOR": 0.446,
+            "NORVASC": 0.265,
+            "PLAVIX": 0.359,
+            "ZOCOR": 0.343
+          },
           "missing": [
             "wave2-PLAVIX-D2",
             "wave2-ZOCOR-O1"
@@ -1155,8 +1234,19 @@
           "misses": [
             "wave2-COZAAR-S1"
           ],
-          "p95": 7.141,
+          "p95": 7.295,
           "id_precision": 0.18,
+          "id_ceiling": 0.2,
+          "n": 60,
+          "p50": 5.966,
+          "warmup_ms": 136.147,
+          "probes": {
+            "COZAAR": 2.899,
+            "LIPITOR": 3.634,
+            "NORVASC": 2.927,
+            "PLAVIX": 3.581,
+            "ZOCOR": 2.843
+          },
           "missing": [
             "wave2-COZAAR-S1",
             "wave2-ZOCOR-O1"
@@ -1227,8 +1317,19 @@
             "wave2-COZAAR-S1",
             "wave2-LIPITOR-D2"
           ],
-          "p95": 7.516,
+          "p95": 6.279,
           "id_precision": 0.13,
+          "id_ceiling": 0.2,
+          "n": 60,
+          "p50": 4.956,
+          "warmup_ms": 126.696,
+          "probes": {
+            "COZAAR": 3.622,
+            "LIPITOR": 3.982,
+            "NORVASC": 4.008,
+            "PLAVIX": 3.541,
+            "ZOCOR": 2.84
+          },
           "missing": [
             "wave2-ZOCOR-D1",
             "wave2-COZAAR-O1",
@@ -1247,6 +1348,13 @@
         "evidence_mrr_at_5": 1.0,
         "misses": []
       },
+      "repeats": 3,
+      "inquiry_ranks": [
+        1,
+        1,
+        1,
+        1
+      ],
       "model": {
         "rule": {
           "metrics": {
@@ -1289,8 +1397,8 @@
           },
           "timing": {
             "n": 20,
-            "p50_ms": 2.281,
-            "p95_ms": 2.873
+            "p50_ms": 2.278,
+            "p95_ms": 3.333
           },
           "usage": {
             "calls": 0,
@@ -1342,8 +1450,8 @@
           },
           "timing": {
             "n": 20,
-            "p50_ms": 803.692,
-            "p95_ms": 899.797
+            "p50_ms": 791.471,
+            "p95_ms": 907.085
           },
           "usage": {
             "calls": 32,
@@ -1395,8 +1503,8 @@
           },
           "timing": {
             "n": 20,
-            "p50_ms": 805.462,
-            "p95_ms": 896.438
+            "p50_ms": 799.277,
+            "p95_ms": 879.303
           },
           "usage": {
             "calls": 32,
@@ -1518,6 +1626,26 @@
       "misses": [],
       "retrieval_misses": []
     }
+  },
+  "forms": {
+    "by_reason": {
+      "SUPPORTED": [
+        46,
+        46
+      ],
+      "VALUE_BINDING_MISMATCH": [
+        46,
+        46
+      ],
+      "CONTAINER_MISMATCH": [
+        46,
+        46
+      ]
+    },
+    "unsafe_ready": 0,
+    "errors": 0,
+    "calls": 276,
+    "repairs": 0
   },
   "locked": {
     "sha": "a780b3b5a78f428aa4ca049e104039c215083c113c72239446b754286197cf7a",

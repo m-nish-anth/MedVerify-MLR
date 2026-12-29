@@ -7,6 +7,7 @@ re-scored. The screenshot is checked as an image, not as a source of metrics.
 
 import json
 import math
+import random
 from collections import Counter
 from datetime import datetime
 from hashlib import sha256
@@ -31,6 +32,7 @@ PROTOCOLS = {
     "evidence-v2.1": "review-v3-509be4ab752c",
     "evidence-v2.2": "review-v4-f96fd1b855e7",
     "evidence-v2.3": "review-v4-f96fd1b855e7",
+    "evidence-v2.4": "review-v4-f96fd1b855e7",
 }
 REPORTS = {
     "locked": ("locked", "evidence-v1"),
@@ -199,7 +201,9 @@ def verify_row(row: dict, case: dict, groups: list[set], mode: str, legacy: bool
                 fields(row, correct=eligible)
 
 
-def report(name: str, data: dict, reference: tuple[str, dict, dict], *, latest=False) -> None:
+def report(
+    name: str, data: dict, reference: tuple[str, dict, dict], *, latest=False, cp5=False
+) -> None:
     prompt = None
     retrieval = "bm25" if name == "ablation" else "adaptive"
     if latest and name in {"v3-bm25", "v3-adaptive", "v4-bm25", "v4-adaptive"}:
@@ -214,6 +218,9 @@ def report(name: str, data: dict, reference: tuple[str, dict, dict], *, latest=F
         )
     else:
         cohort, policy = REPORTS[name]
+    if cp5:
+        check(latest and name.startswith(("rank-", "ablation-")), "unexpected CP5 protocol")
+        policy = "evidence-v2.4"
     digest, cases, gold = reference
     manifests = {c["product"]: load(c["product"]).manifest_hash for c in cases.values()}
     fields(
@@ -481,7 +488,7 @@ def verify_current(folder: Path = ROOT / "docs" / "evidence") -> dict:
 
 
 def verify_checkpoint4(folder: Path = ROOT / "docs" / "check4") -> dict:
-    from evals import inquiries, latency, transfer_eval
+    from evals import inquiries, transfer_eval
 
     def read(name):
         return json.loads((folder / f"{name}.json").read_bytes(), object_pairs_hook=unique)
@@ -543,8 +550,17 @@ def verify_checkpoint4(folder: Path = ROOT / "docs" / "check4") -> dict:
                     label.by_id[bid].slice(start, end)
             fields(run, metrics=transfer_eval.metrics(run["rows"]))
             summary[name][mode] = run["metrics"]
-    browser = read("latency")
+    summary.update(verify_clicks(read("latency")))
+    return summary
+
+
+def verify_clicks(browser: dict) -> dict:
+    from evals import latency
+
+    summary = {}
     fields(browser, failures=0, locked_sha256=dataset("locked")[0], prompt=PROTOCOLS["evidence-v2.3"])
+    fields(browser, local_gguf_sha256=local_llm.SHA, concurrency=1)
+    inputs = {r["case_id"]: r for r in latency.cohort()[1]}
     for mode in ("rules", "hybrid"):
         v = browser["variants"][mode]
         warm = [r for r in v["rows"] if r["pass_index"]]
@@ -556,6 +572,11 @@ def verify_checkpoint4(folder: Path = ROOT / "docs" / "check4") -> dict:
             "browser sample",
         )
         check(all(not r["error"] and r["outcome"] == r["expected"] for r in v["rows"]), "browser error")
+        check(
+            {(r["case_id"], r["pass_index"]) for r in v["rows"]}
+            == {(cid, i) for cid in inputs for i in range(4)},
+            "browser case coverage",
+        )
         fields(
             v,
             first_use=latency.summarize(first),
@@ -567,10 +588,141 @@ def verify_checkpoint4(folder: Path = ROOT / "docs" / "check4") -> dict:
     return summary
 
 
+def warm_timing(run: dict, mode: str, cases: dict) -> None:
+    """Verify the warm-up inventory and recompute quantiles from every repeat."""
+    from evals.runner import PROBE_QUERY
+
+    stats = run["timing"]
+    warm = stats["warmup"]
+    by_id = {r["case_id"]: r for r in run["rows"]}
+    products = sorted({c["product"] for c in cases.values()})
+    fields(
+        warm,
+        products=products,
+        probe_n=len(products),
+        case_n=len(cases),
+        n=len(products) + len(cases),
+        probe_query=PROBE_QUERY,
+    )
+    expected_path = {
+        "adaptive": "weighted+onnx",
+        "bm25": "bm25",
+        "rrf": "rrf+onnx",
+        "dense": "dense+onnx",
+    }[mode]
+    probes = warm["probes"]
+    paths = {expected_path}
+    index = {}
+    for p, probe in zip(products, probes, strict=True):
+        fields(probe, product=p, path=expected_path)
+        index[p] = probe["index"]
+    for cid, item in zip(cases, warm["cases"], strict=True):
+        product = cases[cid]["product"]
+        row = by_id[cid]
+        fields(item, case_id=cid, product=product, path=row["path"], disposition=row["disposition"])
+        fields(row, index=index[product])
+        paths.update(item["path"])
+    fields(warm, paths=sorted(paths))
+    times = [x["elapsed_ms"] for x in probes + warm["cases"]]
+    percentile(times, 1)
+    check(sum(times) <= warm["elapsed_ms"] + len(times) * 0.001 < math.inf, "warmup time")
+    fields(stats, warmup_ms=times[len(probes) :], n=3 * len(cases))
+    rng = random.Random(17)
+    order = [(cid, i) for i in range(1, 4) for cid in rng.sample(list(cases), len(cases))]
+    for (cid, i), sample in zip(order, stats["samples"], strict=True):
+        fields(sample, case_id=cid, repeat=i)
+        if i == 1:
+            fields(sample, elapsed_ms=by_id[cid]["elapsed_ms"])
+    values = [s["elapsed_ms"] for s in stats["samples"]]
+    fields(stats, p50_ms=percentile(values, 0.5), p95_ms=percentile(values, 0.95))
+
+
+def verify_checkpoint5(folder: Path = ROOT / "docs" / "check5") -> dict:
+    from evals import inquiries, pack_forms, transfer_eval
+
+    def read(name, location=folder):
+        return json.loads((location / f"{name}.json").read_bytes(), object_pairs_hook=unique)
+
+    summary: dict = {}
+    cp4 = ROOT / "docs" / "check4"
+    for cohort in ("locked", "challenge"):
+        reference = dataset(cohort)
+        for method in ("rank", "ablation"):
+            name = f"{method}-{cohort}"
+            data = read(name)
+            report(name, data, reference, latest=True, cp5=True)
+            fields(data, seed=17)
+            summary[name] = {m: r["metrics"] for m, r in data["runs"].items()}
+            if method == "rank":
+                fields(data, repeats=3)
+                inquiries.check(data)
+                old = read(name, cp4)
+                for mode, run in data["runs"].items():
+                    warm_timing(run, mode, reference[1])
+                    # This change affects measurement and new phrasings. Every
+                    # existing case must still give the same proof and decision.
+                    for before, now in zip(old["runs"][mode]["rows"], run["rows"], strict=True):
+                        fields(
+                            now,
+                            **{k: v for k, v in before.items() if k not in {"elapsed_ms", "stages_ms"}},
+                        )
+                summary[cohort + "-p95"] = {m: r["timing"]["p95_ms"] for m, r in data["runs"].items()}
+
+    current = read("transfer-retest")
+    fields(
+        current,
+        dataset="transfer",
+        policy="evidence-v2.4",
+        freeze_sha256=transfer_eval.verify_freeze(),
+        model="fixture",
+        retrieval_backend="onnx",
+        prompt=PROTOCOLS["evidence-v2.4"],
+        embedding={"id": MODEL_ID, "revision": MODEL_REV},
+    )
+    previous = read("transfer-retest", cp4)
+    for mode in transfer_eval.MODES:
+        run = current["runs"][mode]
+        fields(run, metrics=transfer_eval.metrics(run["rows"]))
+        for old_row, new_row in zip(previous["runs"][mode]["rows"], run["rows"], strict=True):
+            fields(new_row, **{k: v for k, v in old_row.items() if k != "elapsed_ms"})
+    summary["transfer"] = current["runs"]["adaptive"]["metrics"]
+    ref = pack_forms.reference()
+    for name in ("forms", "forms-hybrid", "forms-before", "forms-hybrid-before"):
+        data = read(name)
+        model = "hybrid" in name
+        policy = "evidence-v2.3" if name.endswith("-before") else "evidence-v2.4"
+        fields(
+            data,
+            protocol="pack-forms-1",
+            sha256=pack_forms.fingerprint(ref),
+            policy=policy,
+            prompt=PROTOCOLS[policy],
+            model=local_llm.SHA if model else "fixture",
+            backend="fixture",
+            retrieval="adaptive",
+            metrics=pack_forms.summarize(ref, data["rows"]),
+        )
+        check(
+            all(
+                0 <= r["repairs"] <= 1 and r["calls"] == (2 + r["repairs"] if model else 0)
+                for r in data["rows"]
+            ),
+            "pack forms model calls",
+        )
+        summary[name] = data["metrics"]
+    summary.update(verify_clicks(read("latency")))
+    return summary
+
+
 if __name__ == "__main__":
     print(
         json.dumps(
-            {"original": verify(), "evidence": verify_current(), "checkpoint4": verify_checkpoint4()},
+            {
+                "original": verify(),
+                "evidence": verify_current(),
+                "checkpoint4": verify_checkpoint4(),
+                "checkpoint5": verify_checkpoint5(),
+            },
             indent=2,
         )
     )

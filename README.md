@@ -4,11 +4,13 @@ A reviewer can trace a disputed packaging claim to a versioned DailyMed row, cor
 
 **Synthetic training only.** A label match cannot establish FDA approval, safety, effectiveness, legal compliance or permission to publish. There is no send or release action. Use fictional text without personal data.
 
-[Checkpoint 4](docs/CHECKPOINT4.md) · [Performance view](docs/performance.png) · [System design](docs/workflow.md) · [Peer kit](docs/PEER_TEST.md) · [Context and decisions](PROJECT_CONTEXT.md)
+[Checkpoint 5](docs/CHECKPOINT5.md) · [Performance view](docs/performance.png) · [System design](docs/workflow.md) · [Peer kit](docs/PEER_TEST.md) · [Context and decisions](PROJECT_CONTEXT.md)
 
 **Developer-tested on synthetic drafts.** On first use of three additional label series, adaptive retrieval found 21/24 references and provided strict proof for 5/9 supported claims. All nine distortions were held. After changing table handling and inquiry ranking, the same cases scored 24/24 for retrieval and 9/9 for support. Independent assessment remains pending. Qwen alone accepted all 20 regression distortions. The application requires deterministic verification.
 
 This prototype does not establish 21 CFR Part 11 compliance. A checksum does not authenticate a signer. No validated electronic signature, trusted timestamp or independent immutable storage is provided.
+
+**Checkpoint 5** adds package-count phrasing in both directions. The new hybrid checks passed 46 supported examples, 46 wrong counts and 46 swapped containers across 23 known presentations. The [timing evidence](docs/check5/rank-locked.json) separates 10.49 seconds of MiniLM preparation and warm-up from 150 measured adaptive graph checks with a 7.876 ms p95. Browser timings include the UI and worker and are reported separately.
 
 ```sh
 uv run --frozen python -m app.cli demo
@@ -39,6 +41,7 @@ uv run mypy app review sources engine evals tools
 uv run python -m app.cli seed
 uv run python -m app.cli preflight
 uv run python -m evals.verify_evidence
+uv run python -m evals.pack_forms --output .data/pack-forms.json
 uv run python -m app.cli evaluate --set locked --modes bm25,adaptive --output .data/compare-local.json
 uv run python -m evals.gate .data/compare-local.json
 uv run python -m app.cli stress --pages 200
@@ -49,7 +52,7 @@ Run the MCP proof on a fresh seeded demo before simulating a refresh. PostgreSQL
 
 ```sh
 uv run python -m app.cli evaluate --set dev --modes dense,bm25,rrf
-uv run python -m app.cli evaluate --set locked --modes dense,bm25,rrf --repeats 3 --output .data/compare.json
+uv run python -m app.cli evaluate --set locked --modes adaptive,bm25,rrf,dense --repeats 3 --output .data/compare.json
 ```
 
 ## Architecture
@@ -72,7 +75,7 @@ flowchart LR
   M[Medical staff] --> E[Isolated aggregate adapter]
 ```
 
-Follow [container verification](docs/OPERATIONS.md) to build and start PostgreSQL, the API and the worker. Use a free loopback port 8000. This is a local training configuration with disposable credentials. The SQLite demo and Compose have separate histories.
+Follow [container verification](docs/OPERATIONS.md) to build and start PostgreSQL, the API and the worker. Use a free loopback port 8000. This is a local training configuration with disposable credentials. The SQLite demo and Compose have separate histories. See the [security checks](docs/SECURITY_CHECKS.md), [pre-push gate](docs/PREPUSH.md) and [paired recovery rehearsal](deploy/RESTORE.md) before sharing or deploying this project.
 
 [Source provenance](docs/SOURCES.md) · [Evaluation protocol](docs/EVALUATION.md) · [Ledger design](docs/PERSISTENCE.md) · [Local and private operations](docs/runbook.md) · [API contract](docs/openapi.json) · [Release checkpoint](PROGRESS.md)
 

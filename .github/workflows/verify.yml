@@ -51,7 +51,25 @@ jobs:
           uv run python -m engine.search cache
           uv run --offline pytest -q -m dense
           SEARCH_BACKEND=onnx uv run --offline python -m evals.transfer_eval --output retest.json
-          uv run python -c "import json; load=lambda p:json.load(open(p))['runs']; assert load('retest.json') == load('docs/check4/transfer-retest.json')"
+          uv run python -c "import json; load=lambda p:json.load(open(p))['runs']; assert load('retest.json') == load('docs/check5/transfer-retest.json')"
+          SEARCH_BACKEND=onnx uv run --offline python -m app.cli evaluate --set locked --modes adaptive,bm25,rrf,dense --repeats 3 --output dense-rank.json
+          uv run --offline python -m evals.gate dense-rank.json
+          uv run --offline python - <<'PY'
+          import json
+          from evals.verify_evidence import dataset, report, warm_timing
+          data = json.load(open("dense-rank.json"))
+          reference = dataset("locked")
+          report("rank-locked", data, reference, latest=True, cp5=True)
+          for mode, run in data["runs"].items():
+              warm_timing(run, mode, reference[1])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dense-comparison
+          path: |
+            dense-rank.json
+            retest.json
+          if-no-files-found: error
       - run: docker compose config --quiet && docker compose up -d --wait --wait-timeout 120 db
       - name: Exercise PostgreSQL migration and role
         env:

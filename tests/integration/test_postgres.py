@@ -73,6 +73,27 @@ def checked(db, case):
     return run
 
 
+def test_runtime_cannot_rewrite_audit_events(db):
+    # Even an unexpected grant must leave the disposable test database unchanged.
+    for statement in (
+        "DROP TABLE public.event",
+        "TRUNCATE public.event",
+        "UPDATE public.event SET digest = digest WHERE false",
+        "DELETE FROM public.event WHERE false",
+        "DROP TABLE public.audit_head",
+        "TRUNCATE public.audit_head",
+        "DELETE FROM public.audit_head WHERE false",
+    ):
+        with db.engine.connect() as conn, pytest.raises(sa.exc.ProgrammingError) as denied:
+            conn.exec_driver_sql("SET LOCAL lock_timeout = '2s'")
+            conn.exec_driver_sql(statement)
+        assert getattr(denied.value.orig, "sqlstate", None) == "42501", statement
+    with db.engine.connect() as conn:
+        # A mutable cursor is required to advance the chain in the append transaction.
+        assert conn.scalar(sa.text("SELECT has_table_privilege('public.audit_head', 'UPDATE')"))
+        assert not conn.scalar(sa.text("SELECT has_any_column_privilege('public.event', 'UPDATE')"))
+
+
 def test_rls_pool_join_owner_and_vector(db, case, monkeypatch):
     actor, request = case
     with db.transaction(actor.tenant) as tx:
@@ -106,10 +127,10 @@ def test_rls_pool_join_owner_and_vector(db, case, monkeypatch):
                 tenant_id=actor.tenant, case_id="forbidden", reference="x", created_at=clock()
             )
         )
-    assert denied.value.orig.sqlstate == "42501"
+    assert getattr(denied.value.orig, "sqlstate", None) == "42501"
     with pytest.raises(sa.exc.IntegrityError) as invalid, db.transaction("demo", write=True) as tx:
         tx.add(s.dependency, document_id=request["document_id"], revision=1, block_id="a", requires="b")
-    assert invalid.value.orig.sqlstate == "23503"
+    assert getattr(invalid.value.orig, "sqlstate", None) == "23503"
     monkeypatch.setenv("MEDVERIFY_ENV", "private")
     if owner := os.getenv("MIGRATION_DATABASE_URL"):
         with pytest.raises(RuntimeError, match="restricted PostgreSQL"):
@@ -147,7 +168,7 @@ def test_review_race_database_abort_and_checkpoint_replay(db, case, tmp_path):
     try:
         with pytest.raises(sa.exc.DataError) as failure:
             decide("decision")
-        assert failure.value.orig.sqlstate == "22012"
+        assert getattr(failure.value.orig, "sqlstate", None) == "22012"
     finally:
         sa.event.remove(db.engine, "before_cursor_execute", fail_receipt)
     assert db.verify(tenant, doc_id) == before
