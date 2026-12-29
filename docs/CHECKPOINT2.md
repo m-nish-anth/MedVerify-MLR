@@ -20,6 +20,8 @@ A generic hold would also prevent every unsafe pass but route 0/20 supported reg
 
 The [additional cases](../evals/challenge/cases.jsonl) were frozen before scoring. They share label series with the development set. No full NDC in their inputs appears in prior inputs. Maximum token Jaccard similarity to prior inputs was 0.462. The set was authored here, without independent adjudication. On first use three supported descriptions cited packaging, while the reference required dosage forms. The revised validator retains independently matching blocks from both sections. The retest is a seen regression. One new inquiry and three original inquiries missed a requested reference passage even though the referral rule sent them to staff.
 
+The strict first-pass score was **17/20** including those three citation misses. The **20/20** result on the same cases after the change measures regression performance.
+
 ## Real local inference
 
 On [adaptive retrieval with prompt v3](ablation-adaptive.json) Qwen2.5 1.5B extracted 40/40 promotional spans exactly. Model-only decisions passed all 20 distortions. This experimental branch cannot write to the application. The hybrid blocked every distortion but held four valid drafts. There were 82 model calls including two repairs per model-enabled variant. Both models ran locally with zero external fees. No hosting, hardware or electricity cost is claimed. See the [earlier BM25 ablation](MODEL.md) for the separate baseline.
@@ -35,6 +37,12 @@ The 1.5B generator and 3B judge are distinct quantized models in the same family
 
 Chromium ran against a local SQLite A20 session, one browser at a time. From click through two animation frames after the finding appeared, [30 rule runs](journey.json) measured p50 443 ms and p95 460 ms. [10 local model runs and sanitized OpenTelemetry spans](journey-model.json) measured p50 1,475 ms and p95 1,951 ms. These are repeated observations of a single known mismatch, including browser scheduling and polling. The [openFDA smoke](openfda-smoke.json) returned five aggregate buckets on a public query. The application still defaults to no network. [PostgreSQL and container checks](OPERATIONS.md) document exact boundaries.
 
+## Verification after the typing change
+
+On clean commit `bb6226f`, 87/87 tests passed including five PostgreSQL and two dense checks. Ruff checked formatting on 75 files and mypy passed on 49. [Branch coverage](evidence/cp2-branch.txt) counts 2,560/3,150 statements and 689/996 branch outcomes. The combined score is 78%. New Chromium measurements on A20 gave p50/p95 of [442.57/476.50 ms for rules](evidence/cp2-journey.json) and [1,475.10/1,971.00 ms with local Qwen](evidence/cp2-journey-model.json). The original timing files above remain unchanged.
+
+Run `uv run python -m evals.verify_evidence` to reconcile all 19 saved JSON files and check the Performance PNG. The verifier reconstructs retrieval ranks from pinned block IDs. Some earlier experiments retained only one repetition or correctness flags. Their complete timings and individual proofs cannot be recovered. See the [checkpoint 2 release sheet](../output/pdf/MedVerify_release_record.pdf).
+
 ## Reproduce
 
 Use the [model launch instructions](MODEL.md). Set REVIEW_VERSION=v2 only for the old experiment. For the current default v3 run the commands below with the 1.5B server running. Run the judge only after fetching and serving the second model with the same launcher and the --judge option. Use PowerShell from the project root.
@@ -48,4 +56,4 @@ uv run --group judge python -m evals.local_judge ids --report docs/locked-v2.jso
 uv run python -m app.cli evaluate --set challenge --modes adaptive --output tmp/retest.json
 ```
 
-The browser dashboard combines a compact public snapshot from `python -m evals.dashboard` with role-scoped runtime counts. Use TRACE_FILE=.data/spans.jsonl for local timing exports. Set no external trace credentials. Previews, claim checks, reviewer decisions and version refreshes resemble common MLR tasks. There is no Vault integration or authority to approve, send or distribute.
+The browser dashboard combines a compact public snapshot from `uv run python -m evals.dashboard` with role-scoped runtime counts. Use TRACE_FILE=.data/spans.jsonl for local timing exports. Set no external trace credentials. Previews, claim checks, reviewer decisions and version refreshes resemble common MLR tasks. There is no Vault integration or authority to approve, send or distribute.

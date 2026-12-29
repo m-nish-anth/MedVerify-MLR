@@ -4,7 +4,9 @@ A reviewer can trace a disputed packaging claim to a versioned DailyMed row, cor
 
 **Synthetic training only.** A label match cannot establish FDA approval, safety, effectiveness, legal compliance or permission to publish. There is no send or release action. Use fictional text without personal data.
 
-[Latest results](docs/CHECKPOINT2.md) · [Performance dashboard](docs/performance.png) · [System design](docs/workflow.md) · [Peer test kit](docs/PEER_TEST.md)
+[Measured results](docs/CHECKPOINT2.md) · [Performance dashboard](docs/performance.png) · [System design](docs/workflow.md) · [Peer test kit](docs/PEER_TEST.md)
+
+**Developer-tested on synthetic drafts.** Adaptive retrieval reached 94% evidence Recall@5 across 50 seen cases. On 20 additional cases the strict score was 17/20 on first use and 20/20 on a seen retest. The local 1.5B model alone accepted all 20 distorted regression drafts. The application always requires deterministic validation.
 
 ```sh
 uv run --frozen python -m app.cli demo
@@ -33,8 +35,9 @@ uv run ruff check .
 uv run ruff format --check .
 uv run mypy app review sources engine evals tools
 uv run python -m app.cli preflight
-uv run python -m app.cli evaluate --set locked --modes bm25 --output .data/bm25.json
-uv run python -m evals.gate .data/bm25.json
+uv run python -m evals.verify_evidence
+uv run python -m app.cli evaluate --set locked --modes bm25,adaptive --output .data/compare-local.json
+uv run python -m evals.gate .data/compare-local.json
 uv run python -m app.cli stress --pages 200
 uv run python -m tools.client
 ```
@@ -54,7 +57,7 @@ flowchart LR
   API --> SQL[(Documents, scopes, jobs, audit)]
   SQL --> W[Leased worker]
   L[5 immutable SPL snapshots] --> X[Canonical blocks]
-  X --> R[Scoped BM25 / MiniLM / RRF]
+  X --> R[Adaptive / BM25 / MiniLM / RRF]
   W --> G[LangGraph]
   G --> R
   R --> V[Tuple and span validator]
@@ -66,7 +69,7 @@ flowchart LR
   M[Medical staff] --> E[Isolated aggregate adapter]
 ```
 
-Start PostgreSQL, API and worker together with `docker compose up --build`. Use a fresh loopback port 8000. This is a local training configuration with disposable credentials. The SQLite demo and Compose have separate histories.
+Follow [container verification](docs/OPERATIONS.md) to build and start PostgreSQL, the API and the worker. Use a free loopback port 8000. This is a local training configuration with disposable credentials. The SQLite demo and Compose have separate histories.
 
 [Source provenance](docs/SOURCES.md) · [Evaluation protocol](docs/EVALUATION.md) · [Ledger design](docs/PERSISTENCE.md) · [Local and private operations](docs/runbook.md) · [API contract](docs/openapi.json) · [Release checkpoint](PROGRESS.md)
 

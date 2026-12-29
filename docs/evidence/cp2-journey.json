@@ -1,0 +1,475 @@
+{
+  "commit": "bb6226f2696af419a27a0487ac4e1f44a81b66c7",
+  "utc": "2026-12-29T07:03:26.618839+00:00",
+  "model": "fixture",
+  "retrieval": "adaptive",
+  "description": "Chromium click through two animation frames after the finding appears. One seeded A20, loopback SQLite, one browser. Includes Playwright scheduling.",
+  "attempts": 30,
+  "failures": 0,
+  "concurrency": 1,
+  "first_client_ms": 460.73,
+  "rows": [
+    {
+      "attempt": 1,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 460.73,
+      "queue_ms": 9.0,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 1.541,
+        "retrieval": 1.68,
+        "model": 1.256,
+        "validate": 1.425
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 2,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 449.82,
+      "queue_ms": 10.0,
+      "server_ms": 16.0,
+      "stages_ms": {
+        "extract": 1.207,
+        "retrieval": 2.017,
+        "model": 1.283,
+        "validate": 1.05
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 3,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 491.69,
+      "queue_ms": 9.99,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.731,
+        "retrieval": 3.03,
+        "model": 1.25,
+        "validate": 1.772
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 4,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 442.57,
+      "queue_ms": 8.0,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.987,
+        "retrieval": 2.819,
+        "model": 0.845,
+        "validate": 1.327
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 5,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 176.42,
+      "queue_ms": 27.54,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.565,
+        "retrieval": 1.343,
+        "model": 0.373,
+        "validate": 0.629
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 6,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 458.24,
+      "queue_ms": 10.0,
+      "server_ms": 16.0,
+      "stages_ms": {
+        "extract": 1.133,
+        "retrieval": 2.823,
+        "model": 1.475,
+        "validate": 1.504
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 7,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 442.34,
+      "queue_ms": 10.46,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 2.357,
+        "retrieval": 1.734,
+        "model": 1.076,
+        "validate": 1.538
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 8,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 426.9,
+      "queue_ms": 9.99,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 1.381,
+        "retrieval": 1.494,
+        "model": 1.231,
+        "validate": 1.023
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 9,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 442.34,
+      "queue_ms": 12.0,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.975,
+        "retrieval": 1.914,
+        "model": 1.344,
+        "validate": 1.583
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 10,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 177.42,
+      "queue_ms": 32.01,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.567,
+        "retrieval": 1.326,
+        "model": 0.517,
+        "validate": 0.828
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 11,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 443.01,
+      "queue_ms": 9.02,
+      "server_ms": 16.0,
+      "stages_ms": {
+        "extract": 1.168,
+        "retrieval": 1.528,
+        "model": 1.766,
+        "validate": 2.195
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 12,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 443.67,
+      "queue_ms": 9.06,
+      "server_ms": 16.0,
+      "stages_ms": {
+        "extract": 1.673,
+        "retrieval": 1.759,
+        "model": 1.422,
+        "validate": 1.317
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 13,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 458.28,
+      "queue_ms": 9.01,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 1.595,
+        "retrieval": 2.336,
+        "model": 1.096,
+        "validate": 1.343
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 14,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 476.5,
+      "queue_ms": 9.01,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 1.902,
+        "retrieval": 1.834,
+        "model": 1.058,
+        "validate": 1.233
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 15,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 159.65,
+      "queue_ms": 21.53,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 0.524,
+        "retrieval": 1.278,
+        "model": 0.422,
+        "validate": 0.639
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 16,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 440.71,
+      "queue_ms": 9.0,
+      "server_ms": 16.0,
+      "stages_ms": {
+        "extract": 0.641,
+        "retrieval": 2.785,
+        "model": 2.014,
+        "validate": 1.279
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 17,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 160.77,
+      "queue_ms": 19.0,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.492,
+        "retrieval": 1.106,
+        "model": 0.386,
+        "validate": 0.644
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 18,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 441.26,
+      "queue_ms": 10.0,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 2.51,
+        "retrieval": 1.776,
+        "model": 0.916,
+        "validate": 1.751
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 19,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 444.03,
+      "queue_ms": 9.99,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 2.563,
+        "retrieval": 2.167,
+        "model": 1.658,
+        "validate": 1.381
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 20,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 192.91,
+      "queue_ms": 35.11,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.487,
+        "retrieval": 1.111,
+        "model": 0.382,
+        "validate": 0.616
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 21,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 443.78,
+      "queue_ms": 11.01,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 2.154,
+        "retrieval": 2.202,
+        "model": 1.83,
+        "validate": 1.466
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 22,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 442.43,
+      "queue_ms": 9.0,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 3.123,
+        "retrieval": 2.59,
+        "model": 1.35,
+        "validate": 1.459
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 23,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 177.61,
+      "queue_ms": 28.12,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.535,
+        "retrieval": 1.187,
+        "model": 0.42,
+        "validate": 0.665
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 24,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 443.65,
+      "queue_ms": 9.0,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 0.675,
+        "retrieval": 2.86,
+        "model": 1.044,
+        "validate": 1.16
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 25,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 475.82,
+      "queue_ms": 12.51,
+      "server_ms": 16.0,
+      "stages_ms": {
+        "extract": 1.42,
+        "retrieval": 2.425,
+        "model": 1.828,
+        "validate": 1.917
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 26,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 458.31,
+      "queue_ms": 9.0,
+      "server_ms": 16.0,
+      "stages_ms": {
+        "extract": 1.897,
+        "retrieval": 2.448,
+        "model": 1.108,
+        "validate": 1.666
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 27,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 426.8,
+      "queue_ms": 8.99,
+      "server_ms": 0.0,
+      "stages_ms": {
+        "extract": 0.679,
+        "retrieval": 2.152,
+        "model": 1.384,
+        "validate": 1.239
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 28,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 160.71,
+      "queue_ms": 20.35,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 0.515,
+        "retrieval": 1.113,
+        "model": 0.425,
+        "validate": 0.642
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 29,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 460.08,
+      "queue_ms": 9.16,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 2.178,
+        "retrieval": 2.192,
+        "model": 0.967,
+        "validate": 1.505
+      },
+      "calls": 0,
+      "repairs": 0
+    },
+    {
+      "attempt": 30,
+      "outcome": "HOLD_EVIDENCE",
+      "client_ms": 444.03,
+      "queue_ms": 9.0,
+      "server_ms": 15.0,
+      "stages_ms": {
+        "extract": 1.977,
+        "retrieval": 2.504,
+        "model": 1.158,
+        "validate": 1.627
+      },
+      "calls": 0,
+      "repairs": 0
+    }
+  ],
+  "client_ms": {
+    "p50": 442.57,
+    "p95": 476.5
+  },
+  "queue_ms": {
+    "p50": 9.99,
+    "p95": 32.01
+  },
+  "server_ms": {
+    "p50": 15.0,
+    "p95": 16.0
+  }
+}

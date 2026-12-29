@@ -1,4 +1,6 @@
-# Developer release record
+# Historical developer release record
+
+Checkpoint 1 has been superseded by [checkpoint 2](CHECKPOINT2.md). The following measurements describe the original baseline.
 
 Measured on 28 December 2026 UTC, Windows AMD64, Python 3.12.8. This is a local training build. There is no clinical validation, human peer result, cloud deployment, or hosted-model result.
 
