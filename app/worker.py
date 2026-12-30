@@ -15,6 +15,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from app.settings import Settings
+from app.worker_health import heartbeat_path
 from engine.telemetry import span
 from review.service import Store
 
@@ -62,10 +63,22 @@ def checkpoint_lock():
 
         # A dedicated session keeps saver DDL in autocommit mode, and avoids
         # exhausting the business connection pool with waiting workers.
-        with psycopg.connect(url, connect_timeout=5) as lock:
-            lock.execute("SET LOCAL lock_timeout = '15s'")
-            lock.execute("SELECT pg_advisory_xact_lock(hashtextextended('medverify.graph', 0))")
-            yield
+        # A blocking SELECT in a second worker would hold an old snapshot and
+        # stall the first worker's CREATE INDEX CONCURRENTLY on a fresh database.
+        # End each failed transaction before sleeping. Only the winner keeps a lock.
+        query = "SELECT pg_try_advisory_xact_lock(hashtextextended('medverify.graph', 0))"
+        with psycopg.connect(url, connect_timeout=5, autocommit=True) as lock:
+            deadline = perf_counter() + 15
+            while True:
+                with lock.transaction():
+                    row = lock.execute(query).fetchone()
+                    if row and row[0]:
+                        yield
+                        return
+                remaining = deadline - perf_counter()
+                if remaining <= 0:
+                    raise psycopg.errors.LockNotAvailable("Checkpoint lock timed out")
+                sleep(min(0.05, remaining))
     else:
         with local_checkpoint_lock:
             yield
@@ -240,9 +253,17 @@ def process(store, settings, tenant="demo", limit=16, run_id=None):
 def main():
     settings = Settings()
     store = Store(settings.url)
+    heartbeat = heartbeat_path()
+    if heartbeat:
+        heartbeat.unlink(missing_ok=True)
     while True:
         try:
-            if not process(store, settings):
+            # In Compose, record completed polls including idle and read-only cycles.
+            # A single job per poll keeps the heartbeat current even with a backlog.
+            processed = process(store, settings, limit=1 if heartbeat else 16)
+            if heartbeat:
+                heartbeat.touch(mode=0o600)
+            if not processed:
                 sleep(0.75)
         except Exception as exc:
             log.error("Will retry pending work (%s)", type(exc).__name__)

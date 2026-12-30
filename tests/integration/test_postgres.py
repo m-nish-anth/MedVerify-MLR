@@ -5,8 +5,11 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from uuid import uuid4
 
+import psycopg
 import pytest
 import sqlalchemy as sa
+from psycopg import sql
+from psycopg.conninfo import make_conninfo
 
 from app.seed import blocks
 from app.settings import Settings
@@ -137,6 +140,26 @@ def test_rls_pool_join_owner_and_vector(db, case, monkeypatch):
             Store(owner)
 
 
+@pytest.fixture
+def cold_graph(monkeypatch):
+    """Exercise concurrent first use even if the test cluster already has graph tables."""
+    url = os.environ.get("CHECKPOINT_DATABASE_URL")
+    if not url:
+        yield  # The existing SQLite checkpoint variant uses tmp_path.
+        return
+    name = "cold_graph_" + uuid4().hex
+    schema = sql.Identifier(name)
+    with psycopg.connect(url, autocommit=True) as conn:
+        conn.execute(sql.SQL("CREATE SCHEMA {}").format(schema))
+        try:
+            fresh = make_conninfo(url, options=f"-c search_path={name}")
+            monkeypatch.setenv("CHECKPOINT_DATABASE_URL", fresh)
+            yield
+        finally:
+            conn.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(schema))
+
+
+@pytest.mark.usefixtures("cold_graph")
 def test_review_race_database_abort_and_checkpoint_replay(db, case, tmp_path):
     author, request = case
     tenant, doc_id = author.tenant, request["document_id"]

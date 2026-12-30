@@ -58,9 +58,15 @@ services:
       retries: 10
   worker:
     <<: *service
-    healthcheck: {disable: true}
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker_health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
     environment:
       <<: *runtime
+      WORKER_HEARTBEAT: /srv/.data/worker.ready
       READ_ONLY: "${READ_ONLY:-false}"
       CHECKPOINT_DATABASE_URL: postgresql://graph_owner:local_graph@db/checkpoints
     depends_on:
