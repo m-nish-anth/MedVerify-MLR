@@ -10,7 +10,9 @@ Short commit IDs below match the original measurements. The [commit map](docs/CO
 
 ## Maintenance after Build 5
 
-Private deployments now apply the same response protections to early request rejections and missing documentation routes. The publication checker scans PDF metadata and form widgets, counts Git identities without printing addresses and can reject all local recordings. New tests replay the paragraph edit and trace the metric denominators and a model failure to the original observations. The [verification notes](docs/PUBLICATION.md) explain the 213-test result and the limits of this evaluation.
+[Initial publication](https://github.com/m-nish-anth/MedVerify-MLR/commit/66bacfbee5a39539a382c08dc3ebf010803218b1) applied response protections to early request rejections and missing documentation routes. The publication checker scans PDF metadata and form widgets, counts Git identities without printing addresses and can reject all local recordings. New tests replay the paragraph edit and trace the metric denominators and a model failure to the original observations. The first maintenance run passed 213 tests locally.
+
+[Worker fixes](https://github.com/m-nish-anth/MedVerify-MLR/commit/4b85cb5d2c6ac35e3e8addcacfcbd2f72f27e84e) resolved both failures from the first hosted run. Compose now checks worker progress. PostgreSQL workers release their waiting snapshots so another worker can finish building graph indexes on an empty database. All 218 local tests and the three hosted jobs passed. See the [verification notes](docs/PUBLICATION.md) for evidence and remaining limits.
 
 ## Build 5 · Package wording, benchmark repair and paired recovery
 

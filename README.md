@@ -32,7 +32,7 @@ Open [the local workbench](http://127.0.0.1:8000/). Install [uv](https://docs.as
 | [4](https://github.com/m-nish-anth/MedVerify-MLR/releases/tag/v0.4.0-checkpoint4) | New label layouts, a preserved first-use evaluation and offline audit verification | 168 |
 | [5](https://github.com/m-nish-anth/MedVerify-MLR/releases/tag/v0.5.0-checkpoint5) | More package word orders, separate startup and warm timings, paired database restore | 205 |
 
-The [maintenance checks](docs/PUBLICATION.md) after Build 5 cover API error responses, publication safeguards and the evidence behind the release record. The full local run passed 213 tests. The table preserves the totals at each tag.
+The [maintenance checks](docs/PUBLICATION.md) after Build 5 cover API errors, publication safeguards, worker health and concurrent PostgreSQL startup. All 218 local tests and [three hosted jobs](https://github.com/m-nish-anth/MedVerify-MLR/actions/runs/52648211289) passed. The table preserves the totals at each tag. The [updated release record](https://github.com/m-nish-anth/MedVerify-MLR/releases/download/v0.5.0-checkpoint5/MedVerify-MLR-Build-5-verified.pdf) identifies the revision that passed CI.
 
 ## Reproduce one decision
 
