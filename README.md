@@ -4,6 +4,8 @@ A reviewer can trace a disputed packaging claim to a versioned DailyMed row, cor
 
 **Synthetic training only.** A label match cannot establish FDA approval, safety, effectiveness, legal compliance or permission to publish. There is no send or release action. Use fictional text without personal data.
 
+[Five releases](https://github.com/m-nish-anth/MedVerify-MLR/releases) · [Build history](CHANGELOG.md) · [Evidence and commit IDs](docs/COMMIT_MAP.md) · [Verification notes](docs/PUBLICATION.md) · [Actions](https://github.com/m-nish-anth/MedVerify-MLR/actions/workflows/verify.yml)
+
 [Checkpoint 5](docs/CHECKPOINT5.md) · [Performance view](docs/performance.png) · [System design](docs/workflow.md) · [Peer kit](docs/PEER_TEST.md) · [Context and decisions](PROJECT_CONTEXT.md)
 
 **Developer-tested on synthetic drafts.** On first use of three additional label series, adaptive retrieval found 21/24 references and provided strict proof for 5/9 supported claims. All nine distortions were held. After changing table handling and inquiry ranking, the same cases scored 24/24 for retrieval and 9/9 for support. Independent assessment remains pending. Qwen alone accepted all 20 regression distortions. The application requires deterministic verification.
@@ -19,6 +21,18 @@ uv run --frozen python -m app.cli demo
 Open [the local workbench](http://127.0.0.1:8000/). Install [uv](https://docs.astral.sh/uv/) first. Initial setup downloads the locked Python environment. The application then runs offline on SQLite with the public snapshots in Git, adaptive offline retrieval and deterministic checks. The login switcher is for a single-user loopback demo. Never expose this mode to a network.
 
 ![A20 pairs a real 300 count with a code whose row says 90](docs/workbench.png)
+
+## What changed across five builds
+
+| Build | What the reviewer gained | Recorded tests passed |
+| --- | --- | ---: |
+| [1](https://github.com/m-nish-anth/MedVerify-MLR/releases/tag/v0.1.0-checkpoint1) | A source row behind each count, one-paragraph corrections and a replayable review history | 49 |
+| [2](https://github.com/m-nish-anth/MedVerify-MLR/releases/tag/v0.2.0-checkpoint2) | Product-aware retrieval, citation checks and an optional local model | 87 |
+| [3](https://github.com/m-nish-anth/MedVerify-MLR/releases/tag/v0.3.0-checkpoint3) | Checks for missing inquiry evidence, constrained model output and rollback rehearsal | 111 |
+| [4](https://github.com/m-nish-anth/MedVerify-MLR/releases/tag/v0.4.0-checkpoint4) | New label layouts, a preserved first-use evaluation and offline audit verification | 168 |
+| [5](https://github.com/m-nish-anth/MedVerify-MLR/releases/tag/v0.5.0-checkpoint5) | More package word orders, separate startup and warm timings, paired database restore | 205 |
+
+The [maintenance checks](docs/PUBLICATION.md) after Build 5 cover API error responses, publication safeguards and the evidence behind the release record. The full local run passed 213 tests. The table preserves the totals at each tag.
 
 ## Reproduce one decision
 

@@ -1,4 +1,12 @@
-# Checkpoint 5 · 29 December 2026
+# GitHub publication · 30 December 2026
+
+The five checkpoints correspond to [five releases](https://github.com/m-nish-anth/MedVerify-MLR/releases). The [build history](CHANGELOG.md) records improvements and remaining failure modes. The [commit map](docs/COMMIT_MAP.md) pairs the 16 original commits with the public history. Keep the original repository offline. Work from the separate publishing checkout for future GitHub updates. Keep all recordings local.
+
+Maintenance after Build 5 fixed response headers for rejected requests, added publication safeguards and checked the release claims against saved observations. The local suite passed 213 tests with 85.4% statement coverage and 75.7% branch coverage. The live PostgreSQL subset passed six tests. Ruff, formatting, mypy and the evidence verifier passed. See [verification notes](docs/PUBLICATION.md) and [hosted checks](https://github.com/m-nish-anth/MedVerify-MLR/actions/workflows/verify.yml).
+
+Resume with [project context](PROJECT_CONTEXT.md). Keep the developer-tested label and first-use results. Seek consent and independent labels before reporting peer outcomes. The owner wants to add a requirement before any frontend planning or implementation. Pause for that input after publication.
+
+# Archived checkpoint 5 · 29 December 2026
 
 Start with [project context](PROJECT_CONTEXT.md) and [checkpoint 5](docs/CHECKPOINT5.md). Local build `0921b53` and additional test commit `d8d5ffc`. The checkpoint tag includes the corrected Compose restart, final recovery evidence and project handoff. No publication, paid calls, remote CI run, external participant or clinical validation. Developer-tested on synthetic training data.
 
@@ -11,7 +19,7 @@ The preview at http://127.0.0.1:8000/ uses `.data/checkpoint5.db` and `.data/che
 - Two additional package grammars passed 138 controlled variations with rules and with local Qwen. Model-only distortion misses remain 20/20 and 7/8. Keep the guard, the original transfer first use and the developer-tested label.
 - [Security checklist](docs/SECURITY_CHECKS.md) and [publication scan](docs/PREPUSH.md) ran locally. The [container drill](docs/check5/recovery.txt) recovered in 95 s and restored both application and checkpoint databases. After the first restart failed on a missing migration service, the corrected procedure passed in new targets. Trivy still reports 53 high Debian findings across 16 IDs, zero critical and no listed fixes.
 
-## Next session
+## Original follow-up at checkpoint 5
 
 1. Check `git status -sb` and `git log -3 --oneline`. Run `uv run python -m evals.verify_evidence` and follow the README. Recheck Gitleaks on all refs after staging and committing. Keep both databases and their protected recovery proof together.
 2. If a consenting person becomes available, use the [peer kit](docs/PEER_TEST.md). Independent labels, real peer results and any external deployment remain pending. Seek fresh evidence before claiming generalization. Do not tune or present seen cases as a blind test.

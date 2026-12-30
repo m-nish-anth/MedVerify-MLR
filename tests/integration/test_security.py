@@ -14,7 +14,7 @@ from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 
 from app import auth
-from app.api import create_app
+from app.api import MAX_BODY, create_app
 from app.audit_export import COLUMNS, export_chain
 from app.settings import ROLES, Settings
 from engine import model, telemetry
@@ -184,10 +184,8 @@ def test_xss_rejected_on_input_and_escaped_when_rendered(api, monkeypatch):
     assert page.headers["X-Content-Type-Options"] == "nosniff"
 
 
-def test_private_auth_cookie_flags_and_session_controls(api, tmp_path, monkeypatch):
+def private_client(api, tmp_path):
     # Inject the fixture store to test HTTP over simulated HTTPS without a private database.
-    token = uuid4().hex
-    monkeypatch.setenv("ACCESS_TOKENS", json.dumps({"fixture": dict(role="author", token=token)}))
     config = Settings(
         url="postgresql://unused.invalid/db",
         data=tmp_path,
@@ -195,9 +193,48 @@ def test_private_auth_cookie_flags_and_session_controls(api, tmp_path, monkeypat
         public_host="testserver",
         readonly=False,
     )
+    return TestClient(create_app(config, db=api.app.state.store), base_url="https://testserver")
+
+
+def test_api_documentation_is_local_only(api, tmp_path):
+    docs = api.get("/docs")
+    assert docs.status_code == 200 and "/openapi.json" in docs.text
+    assert "Content-Security-Policy" not in docs.headers
+    assert "/v1/documents" in api.get("/openapi.json").json()["paths"]
+    assert api.get("/redoc").status_code == 404
+    assert api.get("/docs/oauth2-redirect").status_code == 200
+    assert "Content-Security-Policy" in api.post("/docs").headers
+
+    with private_client(api, tmp_path) as private:
+        live = private.get("/health/live")
+        assert live.status_code == 200
+        policy = live.headers["Content-Security-Policy"]
+        assert "default-src 'self'" in policy and "frame-ancestors 'none'" in policy
+        for path in ("/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json"):
+            response = private.get(path, follow_redirects=False)
+            assert response.status_code == 404, path
+            assert response.headers["Content-Security-Policy"] == policy
+
+
+def test_private_boundary_rejections_keep_security_headers(api, tmp_path):
+    with private_client(api, tmp_path) as private:
+        for response, expected in [
+            (private.post("/v1/documents", headers={"Origin": "http://testserver"}), 403),
+            (private.post("/v1/documents", content=b"x" * (MAX_BODY + 1)), 413),
+        ]:
+            assert response.status_code == expected
+            assert "default-src 'self'" in response.headers["Content-Security-Policy"]
+            assert response.headers["X-Content-Type-Options"] == "nosniff"
+            assert response.headers["Cache-Control"] == "no-store"
+            assert response.headers["X-Request-ID"]
+
+
+def test_private_auth_cookie_flags_and_session_controls(api, tmp_path, monkeypatch):
+    token = uuid4().hex
+    monkeypatch.setenv("ACCESS_TOKENS", json.dumps({"fixture": dict(role="author", token=token)}))
     for client, secure in [
         (api, False),
-        (TestClient(create_app(config, db=api.app.state.store), base_url="https://testserver"), True),
+        (private_client(api, tmp_path), True),
     ]:
         if secure:
             assert client.get("/v1/session").status_code == 401

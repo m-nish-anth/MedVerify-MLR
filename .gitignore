@@ -46,3 +46,19 @@ dist/
 build/
 Thumbs.db
 .DS_Store
+
+# Keep recordings local
+*.mp4
+*.m4v
+*.mov
+*.webm
+*.mkv
+*.avi
+*.mpeg
+*.mpg
+*.wmv
+*.flv
+*.3gp
+*.ogv
+*.m2ts
+*.vob

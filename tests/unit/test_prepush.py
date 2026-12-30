@@ -1,8 +1,57 @@
+import io
+import subprocess
 from pathlib import Path
 
 import pytest
+from pypdf import PdfWriter
+from reportlab.pdfgen.canvas import Canvas
 
 from tools import prepush
+
+
+def test_video_exclusion_precedes_local_exceptions(monkeypatch):
+    publication = prepush.Publication(no_video=True)
+    for path, data in (
+        ("docs/demo.mp4", b"approved"),
+        ("demo.MOV", b"approved"),
+        ("movie.txt", b"1234ftyp"),
+        ("movie.txt", b"\x1aE\xdf\xa3"),
+        ("movie.txt", b"RIFF1234AVI "),
+    ):
+        monkeypatch.setitem(prepush.ALLOW["files"], path, [prepush.digest(data)])
+        with pytest.raises(prepush.Blocked, match="video excluded"):
+            publication.inspect_file(path, data)
+    assert publication.inspect_file("README.md", b"Text about demo.mp4")
+
+
+def test_publication_redacts_video_and_scanner_output(monkeypatch):
+    def probe(*args, **kwargs):
+        tags = b'{"format":{},"streams":[{"tags":{"title":"canary@example.invalid"}}]}'
+        return subprocess.CompletedProcess([], 0, tags, b"")
+
+    monkeypatch.setattr(prepush.subprocess, "run", probe)
+    monkeypatch.setattr(prepush.shutil, "which", lambda name: name)
+    for operation in (lambda: prepush.video_metadata(b""), lambda: prepush.scan("scanner", b"")):
+        with pytest.raises(prepush.Blocked) as exc:
+            operation()
+        assert "canary" not in str(exc.value)
+
+
+def test_publication_checks_pdf_metadata_and_widgets():
+    writer = PdfWriter()
+    writer.add_metadata({"/Author": "canary@example.invalid"})
+    stream = io.BytesIO()
+    writer.write(stream)
+    with pytest.raises(prepush.Blocked, match="email"):
+        prepush.pdf_metadata(stream.getvalue())
+
+    stream = io.BytesIO()
+    pdf = Canvas(stream)
+    pdf.acroForm.textfield(name="sample", value="D:/Research/canary")
+    pdf.showPage()
+    pdf.save()
+    with pytest.raises(prepush.Blocked, match="private"):
+        prepush.pdf_metadata(stream.getvalue())
 
 
 def test_gate_denies_artifacts_and_credentials_without_echoing_them():
@@ -64,7 +113,11 @@ def test_gate_checks_index_worktree_and_other_refs(tmp_path, monkeypatch):
 
     fixture_ref("HEAD")
     Path(".env").write_bytes(b"\0")
-    assert prepush.audit("").startswith("PASS")
+    git("tag", "-a", "fixture", "-m", "sample")
+    report = prepush.audit("")
+    assert report.startswith("PASS")
+    assert "1 taggers, distinct addresses=1, 1 outside GitHub noreply" in report
+    assert "test@example.invalid" not in report
     safe.write_bytes(b"\0")
     git("add", "sample")
     safe.write_bytes(b"ok")

@@ -71,6 +71,9 @@ def test_conflicts_and_auth(api):
 def test_concurrent_author_tabs_and_resume(api):
     api.get("/v1/session")
     run = api.get("/v1/runs").json()["items"][0]
+    original = api.get("/v1/documents/A20").json()["blocks"]
+    assert run["reasons"] == ["VALUE_BINDING_MISMATCH"]
+    assert run["proposal"] == "NDC 58151-354-77 is supplied in a bottle of 90."
     body = dict(target="p07", run_id=run["id"], revision=3, new_text=run["proposal"])
     first, second = [post(api, "patches", body).json() for _ in range(2)]
 
@@ -85,6 +88,19 @@ def test_concurrent_author_tabs_and_resume(api):
 
     result = apply(first, "commit")
     assert result.json()["unchanged"] == 19
+    revised = api.get("/v1/documents/A20").json()["blocks"]
+    assert len(original) == len(revised) == 20
+    assert [a["id"] for a, b in zip(original, revised, strict=True) if a != b] == ["p07"]
+    assert revised[6]["text"] == run["proposal"]
+    assert result.json()["dependents"] == ["p08", "p12"]
+    run_ids = [result.json()["run_id"], *result.json()["recheck_run_ids"]]
+    assert len(set(run_ids)) == 3
+    rechecks = [api.get("/v1/runs/" + rid).json() for rid in run_ids]
+    assert [(row["revision"], row["blocks"]) for row in rechecks] == [
+        (4, ["p07"]),
+        (4, ["p08"]),
+        (4, ["p12"]),
+    ]
     assert result.json() == apply(first, "commit").json()
     assert apply(second, "other").status_code == 412
     switch(api, "reviewer")

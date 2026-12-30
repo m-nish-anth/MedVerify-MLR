@@ -47,6 +47,7 @@ def create_app(config: Settings | None = None, db=None, seed=False):
         version="0.1.0",
         lifespan=lifespan,
         docs_url="/docs" if settings.local else None,
+        swagger_ui_oauth2_redirect_url="/docs/oauth2-redirect" if settings.local else None,
         redoc_url=None,
         openapi_url="/openapi.json" if settings.local else None,
     )
@@ -57,11 +58,7 @@ def create_app(config: Settings | None = None, db=None, seed=False):
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
     app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
-    @app.middleware("http")
-    async def boundary(request: Request, call_next):
-        trace = uuid.uuid4().hex
-        request.state.request_id = trace
-        start = monotonic()
+    async def dispatch(request: Request, call_next):
         if request.method not in {"GET", "HEAD"}:
             # Private sessions use Secure cookies, including behind TLS termination.
             scheme = request.scope["scheme"] if settings.local else "https"
@@ -76,8 +73,15 @@ def create_app(config: Settings | None = None, db=None, seed=False):
                 if not hasattr(request, "_body"):
                     request._body = b""
                 request._body += part
+        return await call_next(request)
+
+    @app.middleware("http")
+    async def boundary(request: Request, call_next):
+        trace = uuid.uuid4().hex
+        request.state.request_id = trace
+        start = monotonic()
         try:
-            resp = await call_next(request)
+            resp = await dispatch(request, call_next)
         except Exception as exc:
             import logging
 
@@ -92,7 +96,8 @@ def create_app(config: Settings | None = None, db=None, seed=False):
                 "Server-Timing": f"api;dur={(monotonic() - start) * 1000:.1f}",
             }
         )
-        if request.url.path != "/docs":
+        # Only the loopback Swagger UI needs its inline and CDN resources.
+        if not (settings.local and request.url.path == app.docs_url and resp.status_code == 200):
             resp.headers["Content-Security-Policy"] = (
                 "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
             )

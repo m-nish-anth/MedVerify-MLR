@@ -10,7 +10,8 @@ The application handles synthetic training material. A positive result means rea
 
 ## User decisions
 
-- Local first. No paid inference, paid cloud resources, external messaging or publication. Commit locally. The user retains control over publishing and hosted CI.
+- Local first. No paid inference, paid cloud resources or external messaging. Publication is authorized for [the MedVerify MLR repository](https://github.com/m-nish-anth/MedVerify-MLR), its five checkpoint releases and repository checks. Keep recordings out of Git history, release assets and workflow uploads. The original local history stays separate. See the [commit map](docs/COMMIT_MAP.md).
+- Frontend work is on hold. After publication, ask the owner for the additional requirement before planning or changing the interface. The existing interface, static assets and benchmark inputs stay as they are.
 - Keep the optional local model and private cloud configuration. Never commit weights, tokens, working databases, traces or personal data. Default startup uses offline fixtures and SQLite on loopback. PostgreSQL runs use a separate owner, runtime login and checkpoint database.
 - Use parallel agents when requested. Monitor the shared Codex usage window and pause near 98%, preserving a handoff first. The user wants defensible accuracy and end-to-end checks. Uploaded suggestions are optional evidence to evaluate.
 - The user has no consenting peer or independent labels yet. Keep all evaluations developer-tested. [Peer protocol](docs/PEER_TEST.md) and the local worksheet support the future session. Never simulate a participant, testimonial, peer timing, hosted workflow result or clinical review.
@@ -37,7 +38,7 @@ The application handles synthetic training material. A positive result means rea
 - Performance uses a generated snapshot. The locked and challenge runs warm every product with an unpinned probe, replay the workload and record every timed repeat. Keep the startup cost visible. The 7.876 ms adaptive graph p95 excludes browser, queue and local LLM. Warm hybrid browser p95 was 1,264 ms on 60 promotional checks.
 - [Package variations](evals/pack_forms.py) cover 23 existing catalogue entries with two templates. They are developer regression cases. Baseline results preceded the new grammar. Do not count repeats, derived variants or old transfer cases as fresh independent labels. Qwen alone still missed 20/20 locked distortions and 7/8 challenge distortions.
 - Keep the main database and worker checkpoints together. [Recovery instructions](docs/OPERATIONS.md#coordinated-backup-and-recovery) specify quiescing, paired dumps, matching review threads, row digests and a trusted audit head. A missing or conflicting receipt cannot supply a human decision. The [paired recovery drill](docs/check5/recovery.txt) matched 20 application tables, four graph tables and three review threads. Restart with `--no-deps` after a disposable migration.
-- Local scan exceptions pin exact reviewed files and example lines. Review any changed media, check metadata and append only the intended SHA-256 values. Do not erase previous hashes or rewrite Git history. Git author identity is outside the leak scanner's scope. Confirm before publication.
+- Local scan exceptions pin exact reviewed files and example lines. Preserve the original history. In the publishing checkout run the [publication checks](docs/PUBLICATION.md) with `--no-video`. The tool reports counts of Git identities without displaying addresses. Review any identity change separately.
 
 ## Repeatable handoff
 
