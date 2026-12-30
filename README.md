@@ -1,10 +1,12 @@
 # MedVerify MLR
 
+[![Verify MedVerify](https://github.com/m-nish-anth/MedVerify-MLR/actions/workflows/verify.yml/badge.svg?branch=main&event=push)](https://github.com/m-nish-anth/MedVerify-MLR/actions/workflows/verify.yml)
+
 A reviewer can trace a disputed packaging claim to a versioned DailyMed row, correct one paragraph and replay the decision after a source change.
 
 **Synthetic training only.** A label match cannot establish FDA approval, safety, effectiveness, legal compliance or permission to publish. There is no send or release action. Use fictional text without personal data.
 
-[Five releases](https://github.com/m-nish-anth/MedVerify-MLR/releases) · [Build history](CHANGELOG.md) · [Evidence and commit IDs](docs/COMMIT_MAP.md) · [Verification notes](docs/PUBLICATION.md) · [Actions](https://github.com/m-nish-anth/MedVerify-MLR/actions/workflows/verify.yml)
+[Releases](https://github.com/m-nish-anth/MedVerify-MLR/releases) · [Build history](CHANGELOG.md) · [Evidence and commit IDs](docs/COMMIT_MAP.md) · [Verification notes](docs/PUBLICATION.md) · [Actions](https://github.com/m-nish-anth/MedVerify-MLR/actions/workflows/verify.yml)
 
 [Checkpoint 5](docs/CHECKPOINT5.md) · [Performance view](docs/performance.png) · [System design](docs/workflow.md) · [Peer kit](docs/PEER_TEST.md) · [Context and decisions](PROJECT_CONTEXT.md)
 
@@ -18,9 +20,11 @@ This prototype does not establish 21 CFR Part 11 compliance. A checksum does not
 uv run --frozen python -m app.cli demo
 ```
 
-Open [the local workbench](http://127.0.0.1:8000/). Install [uv](https://docs.astral.sh/uv/) first. Initial setup downloads the locked Python environment. The application then runs offline on SQLite with the public snapshots in Git, adaptive offline retrieval and deterministic checks. The login switcher is for a single-user loopback demo. Never expose this mode to a network.
+Install [uv](https://docs.astral.sh/uv/), run the demo command above, then open the [local-only workbench at 127.0.0.1:8000](http://127.0.0.1:8000/). Initial setup downloads the locked Python environment. The application then runs offline on SQLite with the public snapshots in Git, adaptive offline retrieval and deterministic checks. The login switcher is for a single-user loopback demo. Never expose this mode to a network.
 
 ![A20 pairs a real 300 count with a code whose row says 90](docs/workbench.png)
+
+![Performance view showing developer evaluation results](docs/performance.png)
 
 ## What changed across five builds
 
@@ -92,5 +96,7 @@ flowchart LR
 Follow [container verification](docs/OPERATIONS.md) to build and start PostgreSQL, the API and the worker. Use a free loopback port 8000. This is a local training configuration with disposable credentials. The SQLite demo and Compose have separate histories. See the [security checks](docs/SECURITY_CHECKS.md), [pre-push gate](docs/PREPUSH.md) and [paired recovery rehearsal](deploy/RESTORE.md) before sharing or deploying this project.
 
 [Source provenance](docs/SOURCES.md) · [Evaluation protocol](docs/EVALUATION.md) · [Ledger design](docs/PERSISTENCE.md) · [Local and private operations](docs/runbook.md) · [API contract](docs/openapi.json) · [Release checkpoint](PROGRESS.md)
+
+The original MedVerify MLR code is available under the [MIT License](LICENSE). See [source provenance](docs/SOURCES.md) for the bundled label data.
 
 The application bundles public label snapshots for reproducibility. The [FDA describes how current and approved labeling can differ](https://www.fda.gov/drugs/drug-approvals-and-databases/resources-information-approved-drugs). [Reported events](https://open.fda.gov/apis/drug/event/) are isolated from evidence. Frontend dependencies are vendored with their original license notices under `app/static`. No affiliation with FDA, NLM or Indegene is implied.

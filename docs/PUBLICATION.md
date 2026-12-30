@@ -1,6 +1,6 @@
 # Verification after Build 5
 
-The [five releases](https://github.com/m-nish-anth/MedVerify-MLR/releases) use synthetic drafts and public label snapshots. Developers wrote the labels, inspected the failures and ran the tests. There have been no independent peer sessions. Nothing here establishes clinical performance, regulatory approval or production readiness.
+The [five checkpoint releases](https://github.com/m-nish-anth/MedVerify-MLR/releases) use synthetic drafts and public label snapshots. Developers wrote the labels, inspected the failures and ran the tests. There have been no independent peer sessions. Nothing here establishes clinical performance, regulatory approval or production readiness.
 
 ## Which version produced a number?
 
